@@ -1,0 +1,46 @@
+{
+  "formato": "post",
+  "laminas": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Salão de beleza",
+      "titulo": "Fim de ano com\n**regras próprias**",
+      "texto": "Folga no Natal, horário até mais tarde e sinal só nas festas, sem mexer no resto da agenda. Salve para montar a sua."
+    },
+    {
+      "numero": "1",
+      "titulo": "Crie a agenda especial",
+      "texto": "Dê um nome (ex.: Festas) e escolha o início e o fim. Ela aparece como calendário na sua página de agendamento."
+    },
+    {
+      "numero": "2",
+      "titulo": "Marque os dias de folga",
+      "texto": "Toque no Natal, no Ano-Novo e nas folgas. Esses dias ficam cinza para a cliente, com o aviso que você escrever."
+    },
+    {
+      "numero": "3",
+      "titulo": "Horário só do período",
+      "texto": "Vai atender até mais tarde? Coloque um horário próprio que vale para todas as profissionais, só nessas datas."
+    },
+    {
+      "numero": "4",
+      "titulo": "Sinal das festas",
+      "texto": "Use o sinal de cada profissional ou defina um só para o período: porcentagem do serviço ou valor fixo."
+    },
+    {
+      "numero": "5",
+      "titulo": "Regras da correria",
+      "texto": "Se quiser, a cliente agenda sem cadastro e não cancela nem remarca sozinha. Fora do período, nada muda."
+    },
+    {
+      "numero": "6",
+      "titulo": "Abra quando quiser",
+      "texto": "Antes da data de abertura a cliente vê o calendário, mas ainda não marca. Depois, compartilhe o link direto da agenda."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Resumo **para salvar**",
+      "texto": "Período, dias de folga, horário próprio, sinal e regras. Tudo vale só nas datas que você escolher."
+    }
+  ]
+}
