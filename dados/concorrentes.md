@@ -79,3 +79,16 @@ Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 202
 | @booksybrasil | 62.473 | 62.625 | +152 |
 | @appbarber | 36.456 | 36.501 | +45 |
 | @simplesagenda | 18.665 | 18.841 | +176 |
+
+## Coleta semanal — 30/11/2026 (segunda, noite)
+
+Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 2026-12-01 00:32 UTC
+(30/11 21h32 em São Paulo), execução 46545964915. Arquivo: `dados/metricas/perfis-2026-12-01-0032.json`.
+
+| Perfil | Seguidores 23/11 | Seguidores 30/11 | Diferença |
+|---|---|---|---|
+| @diaebeleza | 23 | 25 | +2 |
+| @trinksoficial | 98.343 | 98.335 | −8 |
+| @booksybrasil | 62.625 | 62.782 | +157 |
+| @appbarber | 36.501 | 36.473 | −28 |
+| @simplesagenda | 18.841 | 19.015 | +174 |
