@@ -92,3 +92,12 @@ Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 202
 | @booksybrasil | 62.625 | 62.782 | +157 |
 | @appbarber | 36.501 | 36.473 | −28 |
 | @simplesagenda | 18.841 | 19.015 | +174 |
+
+## Posts recentes dos concorrentes — 01/12/2026
+
+Fonte: Apify `apify/instagram-post-scraper` (dados públicos), execução NHTqcb6qLlcURkiNs, 36 posts (até 12 por perfil, sem fixados). Booksy não retornou posts.
+
+- @trinksoficial: posts próprios são carrosséis de oferta ("Mega UP" 50% por 6 meses), 0 a 6 comentários. Os de maior engajamento são **Collabs com profissionais/criadoras** com cupom próprio: @mariaedpires 539 curtidas, @cindycnail 337, @gabimanheze 221. Usa "Comente Bora" e datas do setor (Dia do Podólogo, Dia da Micropigmentadora).
+- @appbarber: Reels de recurso com 10 a 35 curtidas; Collab com cliente de 5 anos (@mauricio.velozo) 59; post da Barber Week 78. "Teste 30 dias grátis", passo a passo com "salva esse vídeo".
+- @simplesagenda: carrosséis de blog com 3 a 9 curtidas e "Comente BLOG"; depoimento em Collab com cliente.
+- Leitura: posts próprios de marca rendem pouco para todos; o que traz alcance é a voz de profissional real em Collab.
