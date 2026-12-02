@@ -1,0 +1,50 @@
+{
+  "voz": "pt-BR-FranciscaNeural",
+  "alternativas": [
+    "pt-BR-ThalitaMultilingualNeural",
+    "en-US-AvaMultilingualNeural",
+    "en-US-EmmaMultilingualNeural",
+    "fr-FR-VivienneMultilingualNeural",
+    "pt-BR-AntonioNeural"
+  ],
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "falas": [
+    {
+      "id": "f1",
+      "texto": "Cliente pedindo horário... a essa hora?"
+    },
+    {
+      "id": "f2",
+      "texto": "E você aí, respondendo um por um."
+    },
+    {
+      "id": "f3",
+      "texto": "Chega!"
+    },
+    {
+      "id": "f4",
+      "texto": "Com a sua página, a cliente escolhe o horário sozinha,"
+    },
+    {
+      "id": "f5",
+      "texto": "paga o sinal no Pix,"
+    },
+    {
+      "id": "f6",
+      "texto": "e confirma a presença pelo lembrete."
+    },
+    {
+      "id": "f7",
+      "texto": "E você? Descansa."
+    },
+    {
+      "id": "f8",
+      "texto": "Dia e Beleza. Agenda online completa em poucos minutos. Teste grátis, sem cartão."
+    },
+    {
+      "id": "f9",
+      "texto": "Chama a gente no WhatsApp!"
+    }
+  ]
+}
