@@ -29,7 +29,8 @@ jobs:
         env:
           PASTA: ${{ inputs.pasta }}
         run: |
-          pip install -q edge-tts==7.0.2
+          pip install -q -U edge-tts
+          pip show edge-tts | head -2
           python3 ferramentas/audio/narrar.py "$PASTA"
       - name: Salvar
         env:

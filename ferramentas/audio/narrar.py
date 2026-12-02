@@ -13,7 +13,11 @@ async def gerar(pasta):
         saida = os.path.join(pasta, "audio", voz)
         os.makedirs(saida, exist_ok=True)
         for f in cfg["falas"]:
-            com = edge_tts.Communicate(f["texto"], voz, rate=cfg.get("rate", "+0%"), pitch=cfg.get("pitch", "+0Hz"))
+          try:
+            try:
+                com = edge_tts.Communicate(f["texto"], voz, rate=cfg.get("rate", "+0%"), pitch=cfg.get("pitch", "+0Hz"), boundary="WordBoundary")
+            except TypeError:
+                com = edge_tts.Communicate(f["texto"], voz, rate=cfg.get("rate", "+0%"), pitch=cfg.get("pitch", "+0Hz"))
             sub = edge_tts.SubMaker()
             with open(os.path.join(saida, f["id"] + ".mp3"), "wb") as mp3:
                 async for parte in com.stream():
@@ -24,5 +28,9 @@ async def gerar(pasta):
             with open(os.path.join(saida, f["id"] + ".vtt"), "w", encoding="utf-8") as v:
                 v.write(sub.get_srt())
             print("ok", voz, f["id"])
+          except Exception as e:
+            print("::warning::falhou", voz, f["id"], repr(e)[:300])
+            if voz == cfg["voz"]:
+                raise
 
 asyncio.run(gerar(sys.argv[1]))
