@@ -40,7 +40,7 @@
   opcional em %; a cliente compra pela página de agendamento e paga por Pix; cada agendamento consome 1 sessão; a cliente vê
   as sessões restantes em "Meus pacotes"; o painel mostra compras ativas e expiradas. Recurso Premium (também no teste grátis).
 - Ficha de atendimento digital (anamnese) com modelos para unhas, cílios e sobrancelha, estética e cabelo:
-  a cliente assina pelo link, e a ficha pode ser impressa ou salva em PDF. Não há modelo para consultórios de saúde.
+  **corrigido em 02/12/2026, conferido no código (AppointmentCareForm.jsx, routes/care_forms.py):** a profissional preenche a ficha no painel, durante o atendimento; a cliente assina com o dedo na tela do aparelho da profissional ("Pedir assinatura da cliente"); depois de assinada, a ficha não muda, pode ser impressa ou salva em PDF e a cópia vai para a cliente por link no WhatsApp (só leitura). **A cliente NÃO preenche nem assina pelo link dela antes de chegar.** Não há modelo para consultórios de saúde.
 - Lembrete por e-mail para a cliente antes do horário.
 - **Bela** (conferido no código em 11/11/2026, backend/routes/assistente_salao.py e utils/planos.py): assistente virtual (IA) na
   página de agendamento do salão. Responde as clientes a qualquer hora só com os dados do salão (serviços, preços, profissionais,

@@ -46,7 +46,7 @@ Artes em `artes/anuncios_2026-11/` (`<público>-feed.jpg` 1080×1350 e `<públic
 
 ### 3. Clínica de estética (`estetica-*.jpg`)
 - **Título:** Agenda online para clínica de estética
-- **Texto principal:** Anamnese ainda no papel? A cliente marca pelo link, preenche a ficha e assina no celular antes de chegar. Você imprime ou salva em PDF. Monte a sua agenda online completa em poucos minutos e teste 14 dias grátis, sem cartão.
+- **Texto principal:** Anamnese ainda no papel? Preencha a ficha no celular durante o atendimento, a cliente assina com o dedo, e você imprime, salva em PDF ou manda a cópia no WhatsApp. Monte a sua agenda online completa em poucos minutos e teste 14 dias grátis, sem cartão.
 - **Descrição:** 14 dias grátis, sem cartão
 
 ### 4. Sobrancelha e cílios (`sobrancelha-*.jpg`)
@@ -56,6 +56,6 @@ Artes em `artes/anuncios_2026-11/` (`<público>-feed.jpg` 1080×1350 e `<públic
 
 ## Conferido no produto
 
-Sinal por Pix, página de agendamento, agenda por profissional, ficha de anamnese assinada pelo link (imprimir/PDF) e
+Sinal por Pix, página de agendamento, agenda por profissional, ficha de anamnese preenchida no painel e assinada pela cliente com o dedo (imprimir/PDF, cópia por link no WhatsApp; texto corrigido em 02/12/2026) e
 lembrete por e-mail existem (marca/identidade.md). Nomes nas artes (Bia, Carla, Duda) são inventados; não há dado de cliente real.
 Nenhum número de resultado prometido.

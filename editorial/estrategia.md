@@ -97,7 +97,7 @@ Já na fila (aprovados, canal api): 03/11 Reel (horário amanhã), 05/11 carross
 
 | Data | Segmento | Formato | Tema |
 |---|---|---|---|
-| 12/11 qui | Clínica de estética | Reel | "Anamnese no papel?" Ficha digital assinada pela cliente pelo link, pronta para imprimir (tela real) |
+| 12/11 qui | Clínica de estética | Reel | "Anamnese no papel?" Ficha digital assinada pela cliente pelo link, pronta para imprimir (tela real) — **atenção (02/12): a assinatura é na tela da profissional, não pelo link; ver marca/identidade.md** |
 | 17/11 ter | Bem-estar e saúde | Reel | Série "Também serve para você?": massoterapia, podologia, psicologia (agenda por profissional, lembrete) |
 | 19/11 qui | Beleza e estética | Reel | Novidade real (no ar desde 01/11): a cliente recebe o lembrete na véspera e toca em "Vou comparecer"; a dona vê quem confirmou na agenda. Responde à pergunta do post de 14/11 (tela real) |
 | 21/11 sáb | Todos | Reel | Bela, a assistente virtual da página de agendamento (pedido do dono em 11/11; o pacote de sessões foi para a reserva) |
