@@ -1,0 +1,13 @@
+{
+  "voz": "pt-BR-FranciscaNeural",
+  "alternativas": ["pt-BR-ThalitaMultilingualNeural"],
+  "rate": "+6%",
+  "pitch": "+12Hz",
+  "falas": [
+    {"id": "f1", "texto": "Vinte e três e quarenta e sete... Ela vai responder. Eu sei que vai."},
+    {"id": "f2", "texto": "Toda noite é isso."},
+    {"id": "f3", "texto": "Mas agora a cliente abre o link, escolhe o horário sozinha, e já paga o sinal no Pix."},
+    {"id": "f4", "texto": "E a dona? Dorme."},
+    {"id": "f5", "texto": "Comenta AGENDA, que eu te mando o link."}
+  ]
+}

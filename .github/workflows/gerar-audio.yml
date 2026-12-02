@@ -1,0 +1,44 @@
+name: Gerar áudio
+
+# Narração de Reel (01/12/2026): artes/<pasta>/narracao.json -> artes/<pasta>/audio/<voz>/*.mp3 (+ tempos).
+# Não publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      pasta:
+        description: "Pasta da arte (ex.: artes/2026-12-01_mascote-23h47)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar pasta
+        env:
+          PASTA: ${{ inputs.pasta }}
+        run: |
+          case "$PASTA" in artes/*) ;; *) echo "::error::A pasta precisa estar dentro de artes/"; exit 1;; esac
+          case "$PASTA" in *..*) echo "::error::Caminho inválido"; exit 1;; esac
+          [ -f "$PASTA/narracao.json" ] || { echo "::error::Não achei narracao.json em $PASTA"; exit 1; }
+      - name: Gerar
+        env:
+          PASTA: ${{ inputs.pasta }}
+        run: |
+          pip install -q edge-tts==7.0.2
+          python3 ferramentas/audio/narrar.py "$PASTA"
+      - name: Salvar
+        env:
+          PASTA: ${{ inputs.pasta }}
+        run: |
+          git config user.name "gerar-audio"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$PASTA"/audio
+          git diff --cached --quiet && { echo "Nada novo."; exit 0; }
+          git commit -m "Áudio gerado: $PASTA"
+          git pull --rebase
+          git push
