@@ -1,0 +1,16 @@
+{
+  "voz": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "falas": [
+    {"id": "f1", "texto": "Ficha de anamnese no papel... de novo?"},
+    {"id": "f2", "texto": "Some, molha, e ninguém entende a letra."},
+    {"id": "f3", "texto": "Chega de papel!"},
+    {"id": "f4", "texto": "Agora você preenche a ficha no celular, durante o atendimento,"},
+    {"id": "f5", "texto": "a cliente assina com o dedo,"},
+    {"id": "f6", "texto": "e você imprime, salva em PDF, ou manda a cópia no WhatsApp."},
+    {"id": "f7", "texto": "Tudo guardado, no lugar certo."},
+    {"id": "f8", "texto": "Dia e Beleza. Agenda online completa em poucos minutos. Teste grátis, sem cartão."},
+    {"id": "f9", "texto": "Chama a gente no WhatsApp!"}
+  ]
+}
