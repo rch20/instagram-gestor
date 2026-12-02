@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Bri';src:url('bricolage-400.ttf');font-weight:400}
+@font-face{font-family:'Bri';src:url('bricolage-700.ttf');font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+svg{display:block}
+text{font-family:'Bri',sans-serif}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+<script>
+// Reel "23h47" — mascote Bela (agenda). Cada quadro é desenhado a partir do tempo t (contrato: DURACAO + seek).
+const D = __DADOS__;
+window.DURACAO = D.dur;
+const C = {papel:'#FBF6F7', tinta:'#21161F', esm:'#A3124A', blush:'#F5D7E2', sec:'#5E525A', noite:'#24131F', noite2:'#3A1C30'};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k;
+const hex=(h)=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mixc=(a,b,k)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k))).join(',')})`};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// legendas: junta "Vinte e três e quarenta e sete" em "23h47"
+const caps=[]; {let f1=D.caps.filter(c=>c.f==='f1');
+  caps.push({f:'f1',s:f1[0].s,e:f1[6].e,w:'23h47...'});
+  D.caps.forEach((c,i)=>{ if(c.f==='f1' && f1.indexOf(c)<7) return; caps.push(c); });
+  caps.forEach(c=>{ if(c.w==='Pix') c.w='Pix.'; if(c.w==='Dorme') c.w='Dorme.'; if(c.w==='dona') c.w='dona?'; if(c.w==='responder') c.w='responder.'; });
+}
+// grupos de até 4 palavras por fala
+const grupos=[]; {let g=[]; caps.forEach((c,i)=>{ if(g.length && (g[0].f!==c.f || g.length>=4 || c.w==='Ela' || c.w==='Eu')) {grupos.push(g); g=[];} g.push(c);}); if(g.length) grupos.push(g);}
+
+function legenda(t, y, noite){
+  const g=grupos.find(g=>t>=g[0].s-0.05 && t<=g[g.length-1].e+0.35); if(!g) return '';
+  const k=back(lin(t,g[0].s-0.05,g[0].s+0.15));
+  const fs=78; let out=''; const ws=g.map(c=>c.w);
+  // largura aproximada
+  const w=ws.join(' ').length*fs*0.5;
+  let x=540-w/2; const parts=[];
+  g.forEach(c=>{ const on=t>=c.s && t<=c.e+0.12; const ww=c.w.length*fs*0.5;
+    parts.push(`<tspan fill="${on?C.esm:C.tinta}">${esc(c.w)} </tspan>`); });
+  return `<g transform="translate(540 ${y}) scale(${k}) translate(-540 ${-y})">
+    <text x="540" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="700" stroke="${noite?C.noite:'#fff'}" stroke-width="14" stroke-linejoin="round" paint-order="stroke" >${g.map(c=>{const on=t>=c.s&&t<=c.e+0.12;return `<tspan fill="${on?(noite?'#F7A8C6':C.esm):(noite?'#fff':C.tinta)}">${esc(c.w)}</tspan>`}).join(' ')}</text></g>`;
+}
+
+function boca(t){ const i=Math.floor(t*30); return D.bocas[i]||0; }
+
+// Mascote: agenda com rosto. estado: olhos 'dorme' | 'cansada' | 'aberta' | 'feliz'
+function mascote({x,y,s=1,rot=0,olhos='aberta',fala=0,acena=0,check=1,brilho=0,t=0}){
+  const piscar = olhos==='aberta' && ((t%3.1)<0.12);
+  let eyes='';
+  if(olhos==='dorme'||piscar){ eyes=`<path d="M154 230 q14 10 28 0 M218 230 q14 10 28 0" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  else if(olhos==='feliz'){ eyes=`<path d="M154 234 q14 -16 28 0 M218 234 q14 -16 28 0" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  else if(olhos==='cansada'){ eyes=`<ellipse cx="168" cy="232" rx="11" ry="11" fill="${C.tinta}"/><ellipse cx="232" cy="232" rx="11" ry="11" fill="${C.tinta}"/>
+      <rect x="150" y="214" width="36" height="13" fill="#fff"/><rect x="214" y="214" width="36" height="13" fill="#fff"/>
+      <path d="M152 226 h32 M216 226 h32" stroke="${C.tinta}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M158 254 q10 6 20 0 M222 254 q10 6 20 0" stroke="#B98AA0" stroke-width="3" fill="none"/>`; }
+  else { eyes=`<ellipse cx="168" cy="228" rx="11" ry="14" fill="${C.tinta}"/><ellipse cx="232" cy="228" rx="11" ry="14" fill="${C.tinta}"/>
+      <circle cx="172" cy="222" r="4" fill="#fff"/><circle cx="236" cy="222" r="4" fill="#fff"/>`; }
+  const ab=clamp(fala);
+  const mouth = ab>0.08
+    ? `<ellipse cx="200" cy="${272+ab*4}" rx="${16+ab*6}" ry="${4+ab*14}" fill="#7A1038"/><ellipse cx="200" cy="${278+ab*10}" rx="${8+ab*3}" ry="${2+ab*5}" fill="#E58AA9"/>`
+    : (olhos==='cansada' ? `<path d="M184 272 Q200 266 216 272" stroke="#7A1038" stroke-width="6" fill="none" stroke-linecap="round"/>`
+       : `<path d="M180 264 Q200 286 220 264" stroke="#7A1038" stroke-width="6" fill="none" stroke-linecap="round"/>`);
+  const braco = acena ? -40*Math.sin(t*9)*acena : 0;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(-200 -240)">
+    <ellipse cx="200" cy="378" rx="110" ry="14" fill="#000" opacity=".12"/>
+    <g transform="rotate(${braco} 100 250)"><path d="M100 250 Q60 240 62 200" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="194" r="12" fill="#fff" stroke="${C.tinta}" stroke-width="6"/></g>
+    <path d="M300 250 Q336 262 340 296" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="340" cy="302" r="12" fill="#fff" stroke="${C.tinta}" stroke-width="6"/>
+    <path d="M160 330 v42 h-18 M240 330 v42 h18" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="100" y="110" width="200" height="220" rx="36" fill="#fff" stroke="${C.tinta}" stroke-width="7"/>
+    <path d="M100 146 a36 36 0 0 1 36 -36 h128 a36 36 0 0 1 36 36 v28 h-200z" fill="${C.esm}" stroke="${C.tinta}" stroke-width="7"/>
+    <rect x="140" y="88" width="16" height="46" rx="8" fill="${C.tinta}"/><rect x="244" y="88" width="16" height="46" rx="8" fill="${C.tinta}"/>
+    <path d="M188 112 q-6 -40 26 -48 q-10 20 6 40" fill="#2B1A22"/>
+    ${eyes}
+    <ellipse cx="146" cy="258" rx="14" ry="8" fill="#E58AA9" opacity=".75"/><ellipse cx="254" cy="258" rx="14" ry="8" fill="#E58AA9" opacity=".75"/>
+    ${mouth}
+    <g opacity="${check}"><circle cx="262" cy="304" r="20" fill="${C.esm}"/><path d="M252 304 l7 7 13 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${brilho>0?`<g opacity="${brilho}"><path d="M352 96 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z" fill="#F6C343"/><path d="M48 130 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#F6C343"/></g>`:''}
+  </g>`;
+}
+
+function balao(x,y,txt,k,lado='e',hora=''){
+  if(k<=0) return '';
+  const w=Math.max(330, txt.length*27+70), h=hora?132:104;
+  return `<g transform="translate(${x} ${y}) scale(${back(clamp(k))})">
+    <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="34" fill="#fff"/>
+    <path d="M${lado==='e'?-w/2+40:w/2-40} ${h/2-2} l${lado==='e'?-18:18} 26 l${lado==='e'?44:-44} -24z" fill="#fff"/>
+    <text x="${-w/2+34}" y="${hora?-2:14}" font-size="46" fill="${C.tinta}">${esc(txt)}</text>
+    ${hora?`<text x="${w/2-30}" y="${h/2-20}" text-anchor="end" font-size="28" fill="${C.sec}">${hora}</text>`:''}
+  </g>`;
+}
+
+function estrelas(op){ let s=''; const P=[[120,260],[300,180],[860,240],[980,420],[90,620],[960,760],[220,980],[880,1080],[640,150],[480,330]];
+  P.forEach(([x,y],i)=>{ s+=`<circle cx="${x}" cy="${y}" r="${3+(i%3)}" fill="#fff" opacity="${op*(0.35+0.3*(i%2))}"/>`}); return s; }
+
+function zzz(t,x,y,op){ let s=''; for(let i=0;i<3;i++){ const p=((t*0.6+i/3)%1); s+=`<text x="${x+p*60+i*10}" y="${y-p*160}" font-size="${44+i*12}" font-weight="700" fill="#fff" opacity="${op*Math.sin(p*Math.PI)}">z</text>`;} return s; }
+
+window.seek = function(t){
+  let g='';
+  // fundo: noite (0-7.9) -> dia (8.0-14.0) -> noite calma (14.0-16.8) -> dia (16.8-fim)
+  const dia = t<7.6?0 : t<8.1?ease(lin(t,7.6,8.1)) : t<13.9?1 : t<14.3?1-ease(lin(t,13.9,14.3)) : t<16.6?0 : ease(lin(t,16.6,17.0));
+  g+=`<rect width="1080" height="1920" fill="${mixc(C.noite,C.papel,dia)}"/>`;
+  g+=`<circle cx="540" cy="900" r="${520+dia*40}" fill="${mixc(C.noite2,C.blush,dia)}"/>`;
+  g+=estrelas(1-dia);
+  if(t<8.0){ // lua
+    g+=`<g opacity="${1-dia}"><circle cx="955" cy="820" r="50" fill="#F6E7C1"/><circle cx="977" cy="806" r="44" fill="${C.noite}"/></g>`;
+  }
+  // ===== CENA 1 e 2 (0 - 7.9)
+  if(t<8.05){
+    const k1=lin(t,0,0.35);
+    // relógio-gancho
+    const tremor = t<1.0? Math.sin(t*90)*6*(1-t) : 0;
+    g+=`<g transform="translate(${540+tremor} 300)" opacity="${k1*(1-lin(t,7.5,7.9))}">
+      <text x="0" y="0" text-anchor="middle" font-size="190" font-weight="700" fill="#fff">23h47</text>
+      <text x="0" y="86" text-anchor="middle" font-size="56" fill="#F5D7E2">e a cliente pedindo horário</text></g>`;
+    const sono = t<5.5;
+    g+=mascote({x:540,y:1000+Math.sin(t*2)*6,s:1.75,rot:sono?-4:0,olhos: t<1.0?'dorme': t<5.6?'cansada':'cansada',fala:boca(t),check:0,t});
+    if(t<1.0) g+=zzz(t,760,720,1);
+    // notificação
+    g+=balao(540,560,'Oi! Tem horário amanhã?',lin(t,1.2,1.5)*(1-lin(t,7.5,7.8)),'e','23:47');
+    // pilha de mensagens (cena 2)
+    const B=[[330,800,'Tem horário sábado?',5.9],[770,950,'Quanto é a mão?',6.4],[330,1130,'Ainda tá acordada?',6.9],[820,1230,'Oi??',7.3]];
+    B.forEach(([x,y,tx,t0])=>{ g+=balao(x,y,tx,lin(t,t0,t0+0.18)*(1-lin(t,7.55,7.85))); });
+  }
+  // ===== CENA 3 (8.0 - 14.0): tela real
+  if(t>=7.9 && t<14.2){
+    const kin=ease(lin(t,8.0,8.6)), kout=lin(t,13.8,14.15);
+    const pw=560, ph=1212, px=440, py=210 + (1-kin)*1700;
+    g+=`<g opacity="${1-kout}">
+      <rect x="${px-22}" y="${py-22}" width="${pw+44}" height="${ph+44}" rx="70" fill="${C.tinta}"/>
+      <clipPath id="cp"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="50"/></clipPath>
+      <image href="tela-agendar.png" x="${px}" y="${py}" width="${pw}" height="${ph}" clip-path="url(#cp)" preserveAspectRatio="xMidYMin slice"/>`;
+    const sc=pw/780;
+    // toque no horário 09:00 e no Confirmar
+    [[10.0,141,606],[11.3,390,1616]].forEach(([t0,sx,sy])=>{ const k=lin(t,t0,t0+0.5); if(k>0&&k<1){ g+=`<circle cx="${px+sx*sc}" cy="${py+sy*sc}" r="${20+k*70}" fill="none" stroke="${C.esm}" stroke-width="10" opacity="${1-k}"/><circle cx="${px+sx*sc}" cy="${py+sy*sc}" r="26" fill="${C.tinta}" opacity="${0.35*(1-k)}"/>`; }});
+    g+=`<text x="${px+pw/2}" y="${py+ph+70}" text-anchor="middle" font-size="27" fill="${C.sec}">Tela real · salão de demonstração</text></g>`;
+    // selo do sinal no Pix (adesivo, não é tela do sistema)
+    const kp=lin(t,12.0,12.3)*(1-kout);
+    if(kp>0) g+=`<g transform="translate(560 760) rotate(-6) scale(${back(kp)})"><rect x="-230" y="-62" width="460" height="124" rx="62" fill="${C.esm}"/>
+      <circle cx="-160" cy="0" r="36" fill="#fff"/><path d="M-178 0 l12 12 24 -26" stroke="${C.esm}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="-108" y="18" font-size="54" font-weight="700" fill="#fff">Sinal no Pix</text></g>`;
+    // mascote no canto, apontando
+    const mk=ease(lin(t,8.0,8.5));
+    g+=mascote({x:mix(540,215,mk),y:mix(1000,1020,mk)+Math.sin(t*5)*8,s:mix(1.75,0.95,mk),rot:mix(0,6,mk),olhos:'aberta',fala:boca(t),check:1,brilho:1-lin(t,8.0,9.0),t});
+  }
+  // ===== CENA 4 (14.0 - 16.8): a dona dorme
+  if(t>=14.0 && t<16.9){
+    const k=ease(lin(t,14.0,14.4)), ko=lin(t,16.55,16.85);
+    g+=`<g opacity="${(1-ko)}"><g opacity="${1-dia}"><circle cx="955" cy="820" r="50" fill="#F6E7C1"/><circle cx="977" cy="806" r="44" fill="${C.noite}"/></g>`;
+    g+=mascote({x:540,y:980+Math.sin(t*1.6)*8,s:1.75*k+0.01,rot:-3,olhos:boca(t)>0.08?'feliz':'dorme',fala:boca(t),check:1,t});
+    g+=zzz(t,770,700,1-dia);
+    g+=`<text x="540" y="380" text-anchor="middle" font-size="64" fill="#F5D7E2" opacity="${k}">Enquanto isso, a página trabalha.</text></g>`;
+  }
+  // ===== CENA 5 (16.8 - fim): chamada
+  if(t>=16.75){
+    const k=ease(lin(t,16.8,17.3)), k2=back(lin(t,17.2,17.6)), k3=lin(t,18.3,18.7);
+    g+=mascote({x:540,y:mix(1300,880,k)+Math.sin(t*4)*6,s:1.45,olhos:'aberta',fala:boca(t),acena:1,check:1,brilho:0.8,t});
+    g+=`<g transform="translate(540 300) scale(${k2})"><text x="0" y="0" text-anchor="middle" font-size="84" fill="${C.tinta}">Comenta</text>
+       <text x="0" y="150" text-anchor="middle" font-size="160" font-weight="700" fill="${C.esm}">AGENDA</text></g>
+      <g opacity="${k3}"><text x="540" y="1270" text-anchor="middle" font-size="50" fill="${C.tinta}">que eu te mando o link</text>
+      <text x="540" y="1350" text-anchor="middle" font-size="42" fill="${C.sec}">14 dias grátis, sem cartão · @diaebeleza</text></g>`;
+  }
+  // legendas (fora da cena final, que já tem o texto)
+  if(t<16.7){ const yL = (t>=7.9&&t<14.1)?1560:1460; g+=legenda(t,yL,dia<0.5); }
+  document.getElementById('s').innerHTML=g;
+};
+window.seek(0);
+</script></body></html>
