@@ -836,6 +836,11 @@
         "data": "2026-12-02T00:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (dono em 01/12: 'quero que você trabalhe autônomo e faça o teu melhor'). Checklist: gancho em 117 caracteres; um chamado (WhatsApp de vendas com IA, decisão do dono de 15/11; link da bio como alternativa); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa (página de agendamento, sinal por Pix opcional, lembrete com 'Vou comparecer', 14 dias grátis sem cartão: marca/identidade.md e estratégia); quadros conferidos (texto legível, nada cortado); volume −14 LUFS, música ~12 dB abaixo da voz. Áudio não ouvido por humano. Vaga livre: sáb 12/12 10h (3º post da semana 07–13/12; dezembro com 6 de 15)."
+      },
+      {
+        "data": "2026-12-02T10:30:00-03:00",
+        "estado": "aprovado",
+        "nota": "Voz trocada a pedido do dono: ele não gostou da Thalita e escolheu a voz 1 (Francisca, sem alterar tom, velocidade +4%) depois de ver o Reel completo com 6 vozes. reel.mp4 refeito com a mesma animação, boca sincronizada com a nova narração; 24,9 s, −14 LUFS."
       }
     ],
     "aprovado_por": "automacao"
