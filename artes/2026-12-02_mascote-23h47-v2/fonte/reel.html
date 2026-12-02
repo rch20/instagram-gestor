@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Bri';src:url('bricolage-400.ttf');font-weight:400}
+@font-face{font-family:'Bri';src:url('bricolage-700.ttf');font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+text{font-family:'Bri',sans-serif}
+#phoneWrap{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px;pointer-events:none}
+#phone{position:absolute;width:520px;height:1126px;left:280px;top:200px;border-radius:72px;background:#1b1218;
+  box-shadow:0 60px 120px rgba(60,10,35,.35),0 0 0 3px #3a2a34 inset;transform-origin:50% 50%;will-change:transform}
+#screen{position:absolute;left:18px;top:18px;width:484px;height:1090px;border-radius:56px;overflow:hidden;background:#fff}
+#screen img{position:absolute;left:0;top:0;width:484px;height:1048px}
+#notch{position:absolute;left:50%;top:30px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#1b1218;z-index:5}
+#tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;z-index:6}
+#selo{position:absolute;left:0;right:0;bottom:-58px;text-align:center;font:400 24px 'Bri';color:#5E525A}
+</style></head><body>
+<svg id="bg" class="layer" viewBox="0 0 1080 1920"></svg>
+<div id="phoneWrap"><div id="phone"><div id="screen"><img id="imA"><img id="imB"><div id="tap"></div></div><div id="notch"></div><div id="selo">Tela real · salão de demonstração</div></div></div>
+<svg id="fg" class="layer" viewBox="0 0 1080 1920"></svg>
+<script>
+const D = __DADOS__;
+window.DURACAO = D.dur;
+const C={papel:'#FBF6F7',tinta:'#21161F',esm:'#A3124A',blush:'#F5D7E2',sec:'#5E525A',linha:'#EADDE3',n1:'#1C0E18',n2:'#36182C',ouro:'#F6C343',rosa:'#E58AA9',vinho:'#7A1038'};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>clamp((t-a)/(b-a)), mix=(a,b,k)=>a+(b-a)*k;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const elastic=x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-0.75)*(2*Math.PI)/3)+1;
+// keyframes: [[t,v],...] com interpolação suave
+function kf(t,ks,ease=eio){ if(t<=ks[0][0]) return ks[0][1]; for(let i=1;i<ks.length;i++){ if(t<=ks[i][0]){const [t0,v0]=ks[i-1],[t1,v1]=ks[i]; const e=ks[i][2]||ease; return mix(v0,v1,e(lin(t,t0,t1)));} } return ks[ks.length-1][1]; }
+const hexrgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mixc=(a,b,k)=>{const A=hexrgb(a),B=hexrgb(b);return `rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k))).join(',')})`};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// pseudo-aleatório determinístico
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const F=D.falas; // início de cada fala
+
+// ---------- boca: visemas a partir da palavra falada + volume ----------
+function vis(t){
+  const amp=D.bocas[Math.floor(t*30)]||0;
+  const w=D.caps.find(c=>t>=c.s&&t<=c.e);
+  if(!w||amp<0.05) return {v:'M',a:0};
+  const seq=[...w.w.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')].map(ch=>'a'.includes(ch)?'A':'ei'.includes(ch)?'E':'ou'.includes(ch)?'O':'mbp'.includes(ch)?'M':null).filter(Boolean);
+  if(!seq.length) return {v:'E',a:amp};
+  const p=clamp((t-w.s)/(w.e-w.s),0,0.999); return {v:seq[Math.floor(p*seq.length)],a:amp};
+}
+
+// ---------- mascote ----------
+// o: x,y (pés), s escala, sx/sy (comprimir/esticar), rot, olhos, sob (sobrancelha: -1 brava, 0 normal, 1 alta), olhar [px,py],
+// bocaForcada, bL/bR ângulos dos braços (graus, 0 = para baixo), suor, topete (graus), blush, piscar
+function mascote(o,t){
+  const {x,y,s=1,sx=1,sy=1,rot=0,olhos='aberto',sob=0,olhar=[0,0],bL=20,bR=-20,suor=0,topete=0,blush=0.75,fala=true,bocaF=null,pernas=1,check=1}=o;
+  const piscar = (olhos==='aberto') && (((t+0.37)%3.3)<0.11 || ((t+1.9)%4.7)<0.1);
+  const ex=olhar[0]*6, ey=olhar[1]*6;
+  let eyes='';
+  const EL=[168,232];
+  if(olhos==='fechado'||piscar){ eyes=EL.map(cx=>`<path d="M${cx-15} 230 q15 11 30 0" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join(''); }
+  else if(olhos==='feliz'){ eyes=EL.map(cx=>`<path d="M${cx-15} 236 q15 -18 30 0" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join(''); }
+  else if(olhos==='pisca'){ eyes=`<ellipse cx="${168+ex}" cy="${228+ey}" rx="11" ry="14" fill="${C.tinta}"/><circle cx="${172+ex}" cy="${222+ey}" r="4" fill="#fff"/><path d="M217 232 q15 -14 30 0" stroke="${C.tinta}" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  else if(olhos==='susto'){ eyes=EL.map(cx=>`<circle cx="${cx}" cy="228" r="20" fill="#fff" stroke="${C.tinta}" stroke-width="5"/><circle cx="${cx+ex*0.5}" cy="${228+ey*0.5}" r="6" fill="${C.tinta}"/>`).join(''); }
+  else if(olhos==='estrela'){ eyes=EL.map(cx=>`<path d="M${cx} 208 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z" fill="${C.esm}" stroke="${C.tinta}" stroke-width="3" stroke-linejoin="round"/>`).join(''); }
+  else if(olhos==='meio'){ eyes=EL.map(cx=>`<ellipse cx="${cx+ex}" cy="${234+ey}" rx="11" ry="11" fill="${C.tinta}"/><path d="M${cx-18} 228 h36" stroke="${C.tinta}" stroke-width="6" stroke-linecap="round"/><rect x="${cx-19}" y="212" width="38" height="15" fill="#fff"/><path d="M${cx-11} 254 q11 6 22 0" stroke="#C9A3B6" stroke-width="3" fill="none"/>`).join(''); }
+  else { eyes=EL.map(cx=>`<ellipse cx="${cx+ex}" cy="${228+ey}" rx="11" ry="14" fill="${C.tinta}"/><circle cx="${cx+4+ex}" cy="${222+ey}" r="4" fill="#fff"/>`).join(''); }
+  // sobrancelhas
+  const sobY = olhos==='susto'?190:204, inc = sob*12;
+  const brows = (olhos==='estrela')?'':`<path d="M150 ${sobY-sob*6+inc*0.5} L186 ${sobY-sob*6-inc*0.5}" stroke="${C.tinta}" stroke-width="7" stroke-linecap="round"/>
+     <path d="M214 ${sobY-sob*6-inc*0.5} L250 ${sobY-sob*6+inc*0.5}" stroke="${C.tinta}" stroke-width="7" stroke-linecap="round"/>`;
+  // boca
+  let m = bocaF || (fala? vis(t) : {v:'M',a:0});
+  let mouth='';
+  const a=clamp(m.a);
+  if(m.v==='M'||a<0.05){ mouth = m.v==='triste' ? `<path d="M184 276 Q200 266 216 276" stroke="${C.vinho}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+       : m.v==='O!' ? `<ellipse cx="200" cy="274" rx="13" ry="17" fill="${C.vinho}"/>`
+       : m.v==='sorriso' ? `<path d="M176 262 Q200 292 224 262 Z" fill="${C.vinho}"/><path d="M186 276 Q200 286 214 276" stroke="${C.rosa}" stroke-width="5" fill="none"/>`
+       : `<path d="M182 266 Q200 284 218 266" stroke="${C.vinho}" stroke-width="6" fill="none" stroke-linecap="round"/>`; }
+  else if(m.v==='A'){ mouth=`<path d="M${178-a*4} 262 Q200 ${270+a*26} ${222+a*4} 262 Z" fill="${C.vinho}"/><ellipse cx="200" cy="${270+a*14}" rx="${9+a*3}" ry="${3+a*4}" fill="${C.rosa}"/>`; }
+  else if(m.v==='E'){ mouth=`<rect x="${180-a*6}" y="262" width="${40+a*12}" height="${8+a*12}" rx="${6+a*4}" fill="${C.vinho}"/><rect x="${186-a*4}" y="262" width="${28+a*8}" height="5" rx="2" fill="#fff"/>`; }
+  else { mouth=`<ellipse cx="200" cy="${270+a*4}" rx="${10+a*4}" ry="${8+a*14}" fill="${C.vinho}"/><ellipse cx="200" cy="${276+a*10}" rx="${6+a*2}" ry="${2+a*4}" fill="${C.rosa}"/>`; }
+  const arm=(sxp,ang,lado)=>{ const r=ang*Math.PI/180, L=62; const hx=sxp+Math.sin(r)*L*(lado), hy=250+Math.cos(r)*L; const cx=sxp+Math.sin(r)*L*0.5*lado+(lado*-12), cy=250+Math.cos(r)*L*0.5;
+    return `<path d="M${sxp} 250 Q${cx} ${cy} ${hx} ${hy}" stroke="${C.tinta}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="13" fill="#fff" stroke="${C.tinta}" stroke-width="6"/>`; };
+  const legs = pernas>0.5 ? `<path d="M165 328 v40 h-18 M235 328 v40 h18" stroke="${C.tinta}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+                          : `<path d="M165 328 q-4 22 -22 26 M235 328 q4 22 22 26" stroke="${C.tinta}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  const gota = suor>0 ? `<path d="M296 ${170+suor*30} q10 16 0 24 q-10 -8 0 -24z" fill="#9BD3F2" stroke="${C.tinta}" stroke-width="3" opacity="${clamp(suor*3)}"/>` : '';
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s*sx} ${s*sy}) translate(-200 -370)">
+    <ellipse cx="200" cy="372" rx="${108/sx}" ry="13" fill="#000" opacity=".14"/>
+    ${legs}
+    <g transform="rotate(${topete} 204 112)"><path d="M190 114 q-8 -42 26 -52 q-10 22 6 44" fill="${C.esm}" stroke="${C.tinta}" stroke-width="5" stroke-linejoin="round"/></g>
+    ${arm(104,-bL,-1)}${arm(296,bR,1)}
+    <rect x="100" y="110" width="200" height="222" rx="38" fill="#fff" stroke="${C.tinta}" stroke-width="7"/>
+    <path d="M100 148 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 v26 h-200z" fill="${C.esm}" stroke="${C.tinta}" stroke-width="7"/>
+    <rect x="140" y="86" width="16" height="48" rx="8" fill="${C.tinta}"/><rect x="244" y="86" width="16" height="48" rx="8" fill="${C.tinta}"/>
+    ${brows}${eyes}
+    <ellipse cx="146" cy="258" rx="15" ry="8" fill="${C.rosa}" opacity="${blush}"/><ellipse cx="254" cy="258" rx="15" ry="8" fill="${C.rosa}" opacity="${blush}"/>
+    ${mouth}${gota}
+    <g opacity="${check}"><circle cx="262" cy="306" r="19" fill="${C.esm}"/><path d="M253 306 l6 7 12 -13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>`;
+}
+
+// ---------- peças ----------
+function estrelas(op,t){ let s=''; for(let i=0;i<26;i++){ const x=rnd(i)*1080, y=rnd(i+50)*1250, r=2+rnd(i+90)*3; const tw=0.45+0.55*Math.abs(Math.sin(t*1.7+i)); s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${op*tw*0.8}"/>`;} return s; }
+function lua(x,y,r,op,fundo){ return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#F6E7C1"/><circle cx="${x+r*0.42}" cy="${y-r*0.28}" r="${r*0.86}" fill="${fundo}"/></g>`; }
+function zzz(t,x,y,op){ let s=''; for(let i=0;i<3;i++){ const p=((t*0.55+i/3)%1); s+=`<text x="${x+p*70+i*8}" y="${y-p*170}" font-size="${40+i*14}" font-weight="700" fill="#fff" opacity="${op*Math.sin(p*Math.PI)}">z</text>`;} return s; }
+function balao(x,y,txt,k,rot=0,opts={}){
+  if(k<=0) return ''; const fs=opts.fs||44, w=Math.max(260, txt.length*fs*0.56+70), h=opts.hora?128:fs*2.3;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${back(clamp(k))})" opacity="${opts.op??1}">
+    <rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="34" fill="#000" opacity=".18"/>
+    <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="34" fill="#fff"/>
+    <path d="M${-w/2+38} ${h/2-2} l-16 24 l42 -22z" fill="#fff"/>
+    <text x="${-w/2+32}" y="${opts.hora?-4:fs*0.36}" font-size="${fs}" fill="${C.tinta}">${esc(txt)}</text>
+    ${opts.hora?`<text x="${w/2-28}" y="${h/2-20}" text-anchor="end" font-size="26" fill="${C.sec}">${opts.hora}</text>`:''}</g>`;
+}
+function celularGenerico(x,y,rot,s,tela){ // celular desenhado (não é tela do sistema)
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-110" y="-200" width="220" height="400" rx="34" fill="#1b1218"/><rect x="-98" y="-188" width="196" height="376" rx="26" fill="${tela}"/>
+   <text x="0" y="-100" text-anchor="middle" font-size="64" font-weight="700" fill="#fff" opacity=".95">23:47</text><rect x="-80" y="-60" width="160" height="56" rx="16" fill="#fff" opacity=".92"/><rect x="-66" y="-46" width="96" height="10" rx="5" fill="${C.sec}" opacity=".6"/><rect x="-66" y="-28" width="70" height="10" rx="5" fill="${C.sec}" opacity=".4"/></g>`;
+}
+function confete(t,t0,cx,cy,n=46){ if(t<t0||t>t0+2.2) return ''; const p=t-t0; let s='';
+  for(let i=0;i<n;i++){ const a=rnd(i)*Math.PI*2, v=380+rnd(i+7)*520; const x=cx+Math.cos(a)*v*p*0.9, y=cy+Math.sin(a)*v*p*0.7+620*p*p; const r=rnd(i+3)*360+p*400;
+    const col=[C.esm,C.ouro,C.rosa,'#fff',C.tinta][i%5]; s+=`<rect x="${x}" y="${y}" width="16" height="9" rx="2" fill="${col}" transform="rotate(${r} ${x} ${y})" opacity="${1-lin(p,1.6,2.2)}"/>`; } return s; }
+function brilhos(t,cx,cy,R,op){ let s=''; for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+t*0.6, rr=R*(0.9+0.15*Math.sin(t*3+i)); const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr, k=10+8*Math.abs(Math.sin(t*4+i));
+  s+=`<path d="M${x} ${y-k} L${x+k*0.3} ${y-k*0.3} L${x+k} ${y} L${x+k*0.3} ${y+k*0.3} L${x} ${y+k} L${x-k*0.3} ${y+k*0.3} L${x-k} ${y} L${x-k*0.3} ${y-k*0.3}Z" fill="${C.ouro}" opacity="${op}"/>`;} return s; }
+
+// ---------- legendas palavra por palavra ----------
+const grupos=[]; {let g=[]; D.caps.forEach(c=>{ if(c.f==='f8'||c.f==='f9'||c.f==='f3') return; if(g.length&&(g[0].f!==c.f||g.length>=3)){grupos.push(g);g=[];} g.push(c);}); if(g.length) grupos.push(g);}
+const FIM={};D.caps.forEach(c=>{FIM[c.f]=c;}); const PONT={f1:'?',f2:'.',f4:',',f5:',',f6:'.',f7:'.'};
+function legenda(t,y,noite){
+  const g=grupos.find(g=>t>=g[0].s-0.04&&t<=g[g.length-1].e+0.25); if(!g) return '';
+  const k=back(lin(t,g[0].s-0.04,g[0].s+0.14));
+  const words=g.map(c=>{ const on=t>=c.s&&t<=c.e+0.1; let w=c.w; if(FIM[c.f]===c && PONT[c.f]) w+=PONT[c.f]; if(c.f==='f7'&&w==='você') w='você?';
+     return `<tspan fill="${on?(noite?'#FFB3D0':C.esm):(noite?'#fff':C.tinta)}">${esc(w)}</tspan>`; }).join(' ');
+  return `<g transform="translate(540 ${y}) scale(${k})"><text x="0" y="0" text-anchor="middle" font-size="80" font-weight="700" stroke="${noite?C.n1:'#fff'}" stroke-width="${noite?16:22}" stroke-linejoin="round" paint-order="stroke">${words}</text></g>`;
+}
+
+// ---------- telas do sistema ----------
+const TELAS=__TELAS__;
+const phone=document.getElementById('phone'), imA=document.getElementById('imA'), imB=document.getElementById('imB'), tapEl=document.getElementById('tap');
+// roteiro do celular: cada passo = tela, entrada, foco
+const PASSOS=__PASSOS__;
+let ultA='',ultB='';
+function setImg(el,src,cache){ if(el.dataset.src!==src){ el.src=src; el.dataset.src=src; } }
+
+window.seek=function(t){
+  let bg='', fg='';
+  // ======== fundos ========
+  // dia: 0 noite | 1 dia
+  const dia = t<6.35?0 : t<14.15?1 : t<16.6?0 : 1;
+  const noiteBg = `<defs><radialGradient id="gN" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${C.n2}"/><stop offset="1" stop-color="${C.n1}"/></radialGradient>
+    <radialGradient id="gD" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="${C.blush}"/></radialGradient>
+    <pattern id="pts" width="54" height="54" patternUnits="userSpaceOnUse"><circle cx="27" cy="27" r="2.4" fill="${C.esm}" opacity=".10"/></pattern></defs>`;
+  bg+=noiteBg;
+  const diaLayer = `<rect width="1080" height="1920" fill="url(#gD)"/><rect width="1080" height="1920" fill="url(#pts)"/>
+     <circle cx="${960+Math.sin(t*0.7)*20}" cy="${300+Math.cos(t*0.5)*20}" r="210" fill="${C.blush}" opacity=".7"/><circle cx="${110+Math.cos(t*0.6)*18}" cy="${1500+Math.sin(t*0.8)*18}" r="260" fill="${C.blush}" opacity=".6"/>`;
+  const noiteLayer = `<rect width="1080" height="1920" fill="url(#gN)"/>${estrelas(1,t)}`;
+  // transições: máscara circular (virada) 6.35-6.95 ; página do calendário caindo (14.15-14.55) ; lua vira círculo (16.3-16.9)
+  if(t<6.35){ bg+=noiteLayer; }
+  else if(t<7.0){ const r=eo(lin(t,6.35,6.95))*2300; bg+=noiteLayer+`<clipPath id="cm"><circle cx="540" cy="1250" r="${r}"/></clipPath><g clip-path="url(#cm)"><rect width="1080" height="1920" fill="${C.esm}"/></g>`+
+      `<clipPath id="cm2"><circle cx="540" cy="1250" r="${Math.max(0,r-140)}"/></clipPath><g clip-path="url(#cm2)">${diaLayer}</g>`; }
+  else if(t<14.15){ bg+=diaLayer; }
+  else if(t<14.6){ const k=eio(lin(t,14.15,14.55)); bg+=diaLayer+`<g transform="translate(0 ${-1920+k*1920})">${noiteLayer}<path d="M0 1920 Q540 ${1920+180*(1-k)} 1080 1920 V1990 H0Z" fill="${C.n1}"/></g>`; }
+  else if(t<16.6){ bg+=noiteLayer; }
+  else { const k=eio(lin(t,16.6,17.05)); bg+=noiteLayer+`<clipPath id="cl"><circle cx="${mix(860,540,k)}" cy="${mix(560,900,k)}" r="${mix(70,2300,ei(k))}"/></clipPath><g clip-path="url(#cl)">${diaLayer}</g>`; }
+
+  // câmera (tremor e aproximação)
+  let cam = 1 + 0.05*lin(t,0,2.6);
+  let shx=0, shy=0; const sh=(t0,d,a)=>{ if(t>=t0&&t<t0+d){ const p=1-(t-t0)/d; shx+=Math.sin(t*95)*a*p; shy+=Math.cos(t*80)*a*p; } };
+  sh(0.6,0.35,18); sh(6.35,0.3,22); sh(5.0,0.85,6*lin(t,5.0,5.85));
+  const camT=`translate(${540+shx} ${960+shy}) scale(${cam}) translate(-540 -960)`;
+
+  // ======== CENA 1 + 2 (0 – 6.35) ========
+  if(t<6.5){
+    let g='';
+    // 23h47 com impacto
+    const k23=lin(t,0.6,0.78), s23 = t<0.6?0 : mix(2.4,1,eo(k23)) ;
+    if(t>=0.6) g+=`<g transform="translate(540 330) scale(${s23})" opacity="${(1-lin(t,5.6,5.9))}"><text x="0" y="0" text-anchor="middle" font-size="220" font-weight="700" fill="#fff" letter-spacing="-6">23h47</text></g>`;
+    g+=lua(905,690,52,1-lin(t,5.8,6.3),C.n2);
+    // mascote: dorme -> susto/pulo -> exausta digitando -> some sob balões -> prepara -> pula -> pisa (Chega!)
+    let my=1080, msx=1, msy=1, mol='fechado', sob=0, bL=20, bR=-20, top=0, suor=0, bocaF=null, pernas=1, rot=-3, olh=[0,0];
+    if(t<0.75){ my=1080+Math.sin(t*3)*4; msy=1+0.015*Math.sin(t*3); mol='fechado'; bocaF={v:'M',a:0}; }
+    else if(t<1.35){ // prepara + pulo + queda
+      const p=lin(t,0.75,0.85); const j=lin(t,0.85,1.25);
+      msx=t<0.85?mix(1,1.14,p):t<1.25?mix(0.86,1,j):1; msy=t<0.85?mix(1,0.86,p):t<1.25?mix(1.16,1,j):1;
+      my=t<0.85?1080: 1080-Math.sin(Math.PI*j)*170; mol='susto'; sob=1; bL=150; bR=-150; top=-25*Math.sin(j*Math.PI*2); bocaF={v:'O!',a:0}; rot=0; pernas=j>0.1&&j<0.9?0:1;
+      if(t>1.25){ const q=lin(t,1.25,1.35); msx=mix(1.16,1,q); msy=mix(0.84,1,q); }
+    } else if(t<2.6){ mol='susto'; sob=mix(1,0.4,lin(t,1.4,2.4)); bL=mix(150,40,eo(lin(t,1.35,1.8))); bR=-bL; top=12*Math.sin((t-1.35)*14)*Math.exp(-(t-1.35)*4); rot=0; olh=[0.6,0.5]; }
+    else if(t<5.75){ // digitando exausta
+      mol='meio'; sob=-0.2; const f=Math.sin(t*28); bL=70+f*22; bR=-(70-f*22); suor=lin(t,3.2,4.0)*(0.5+0.5*Math.sin(t*2)); my=1080+Math.abs(Math.sin(t*14))*-6; rot=Math.sin(t*14)*1.5; olh=[0.5,0.8];
+    } else if(t<6.0){ const p=lin(t,5.75,5.95); mol='aberto'; sob=-1; msx=mix(1,1.16,eo(p)); msy=mix(1,0.84,eo(p)); bL=-10; bR=10; bocaF={v:'sorriso',a:0}; }
+    else { const j=lin(t,5.95,6.33); mol='aberto'; sob=-1; my=1080-Math.sin(Math.PI*j)*200; msx=t<6.33?mix(0.88,1,j):mix(1.22,1,lin(t,6.33,6.5)); msy=t<6.33?mix(1.14,1,j):mix(0.8,1,lin(t,6.33,6.5)); bL=160; bR=-160; top=-20; pernas=j<0.9?0:1; }
+    const mz = t<5.75?1: 1; // tamanho
+    g+=mascote({x:540,y:my+150,s:1.8*mz,sx:msx,sy:msy,rot,olhos:mol,sob,olhar:olh,bL,bR,topete:top,suor,bocaF,pernas},t);
+    if(t<0.75) g+=zzz(t,770,850,1);
+    // celular genérico vibrando
+    const vib = t<1.2 ? Math.sin(t*120)*6 : 0;
+    if(t<1.9) g+=celularGenerico(900+vib+eo(lin(t,1.4,1.9))*400, 1270, -14+vib*0.3, 0.72, '#3D2A52');
+    // notificação
+    g+=balao(540,560,'Oi! Tem horário amanhã?',lin(t,0.15,0.4)*(1-lin(t,5.75,5.95)),0,{hora:'23:47',fs:46});
+    // chuva de balões (cena 2)
+    const B=['Tem horário sábado?','Quanto é a mão?','Ainda tá acordada?','Oi??','Pode às 7h?','Me encaixa amanhã?','Aceita Pix?','Oiii','E a cutícula?'];
+    const TB=[2.95,3.3,3.62,3.9,4.15,4.38,4.58,4.76,4.92];
+    B.forEach((tx,i)=>{ const t0=TB[i]; if(t<t0) return; const tx_=140+rnd(i+11)*800, ty=780+rnd(i+21)*560, r=(rnd(i+31)-0.5)*16;
+       const fall=eo(lin(t,t0,t0+0.22)); let y=mix(-120,ty,fall); let x=tx_, sc=1, op=1;
+       if(t>5.85){ const e=eo(lin(t,5.85,6.25)); const a=Math.atan2(ty-1050,tx_-540); x=tx_+Math.cos(a)*1100*e; y=ty+Math.sin(a)*1100*e; op=1-e; }
+       const tremor=t>5.0&&t<5.85? Math.sin(t*70+i)*6*lin(t,5.0,5.8):0;
+       g+=balao(x+tremor,y,tx,1,r,{fs:42,op}); });
+    // "Chega!"
+    if(t>=6.0&&t<6.6){ const k=back(lin(t,6.0,6.12)); g+=`<g transform="translate(540 1530) scale(${k}) rotate(-4)" opacity="${1-lin(t,6.45,6.6)}"><text x="0" y="0" text-anchor="middle" font-size="190" font-weight="700" fill="${C.esm}" stroke="#fff" stroke-width="14" paint-order="stroke">Chega!</text></g>`; }
+    fg+=`<g transform="${camT}">${g}</g>`;
+    if(t<5.95) fg+=legenda(t,1520,true);
+  }
+
+  // ======== CENA 3→4: sistema (6.5 – 14.3) ========
+  phone.style.display='none';
+  if(t>=6.45&&t<14.35){
+    let g='';
+    // mascote vai para o canto e reage
+    const mk=eio(lin(t,6.5,7.1));
+    let mol='estrela', sob=0.6, bL=mix(160,30,mk), bR=mix(-160,-30,mk), bocaF=null, extra=0, olh=[0.8,-0.4];
+    if(t>7.9){ mol='aberto'; bR=-110+Math.sin(t*3)*8; } // aponta para o celular
+    if(t>10.3&&t<11.9){ mol='pisca'; bR=-150; extra=Math.abs(Math.sin((t-10.3)*8))*-30*(1-lin(t,10.9,11.3)); }
+    if(t>12.9&&t<14.0){ mol='feliz'; bL=165; bR=-165; extra=-Math.abs(Math.sin((t-12.9)*9))*60; }
+    const idle=Math.sin(t*2.4)*6;
+    g+=mascote({x:mix(540,165,mk),y:mix(1080,1260,mk)+idle+extra,s:mix(1.8,0.85,mk),olhos:mol,sob,olhar:olh,bL,bR,bocaF,topete:Math.sin(t*5)*6},t);
+    g+=confete(t,12.95,540,700);
+    if(t<7.3) g+=brilhos(t,mix(540,165,mk),mix(780,1050,mk),220*mix(1,0.6,mk),1-lin(t,6.9,7.3));
+    fg+=g;
+    // celular 3D
+    phone.style.display='block';
+    let ent=eo(lin(t,6.75,7.45)), sai=ei(lin(t,13.95,14.3));
+    let ry=mix(-38,-8,ent)+ Math.sin(t*0.9)*3, rx=mix(18,4,ent), ty=mix(1500,0,ent)+sai*-1300, sc=mix(0.8,1,ent);
+    // foco/zoom
+    let fz=1, fx=0.5, fy=0.5;
+    for(const z of __ZOOMS__){ if(t>=z.t0&&t<=z.t1){ const k=eio(lin(t,z.t0,z.t0+0.35))*(1-eio(lin(t,z.t1-0.35,z.t1))); fz=mix(1,z.z,k); fx=mix(0.5,z.x,k); fy=mix(0.5,z.y,k); ry=mix(ry,0,k); rx=mix(rx,0,k);} }
+    const ox=(0.5-fx)*484*fz*0.9, oy=(0.5-fy)*1048*fz*0.9;
+    phone.style.transform=`translate(${ox+60}px, ${ty+oy-10}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc*fz})`;
+    // telas
+    let ia=0; for(let i=0;i<PASSOS.length;i++){ if(t>=PASSOS[i].t) ia=i; }
+    const cur=PASSOS[ia], prev=PASSOS[Math.max(0,ia-1)];
+    const tr=lin(t,cur.t,cur.t+0.3), e=eio(tr);
+    setImg(imA,TELAS[cur.tela]); setImg(imB,TELAS[prev.tela]);
+    if(ia>0 && tr<1){ imA.style.transform=`translateX(${(1-e)*484}px)`; imB.style.transform=`translateX(${-e*160}px)`; imB.style.display='block'; imB.style.filter=`brightness(${1-e*0.2})`; }
+    else { imA.style.transform=''; imB.style.display='none'; }
+    // rolagem dentro da tela
+    const sc_=cur.scroll? kf(t,cur.scroll) : 0; imA.style.top=(-sc_)+'px';
+    // toque
+    let tapOn=false;
+    for(const tp of __TOQUES__){ const k=lin(t,tp.t,tp.t+0.45); if(t>=tp.t-0.25&&t<tp.t+0.45){ tapOn=true; const pre=lin(t,tp.t-0.25,tp.t);
+      tapEl.style.left=(tp.x*484)+'px'; tapEl.style.top=(tp.y*1048-sc_)+'px';
+      const r=t<tp.t? mix(1.4,0.7,pre) : mix(0.7,1.8,k); const op=t<tp.t? pre*0.7 : (1-k)*0.8;
+      tapEl.style.transform=`scale(${r})`; tapEl.style.background=t<tp.t?'rgba(33,22,31,.35)':'transparent'; tapEl.style.border=`8px solid rgba(163,18,74,${op})`; tapEl.style.opacity=t<tp.t?pre:1; } }
+    tapEl.style.display=tapOn?'block':'none';
+    // rótulo do passo (acima do celular)
+    fg+=legenda(t,1520,false);
+  }
+
+  // ======== CENA 5: descanso (14.15 – 16.9) ========
+  if(t>=14.3&&t<16.95){
+    let g='';
+    const k=back(lin(t,14.45,14.85));
+    const resp=Math.sin(t*2.2);
+    g+=lua(860,560,70,1,C.n2);
+    g+=mascote({x:540,y:1120,s:1.8*clamp(k,0.01,2),sx:1+resp*0.012,sy:1-resp*0.015,olhos:'fechado',sob:0.2,bL:15,bR:-15,blush:1,bocaF: (vis(t).a>0.05?null:{v:'M',a:0}),topete:resp*3,rot:-2},t);
+    g+=zzz(t,780,820,1);
+    const kt=lin(t,15.3,15.7);
+    g+=`<text x="540" y="380" text-anchor="middle" font-size="66" font-weight="700" fill="#F5D7E2" opacity="${kt}">A página trabalha por você.</text>`;
+    fg+=`<g opacity="${1-lin(t,16.6,16.95)}">${g}</g>`;
+    fg+=legenda(t,1520,true);
+  }
+
+  // ======== CENA 6: oferta + chamada (16.6 – fim) ========
+  if(t>=16.75){
+    let g='';
+    const W=w=>D.caps.find(c=>c.f==='f8'&&c.w.toLowerCase().startsWith(w));
+    const tw = w=>{ const c=W(w); return c?c.s:99; };
+    const ent=eo(lin(t,16.9,17.4));
+    // marca
+    const kb=back(lin(t,tw('dia')-0.05,tw('dia')+0.25));
+    const sai1 = eio(lin(t,F.f9-0.25,F.f9+0.15));
+    g+=`<g transform="translate(540 ${320-sai1*120}) scale(${kb*(1-sai1*0.25)})" opacity="${1-sai1}"><text x="0" y="0" text-anchor="middle" font-size="128" font-weight="700" fill="${C.tinta}" letter-spacing="-2">Dia <tspan fill="${C.esm}">e</tspan> Beleza</text></g>`;
+    const l1=lin(t,tw('agenda')-0.05,tw('agenda')+0.2), l2=lin(t,tw('poucos')-0.05,tw('poucos')+0.2);
+    g+=`<g opacity="${1-sai1}"><text x="540" y="430" text-anchor="middle" font-size="74" fill="${C.tinta}" opacity="${l1}" transform="translate(0 ${(1-eo(l1))*30})">Agenda online completa</text>
+       <text x="540" y="530" text-anchor="middle" font-size="74" font-weight="700" fill="${C.esm}" opacity="${l2}" transform="translate(0 ${(1-eo(l2))*30})">em poucos minutos</text></g>`;
+    const chip=(x,y,txt,k,w)=> k<=0?'':`<g transform="translate(${x} ${y}) scale(${back(k)})"><rect x="${-w/2}" y="-48" width="${w}" height="96" rx="48" fill="${C.esm}"/><text x="0" y="17" text-anchor="middle" font-size="50" font-weight="700" fill="#fff">${txt}</text></g>`;
+    const c1=lin(t,tw('teste')-0.05,tw('teste')+0.22), c2=lin(t,tw('sem')-0.05,tw('sem')+0.22);
+    g+=`<g opacity="${1-sai1}">${chip(320,690,'14 dias grátis',c1,440)}${chip(780,690,'sem cartão',c2,360)}</g>`;
+    // mascote acena, depois aponta para o cartão
+    const cta=eo(lin(t,F.f9-0.1,F.f9+0.4));
+    const acena = t<F.f9 ? Math.sin(t*9)*35 : 0;
+    g+=mascote({x:mix(540,540,cta),y:mix(mix(1700,1330,ent),1420,cta)+Math.sin(t*3)*6,s:mix(1.75,1.35,cta),olhos: t>F.f9+0.6&&((t*1.3)%2.2)<0.25?'pisca':'aberto',sob:0.4,bL:t<F.f9?20:30,bR:t<F.f9?-150+acena:-175,topete:Math.sin(t*5)*6,olhar:[0,-0.6]},t);
+    if(t<17.6) g+=brilhos(t,540,1050,260,1-lin(t,17.2,17.6));
+    // cartão do WhatsApp
+    if(t>=F.f9-0.15){ const k=back(lin(t,F.f9-0.15,F.f9+0.2)); const pulse=1+0.02*Math.sin(t*6);
+      g+=`<g transform="translate(540 600) scale(${k*pulse})">
+        <rect x="-430" y="-240" width="860" height="480" rx="56" fill="#fff" stroke="${C.linha}" stroke-width="4"/>
+        <rect x="-430" y="-240" width="860" height="480" rx="56" fill="none" stroke="${C.esm}" stroke-width="6" opacity=".25"/>
+        <g transform="translate(0 -128)"><circle r="62" fill="${C.esm}"/><path d="M-30 -20 h60 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-30 l-22 18 v-18 h-8 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z" fill="#fff"/></g>
+        <text x="0" y="0" text-anchor="middle" font-size="64" font-weight="700" fill="${C.tinta}">Chama no WhatsApp</text>
+        <text x="0" y="92" text-anchor="middle" font-size="78" font-weight="700" fill="${C.esm}">(11) 93335-8205</text>
+        <text x="0" y="170" text-anchor="middle" font-size="40" fill="${C.sec}">ou toque no link da bio</text></g>`;
+      // seta da mascote para o cartão
+    }
+    fg+=g;
+  }
+  document.getElementById('bg').innerHTML=bg;
+  document.getElementById('fg').innerHTML=fg;
+};
+window.seek(0);
+</script></body></html>
