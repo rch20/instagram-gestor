@@ -1,0 +1,64 @@
+name: Estudar Reel de referência
+
+# 04/12/2026: baixa um Reel de referência (link direto do vídeo no CDN do Instagram, obtido pelo coletor),
+# tira quadros a cada 2 s e transcreve o áudio. O resultado vai para o branch "estudos" (não mexe no main).
+# Não publica nada. Conteúdo de terceiros é só referência: nunca copiar.
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Link direto do vídeo (cdninstagram.com)"
+        required: true
+      nome:
+        description: "Nome da pasta (ex.: 2026-12-04_brunoluis-agenda)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  estudar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Validar
+        env:
+          URL: ${{ inputs.video_url }}
+          NOME: ${{ inputs.nome }}
+        run: |
+          case "$URL" in https://*.cdninstagram.com/*|https://*.fbcdn.net/*) ;; *) echo "::error::Link precisa ser do CDN do Instagram"; exit 1;; esac
+          echo "$NOME" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo "::error::Nome inválido"; exit 1; }
+      - name: Baixar e extrair
+        env:
+          URL: ${{ inputs.video_url }}
+          NOME: ${{ inputs.nome }}
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p "out/$NOME/quadros"
+          curl -sSL -A "Mozilla/5.0" -o video.mp4 "$URL"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4 | tee "out/$NOME/duracao.txt"
+          ffmpeg -loglevel error -i video.mp4 -vf "fps=1/2,scale=360:-2" -q:v 4 "out/$NOME/quadros/q_%03d.jpg"
+          ffmpeg -loglevel error -i video.mp4 -ac 1 -ar 16000 audio.wav
+          pip install -q faster-whisper
+          python3 - "$NOME" <<'PY'
+          import sys
+          from faster_whisper import WhisperModel
+          nome = sys.argv[1]
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, _ = m.transcribe("audio.wav", language="pt")
+          with open(f"out/{nome}/transcricao.txt", "w") as f:
+              for s in segs:
+                  f.write(f"[{s.start:6.1f}-{s.end:6.1f}] {s.text.strip()}\n")
+          PY
+          cat "out/$NOME/transcricao.txt"
+      - name: Salvar no branch estudos
+        env:
+          NOME: ${{ inputs.nome }}
+        run: |
+          git init -q repo && cd repo
+          git config user.name "estudar-reel"
+          git config user.email "actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin estudos; then git checkout -q -b estudos FETCH_HEAD; else git checkout -q --orphan estudos; fi
+          mkdir -p estudos && rm -rf "estudos/$NOME" && cp -r "../out/$NOME" "estudos/$NOME"
+          git add estudos && git commit -qm "Estudo de Reel: $NOME" && git push -q origin estudos
