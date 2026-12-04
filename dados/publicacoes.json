@@ -877,5 +877,24 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-04_reel-envelopes-janeiro",
+    "formato": "reel",
+    "canal": "manual",
+    "pilar": "Dica de gestão (estratégia sazonal)",
+    "objetivo": "alcance + salvamentos / mostrar o link de agendamento em uso",
+    "formula": "Reel animado 34 s, voz Francisca; ideia inspirada no Reel de @brunoluissmkt (DgY3kw6xblD), sem copiar falas nem imagens",
+    "legenda": "Janeiro costuma ser o mês mais fraco do salão. Dá para começar a resolver agora, em dezembro.\n\nComo funciona:\n1. Monte uma parede de envelopes no salão.\n2. Cada cliente atendida em dezembro tira um.\n3. Dentro, um vale de 10, 15 ou 20% para outro serviço.\n4. A regra: o vale só vale em janeiro.\n5. No vale, coloque o link da sua agenda online. Ela já escolhe o horário de janeiro ali mesmo, sem te chamar no WhatsApp.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #agendaonline #manicure #designdesobrancelhas #esteticista",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2026-12-04_reel-envelopes-janeiro",
+    "agendado_para": null,
+    "historico": [
+      {
+        "data": "2026-12-04T07:55:00-03:00",
+        "estado": "aprovado",
+        "nota": "Pedido do dono no chat (\"vamos fazer esse vídeo estratégico para eu postar\"): formato animado, chamada padrão, ele publica manual pelo app. Fora da fila da API; não conta para os limites automáticos."
+      }
+    ]
   }
 ]
