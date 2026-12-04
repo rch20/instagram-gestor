@@ -1,0 +1,17 @@
+{
+  "voz": "pt-BR-FranciscaNeural",
+  "rate": "+6%",
+  "pitch": "+0Hz",
+  "falas": [
+    {"id": "f1", "texto": "Janeiro costuma ser o mês mais fraco do salão."},
+    {"id": "f2", "texto": "Dá para resolver isso agora, em dezembro."},
+    {"id": "f3", "texto": "Monte uma parede de envelopes."},
+    {"id": "f4", "texto": "Cada cliente atendida em dezembro tira um."},
+    {"id": "f5", "texto": "Dentro, um vale de dez, quinze ou vinte por cento, para outro serviço."},
+    {"id": "f6", "texto": "A regra: o vale só vale em janeiro."},
+    {"id": "f7", "texto": "E o pulo do gato: no vale, coloque o link da sua agenda online."},
+    {"id": "f8", "texto": "Ela já escolhe o horário de janeiro ali mesmo, sem te chamar no WhatsApp."},
+    {"id": "f9", "texto": "Dia e Beleza. Agenda online completa em poucos minutos. Teste grátis, sem cartão."},
+    {"id": "f10", "texto": "Toque no link da bio!"}
+  ]
+}
