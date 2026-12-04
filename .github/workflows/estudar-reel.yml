@@ -41,11 +41,13 @@ jobs:
           ffmpeg -loglevel error -i video.mp4 -ac 1 -ar 16000 audio.wav
           pip install -q faster-whisper
           python3 - "$NOME" <<'PY'
-          import sys
+          import sys, wave, numpy as np
           from faster_whisper import WhisperModel
           nome = sys.argv[1]
           m = WhisperModel("small", device="cpu", compute_type="int8")
-          segs, _ = m.transcribe("audio.wav", language="pt")
+          w = wave.open("audio.wav")
+          audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+          segs, _ = m.transcribe(audio, language="pt")
           with open(f"out/{nome}/transcricao.txt", "w") as f:
               for s in segs:
                   f.write(f"[{s.start:6.1f}-{s.end:6.1f}] {s.text.strip()}\n")
