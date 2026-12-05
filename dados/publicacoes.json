@@ -911,7 +911,7 @@
     "objetivo": "salvamentos",
     "formula": "IG5 listicle (ig-carousel-planner)",
     "legenda": "Pedido de agendamento chegou: ele já vale ou espera você olhar? No Dia e Beleza, quem escolhe é você, com uma chave só.\n\nEm Configurações, a opção \"Aprovar cada agendamento\" faz cada pedido da sua página ficar em Aprovações até você confirmar ou recusar. Enquanto isso, a cliente vê \"Aguardando aprovação\". Se não der, você recusa com o motivo e pode sugerir outra data e horário.\n\nCom a chave desligada, o horário é confirmado na hora e a cliente não fica esperando a sua resposta. Aprovar antes combina com quem faz muito serviço que pede avaliação; confirmar na hora combina com serviço simples e dia corrido de atendimento.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #cabeleireira #lashdesigner #agendamentoonline",
-    "estado": "rascunho",
+    "estado": "aprovado",
     "pasta_artes": "artes/2026-12-15_aprovar-cada-agendamento",
     "agendado_para": "2026-12-15T12:00:00-03:00",
     "link": null,
@@ -921,7 +921,13 @@
         "data": "2026-12-05T13:50:00-03:00",
         "estado": "rascunho",
         "nota": "Criado pela rotina da tarde para a vaga de terça 15/12 12h. Tema novo (aprovação manual nunca saiu). Recurso conferido no código em 05/12 (diaebelezaultimate 37f4252): SettingsTab.jsx, opção 'Aprovar cada agendamento' em Configurações (vale para o salão todo: require_appointment_approval do tenant); routes/appointments.py cria o pedido como pending_approval; ApprovalsTab.jsx mostra em Aprovações com Aprovar/Recusar; recusa exige motivo e aceita sugestão opcional de data/hora que a cliente vê (server.py reject + avisos_email); status para a cliente 'Aguardando aprovação' (utils/statusAgendamento.js). Desligada: confirmado na hora (ou aguardando o sinal, se a profissional cobra). Sem trava de plano: o post não cita plano. Carrossel: o par 15/12–17/12 já tem Reel (17/12). Rodízio: 10/12 beleza, 12/12 beleza, 17/12 clínica → 15/12 beleza, assunto de decisão do dono do salão."
+      },
+      {
+        "data": "2026-12-05T13:40:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação. Checklist: gancho em 118 caracteres; um chamado (chamado padrão do dono: link da bio ou WhatsApp do perfil; a última lâmina só resume, sem botão); 5 hashtags; 0 emoji; sem vocabulário de IA; nenhum número de resultado nem preço; recursos conferidos no código em 05/12 (diaebelezaultimate 37f4252); artes geradas por gerar-artes.yml (execução 47542703684): 7 lâminas 1080x1350 JPEG conferidas, texto legível, nada cortado. Canal api, ter 15/12 12h (1º post da semana 14–20/12; 7º de dezembro pela API)."
       }
-    ]
+    ],
+    "aprovado_por": "automacao"
   }
 ]
