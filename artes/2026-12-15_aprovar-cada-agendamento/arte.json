@@ -1,0 +1,41 @@
+{
+  "formato": "post",
+  "laminas": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Salão de beleza",
+      "titulo": "Confirmar na hora\nou **aprovar antes**?",
+      "texto": "Uma chave nas Configurações decide se o pedido da cliente já vale ou espera você. Veja qual combina com o seu salão."
+    },
+    {
+      "numero": "1",
+      "titulo": "Onde fica",
+      "texto": "Configurações, opção Aprovar cada agendamento. A chave vale para todos os pedidos que chegam pela sua página."
+    },
+    {
+      "numero": "2",
+      "titulo": "Ligada: você decide",
+      "texto": "O pedido aparece em Aprovações e a cliente vê Aguardando aprovação até você confirmar ou recusar."
+    },
+    {
+      "numero": "3",
+      "titulo": "Combina com aprovar",
+      "texto": "Muito serviço que pede avaliação antes, como alongamento, mechas ou correção de cor, e cliente nova pedindo procedimento longo."
+    },
+    {
+      "numero": "4",
+      "titulo": "Recusa com outra opção",
+      "texto": "Não deu? Recuse com o motivo e, se quiser, sugira outra data e horário. A cliente vê a sua sugestão."
+    },
+    {
+      "numero": "5",
+      "titulo": "Desligada: confirma na hora",
+      "texto": "Combina com serviço simples e com quem passa o dia atendendo sem olhar o celular. A cliente não fica esperando a sua resposta."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Resumo **para salvar**",
+      "texto": "Serviço que pede avaliação: aprovar antes. Serviço simples e dia corrido: confirmar na hora. Você troca a chave quando quiser."
+    }
+  ]
+}
