@@ -1,0 +1,14 @@
+{
+  "voz": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "falas": [
+    {"id": "f1", "texto": "Ficha de anamnese no papel?"},
+    {"id": "f2", "texto": "Some, molha, e ninguém entende a letra."},
+    {"id": "f3", "texto": "No Dia e Beleza, você preenche no celular,"},
+    {"id": "f4", "texto": "a cliente assina com o dedo,"},
+    {"id": "f5", "texto": "e você manda a cópia no WhatsApp."},
+    {"id": "f6", "texto": "Teste grátis, sem cartão."},
+    {"id": "f7", "texto": "Chama a gente no WhatsApp!"}
+  ]
+}
