@@ -935,5 +935,26 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-19_reel-encaixe-sabado",
+    "formato": "reel",
+    "pilar": "Rotina do negócio (humor e identificação)",
+    "segmento": "Beleza",
+    "objetivo": "alcance e seguidores",
+    "formula": "IG3 situação reconhecível (ig-caption-writer)",
+    "legenda": "Sábado, 18h, agenda lotada: \"tem um encaixinho hoje? É rapidinho\". O rapidinho: alongamento com decoração, pé e mão.\n\nSe você resolver encaixar, use a Exceção de agenda no Dia e Beleza. Aquele horário fica ocupado e as outras clientes não conseguem marcar nele pela sua página.\n\nVai marcar a cliente na mão? Se o horário bater com o de outra, o sistema avisa antes. Combinou com as duas, é só tocar em \"Marcar mesmo assim\".\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#naildesigner #manicure #alongamentodeunhas #salaodebeleza #agendamentoonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-19_reel-encaixe-sabado",
+    "agendado_para": "2026-12-19T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "historico": [
+      {
+        "data": "2026-12-09T13:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para a vaga de sábado 19/12 10h. Tema da reserva (encaixe no sábado), com ângulo novo: em vez dos horários livres da página (Reel de 26/11), mostra Exceção de agenda e o aviso de conflito. Reel animado de 17 s; a conversa é ilustrativa, não é tela do sistema. Conferido no código em 09/12 (diaebelezaultimate 65ad5fd): EntradaAgenda.jsx (exceção ocupa o horário; clientes não agendam nele), utils/encaixe.js e utils/agenda.py conferir_encaixe (agendamento manual por cima de outro avisa e oferece 'Marcar mesmo assim')."
+      }
+    ]
   }
 ]

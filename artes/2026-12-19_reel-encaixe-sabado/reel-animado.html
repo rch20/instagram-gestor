@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel animado 19/12 (09/12/2026). Humor: a cliente que pede encaixe no sábado. A conversa é ilustrativa (balões genéricos),
+     não é tela do sistema. Recurso citado: Exceção de agenda + aviso de conflito (diaebelezaultimate 65ad5fd). -->
+<style>
+@font-face{font-family:B;src:url(../../ferramentas/artes/fontes/bricolage-400.ttf);font-weight:400}
+@font-face{font-family:B;src:url(../../ferramentas/artes/fontes/bricolage-700.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBF6F7;font-family:B,sans-serif;color:#21161F;-webkit-font-smoothing:antialiased}
+#barra{position:absolute;left:0;top:0;height:10px;background:#A3124A}
+.marca{position:absolute;left:88px;top:170px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700}
+.marca i{width:18px;height:18px;border-radius:50%;background:#A3124A}
+.c{position:absolute;left:88px;width:870px}
+.etq{font-size:34px;font-weight:700;color:#A3124A;letter-spacing:.09em;text-transform:uppercase;margin-bottom:34px}
+.h{font-weight:700;letter-spacing:-.04em;line-height:1.02}
+em{font-style:normal;color:#A3124A}
+p{font-size:46px;color:#5E525A;margin-top:44px;line-height:1.35}
+.b{position:absolute;padding:34px 44px;border-radius:44px;font-size:54px;line-height:1.22;max-width:760px}
+.ela{left:88px;background:#fff;border:3px solid #EADDE3;border-bottom-left-radius:10px;transform-origin:left bottom}
+.eu{right:122px;background:#A3124A;color:#fff;border-bottom-right-radius:10px;transform-origin:right bottom}
+#site{position:absolute;left:88px;top:1500px;font-size:34px;color:#5E525A}
+</style></head><body>
+<div id="barra"></div><div class="marca"><i></i>Dia e Beleza</div>
+
+<div id="c1" class="c" style="top:580px"><div class="etq">Sábado, 18h</div>
+<div class="h" style="font-size:158px">“Tem um<br><em>encaixinho</em><br>hoje?”</div></div>
+
+<div id="c2">
+<div class="c h" style="top:300px;font-size:78px" id="t2">Você já sabe<br>como continua:</div>
+<div class="b ela" style="top:570px">Tem um encaixinho hoje?</div>
+<div class="b eu" style="top:730px">Hoje a agenda lotou</div>
+<div class="b ela" style="top:890px">Mas é rapidinho!</div>
+<div class="b eu" style="top:1050px">O que você vai fazer?</div>
+<div class="b ela" style="top:1210px;font-weight:700">Alongamento com decoração, pé e mão</div>
+</div>
+
+<div id="c3" class="c" style="top:560px"><div class="etq">Vai encaixar?</div>
+<div class="h" style="font-size:112px">Segure o<br>horário com a<br><em>Exceção<br>de agenda.</em></div>
+<p>As outras clientes não conseguem marcar nele pela sua página.</p></div>
+
+<div id="c4" class="c" style="top:560px"><div class="etq">Marcou na mão?</div>
+<div class="h" style="font-size:112px">Se bater com<br>outra cliente,<br><em>o sistema<br>avisa.</em></div>
+<p>Combinou com as duas? É só tocar em “Marcar mesmo assim”.</p></div>
+
+<div id="c5" class="c" style="top:600px">
+<div class="h" style="font-size:140px">Encaixe,<br><em>só se você<br>quiser.</em></div>
+<p style="color:#21161F">Teste 14 dias grátis, sem cartão.</p>
+<p style="margin-top:22px;font-size:54px;font-weight:700;color:#A3124A">Link na bio</p></div>
+<div id="site">diaebeleza.com.br</div>
+
+<script>
+window.DURACAO = 17;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=x=>Math.max(0,Math.min(1,x));
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const mola=x=>{x=cl(x);return x>=1?1:1-Math.exp(-6*x)*Math.cos(9*x);};
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const cena=(id,t,a,b)=>{const k=mola(p(t,a,a+.8)),o=eio(p(t,b-.35,b)),e=$(id);
+  e.style.opacity=t<a?0:cl(k*1.6)*(1-o); e.style.transform=`translateY(${(1-k)*60-60*o}px)`;};
+const balao=[2.5,3.3,4.1,4.9,5.8];
+window.seek=t=>{
+  $('#barra').style.width=(t/DURACAO*1080)+'px';
+  // Cena 1: legível já no quadro 0
+  const o1=eio(p(t,1.95,2.3)); const k1=mola(p(t,0,.7));
+  $('#c1').style.opacity=1-o1; $('#c1').style.transform=`translateY(${-60*o1}px) scale(${.97+.03*k1})`; $('#c1').style.transformOrigin='left center';
+  const o2=eio(p(t,7.7,8.1));
+  $('#c2').style.opacity=t<2.2?0:1-o2; $('#t2').style.opacity=cl(p(t,2.2,2.5));
+  $$('.b').forEach((e,i)=>{const k=mola(p(t,balao[i],balao[i]+.6));e.style.opacity=cl(k*2);e.style.transform=`scale(${.8+.2*k})`;});
+  cena('#c3',t,8.1,11.2); cena('#c4',t,11.2,14.2); cena('#c5',t,14.2,99);
+};
+window.seek(0);
+</script></body></html>
