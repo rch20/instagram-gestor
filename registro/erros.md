@@ -13,3 +13,5 @@
 
 - 2026-11-19: falha ao publicar 2026-11-19_reel-vou-comparecer pela API do Instagram: Container 17904333141655226 com status ERROR.
   - Tratado (Tarde 13h40): reel.mp4 com as mesmas características do Reel de 17/11 que saiu normal; provável falha passageira da Meta. Item voltou para 'aprovado' e o publicar-ig.yml foi disparado de novo (1ª nova tentativa, ainda dentro do limite de 3 h).
+
+- 2026-12-09 13h34: gerar-artes.yml falhou no passo Salvar (execução 48350441563): o `git add *.jpg` exige ao menos um JPG e a pasta do Reel só tinha `reel-animado.html`. Resolvido incluindo `capa.jpg` (quadro 0) na pasta; segunda execução ok (48350785406). Para os próximos Reels animados: incluir `arte.json` ou `capa.jpg` antes de disparar.
