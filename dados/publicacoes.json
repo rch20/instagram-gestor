@@ -847,9 +847,9 @@
     "legenda": "Cliente pedindo horário às 23h47 e você respondendo um por um? Deixa a sua página de agendamento trabalhar por você.\n\nPelo link, a cliente escolhe o horário sozinha, paga o sinal no Pix (se você quiser cobrar) e confirma a presença pelo lembrete. As telas do vídeo são reais, do nosso salão de demonstração.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: chama a gente no WhatsApp (11) 93335-8205 ou toque no link da bio.\n\n#agendaonline #salaodebeleza #naildesigner #esteticista",
     "estado": "aprovado",
     "pasta_artes": "artes/2026-12-02_mascote-23h47-v2",
-    "agendado_para": "2026-12-12T10:00:00-03:00",
+    "agendado_para": null,
     "link": null,
-    "canal": "api",
+    "canal": "manual",
     "historico": [
       {
         "data": "2026-12-02T00:40:00-03:00",
@@ -865,6 +865,11 @@
         "data": "2026-12-02T10:30:00-03:00",
         "estado": "aprovado",
         "nota": "Voz trocada a pedido do dono: ele não gostou da Thalita e escolheu a voz 1 (Francisca, sem alterar tom, velocidade +4%) depois de ver o Reel completo com 6 vozes. reel.mp4 refeito com a mesma animação, boca sincronizada com a nova narração; 24,9 s, −14 LUFS."
+      },
+      {
+        "data": "2026-12-10T13:43:25-03:00",
+        "estado": "aprovado",
+        "nota": "Tirado da fila automática a pedido do dono em 10/12: ele mesmo vai postar este Reel agora. Era sáb 12/12 10h. Falta marcar como publicado com o link."
       }
     ],
     "aprovado_por": "automacao"
