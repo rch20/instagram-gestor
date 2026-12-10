@@ -812,10 +812,10 @@
     "objetivo": "salvamentos",
     "formula": "IG5 listicle em passos (ig-carousel-planner)",
     "legenda": "Dezembro lota e cada dia pede uma regra: folga no Natal, horário até mais tarde, sinal para segurar o horário.\n\nNo Dia e Beleza dá para montar isso uma vez, na Agenda especial, sem mexer na agenda do resto do ano. Você escolhe o início e o fim do período, toca nos dias em que não vai atender e escreve o aviso que a cliente vê. Se for estender o expediente, coloca um horário próprio que vale só nessas datas.\n\nNo mesmo lugar você define o sinal do período (porcentagem ou valor fixo), pode deixar a cliente agendar sem cadastro e travar cancelamento e remarcação feitos por ela. A agenda aparece como calendário na sua página e tem link próprio para mandar às clientes.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #cabeleireira #lashdesigner #agendamentoonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-10_agenda-de-fim-de-ano",
     "agendado_para": "2026-12-10T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/p/DgxbZl4IPUN/",
     "canal": "api",
     "historico": [
       {
@@ -827,9 +827,15 @@
         "data": "2026-11-30T13:58:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação. Checklist: gancho em 110 caracteres; um chamado (chamado padrão do dono: link da bio ou WhatsApp do perfil; a última lâmina só resume, sem botão); 5 hashtags; 0 emoji; sem vocabulário de IA; nenhum número de resultado nem preço; recursos conferidos no código em 30/11; artes geradas por gerar-artes.yml (execução 46463219549): 8 lâminas 1080x1350 JPEG conferidas, texto legível, nada cortado. Canal api, qui 10/12 12h (2º post da semana 07–13/12; 5º de dezembro)."
+      },
+      {
+        "data": "2026-12-10T15:00:01.023868+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (carrossel). https://www.instagram.com/p/DgxbZl4IPUN/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18104436584542861"
   },
   {
     "id": "2026-12-12_reel-mascote-23h47",
