@@ -1,0 +1,89 @@
+# Kit de marca do Dia e Beleza para a skill video-motion.
+# Montado em 12/12/2026 a partir do código do site (rch20/diaebelezaultimate:
+# frontend/src/components/site/siteBase.jsx, LandingPage.jsx) e de marca/identidade.md deste repositório.
+# Fonte: Bricolage Grotesque (SIL OFL, licença em fonts/OFL.txt), a mesma do site.
+nombre: Dia e Beleza
+slug: diaebeleza
+sitio: diaebeleza.com.br
+idioma: pt-BR
+idiomas: [pt-BR]
+tagline:
+  pt-BR: "Agenda cheia, sem viver no WhatsApp."
+cta:
+  pt-BR: "Teste 14 dias grátis: link da bio"
+
+colores:                       # tokens do site (.lp em siteBase.jsx)
+  primario: "#A3124A"          # esmalte: botões e destaques
+  secundario: "#F5D7E2"        # blush
+  acento: "#F5D7E2"
+  tinta: "#21161F"
+  fondo_oscuro: "#21161F"
+  fondo_oscuro_2: "#3A1E2E"
+  fondo_claro: "#FBF6F7"       # papel
+  fondo_claro_2: "#F5D7E2"
+  degradado: ["#A3124A", "#C9407A"]
+
+fuentes:
+  titulos:
+    familia: Bricolage Grotesque
+    tracking: -0.03em
+    archivos: {"200 800": fonts/BricolageGrotesque.ttf}
+  texto:
+    familia: Bricolage Grotesque
+    archivos: {"200 800": fonts/BricolageGrotesque.ttf}
+
+logo:
+  icono: assets/icone.png       # o "D" branco no quadrado esmalte (artes/marca_icones/icone-d.html)
+  icono_escala: 1.0
+  separacion: 0.18
+  palabra:                      # no site o logo é a palavra em Bricolage 800 (.lp-marca)
+    texto: Dia e Beleza
+    peso: 800
+    tracking: -0.03em
+    color_oscuro: "#FBF6F7"
+    color_claro: "#21161F"
+
+reglas:
+  prohibidas:
+    # concorrentes (dados/concorrentes.md) e fornecedores da operação
+    - Trinks
+    - Booksy
+    - AppBarber
+    - Simples Agenda
+    - Avec
+    - AgendaPro
+    - Publora
+    - ElevenLabs
+    - Apify
+    - Pagar.me
+    - Rocha
+  permitir_guiones: false
+  permitir_emoji: false
+  aviso_encenado:
+    pt-BR: "Cenas e nomes ilustrativos"
+  rotulos_reales:               # textos que existem no app (conferir no código antes de usar outro)
+    - "Agendar horário"
+    - "Pedir assinatura da cliente"
+    - "Meus pacotes"
+  hechos_verificados:           # só o que o site e o sistema afirmam hoje (conferido no código)
+    - "14 dias grátis, sem cartão de crédito."
+    - "Cada negócio ganha uma página própria de agendamento (seunegocio.diaebeleza.com.br) com a sua cor e o seu logo."
+    - "A cliente escolhe serviço, profissional e horário livre e marca sozinha, a qualquer hora."
+    - "Sinal por Pix antes do atendimento (opcional)."
+    - "Aprovação manual de agendamentos (opcional)."
+    - "Lembrete por e-mail para a cliente antes do horário."
+    - "Agenda, clientes, serviços, profissionais e bloqueios no mesmo painel, no celular ou no computador."
+    - "Pacotes de sessões com pagamento por Pix e controle das sessões restantes (Premium e teste)."
+    - "Lista de aniversariantes com parabéns pronto no WhatsApp; cupom de presente no Premium."
+    - "Ficha de atendimento digital: a profissional preenche e a cliente assina com o dedo na tela da profissional."
+    - "Bela: assistente na página de agendamento; mostra horários livres; não marca nem cancela sozinha (Premium e teste)."
+    - "Decoração de Fim de ano na página (a dona liga em Aparência; 15/11 a 31/12)."
+    - "Planos: Básico R$ 29,90 e Premium R$ 69,90 por mês (conferido em 14/11/2026; reconferir na página de planos antes de cada vídeo que cite valor)."
+  cuidado:
+    - "O sistema serve vários ramos: para quem atende o cliente final, linguagem universal (seu negócio, sua cliente, seu paciente), não só salão."
+    - "Nada de lembrete por WhatsApp automático: o lembrete é por e-mail. O WhatsApp aparece só como o canal de onde a dona sai."
+    - "Clube mensal desligado desde 24/11/2026: não citar."
+    - "Sem número de resultado (menos faltas, dobre clientes), sem desconto, sem número de clientes do Dia e Beleza."
+    - "Telas só do salão de demonstração (demo.diaebeleza.com.br) recriadas em código; nunca dados de negócio real."
+    - "Não existe modelo de ficha para consultório de saúde."
+    - "Em poucos minutos é frase do dono, não tempo medido: nunca trocar por minutos exatos."
