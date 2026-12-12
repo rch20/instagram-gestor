@@ -1,32 +1,32 @@
 {
  "molde": "M3",
- "pasta_artes": "artes/2026-12-27_reel-pagina-3-passos",
+ "pasta_artes": "artes/2026-12-27_reel-pagina-4-passos",
  "encenado": true,
  "cenas": [
   {
    "tipo": "tela",
    "tela": "pagina",
-   "rotulo": "Em 3 passos"
-  },
-  {
-   "tipo": "tela",
-   "tela": "criar-nome",
-   "rotulo": "1. O nome"
+   "rotulo": "Em 4 passos"
   },
   {
    "tipo": "tela",
    "tela": "criar-cor",
-   "rotulo": "2. Cor e logo"
+   "rotulo": "1. Cor e logo"
   },
   {
    "tipo": "tela",
    "tela": "criar-servicos",
-   "rotulo": "3. Serviços"
+   "rotulo": "2. Serviços"
+  },
+  {
+   "tipo": "tela",
+   "tela": "profissionais",
+   "rotulo": "3. Quem atende"
   },
   {
    "tipo": "titulo",
    "icone": "link",
-   "texto": "Link na bio,\na cliente *marca sozinha*.",
+   "texto": "4. Link na bio,\na cliente *marca sozinha*.",
    "tamanho": 100
   },
   {
@@ -34,9 +34,10 @@
   }
  ],
  "numeros_ok": [
-  "3",
+  "4",
   "1",
   "2",
+  "3",
   "170",
   "120",
   "45",
@@ -45,6 +46,8 @@
   "40",
   "R$ 170",
   "R$ 120",
-  "R$ 45"
+  "R$ 45",
+  "09:00",
+  "18:00"
  ]
 }

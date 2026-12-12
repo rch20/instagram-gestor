@@ -1,12 +1,12 @@
 {
  "molde": "M2",
- "pasta_artes": "artes/2026-12-25_reel-aniversariantes-janeiro",
+ "pasta_artes": "artes/2026-12-25_reel-aniversariantes-semana",
  "encenado": true,
  "cenas": [
   {
    "tipo": "titulo",
    "icone": "bolo",
-   "texto": "Quem faz aniversário\nem *janeiro*?",
+   "texto": "Quem faz aniversário\n*esta semana*?",
    "tamanho": 104
   },
   {
@@ -17,11 +17,12 @@
   {
    "tipo": "lista",
    "n": 2,
-   "texto": "Lembre o serviço\nque ela faz"
+   "texto": "Lembre a cliente\ndo serviço dela"
   },
   {
    "tipo": "tela",
    "tela": "aniversariantes",
+   "aba": "Semana",
    "rotulo": "Parabéns pronto"
   },
   {

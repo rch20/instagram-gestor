@@ -120,6 +120,7 @@
       const n = L.el('p', 'db-h', scr, 'Studio Lia Unhas'); n.style.marginTop = '62px';
       L.el('p', 'db-sub', scr, 'Vila Madalena, São Paulo');
       const rows = SERV.slice(0, 3).map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
+      rows.forEach((r) => { r.style.padding = '12px 4px'; });
       const btn = L.el('div', 'db-btn', scr, 'Agendar horário');
       return (u, tl) => {
         rows.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.15 + i * 0.12, 0.5 + i * 0.12)); L.tf(r, { y: (1 - p) * 30, o: p }); });
@@ -157,10 +158,10 @@
         D.forEach((e, i) => { if (i >= 2) { L.tf(e, { s: 1 - 0.15 * g, o: 1 - 0.8 * g }); e.style.textDecoration = g > 0.5 ? 'line-through' : 'none'; } });
       };
     },
-    aniversariantes(scr) {
+    aniversariantes(scr, o) {
       L.el('p', 'db-h', scr, 'Aniversariantes');
       const tabs = L.el('div', '', scr); L.css(tabs, { display: 'flex', gap: '12px', margin: '8px 0 14px' });
-      ['Hoje', 'Semana', 'Mês'].forEach((x, i) => { const c = L.el('span', 'db-chip', tabs, x); if (i === 2) { c.style.background = ESM; c.style.color = '#fff'; } });
+      ['Hoje', 'Semana', 'Mês'].forEach((x, i) => { const c = L.el('span', 'db-chip', tabs, x); if (x === (o.aba || 'Mês')) { c.style.background = ESM; c.style.color = '#fff'; } });
       const nomes = ['Ana Souza', 'Bruna Lima', 'Carla Dias', 'Elisa Martins'];
       const rows = nomes.map((n) => {
         const r = L.el('div', 'db-row', scr, `<span><b>${n}</b></span>`);
@@ -176,15 +177,12 @@
     },
     ficha(scr) {
       L.el('p', 'db-h', scr, 'Ficha do atendimento');
-      L.el('div', 'db-lbl', scr, 'Nome completo da cliente');
-      const f = L.el('div', 'db-field', scr, '');
-      const linhas = [0.9, 0.7, 0.8, 0.55].map((w) => { const e = L.el('div', '', scr); L.css(e, { height: '26px', width: `${w * 100}%`, background: '#EFE9EC', borderRadius: '13px', margin: '20px 0' }); return e; });
-      L.el('div', 'db-btn', scr, 'Registrar o atendimento e pedir assinatura');
+      const f = L.el('div', '', scr); f.style.display = 'none';
+      const linhas = [0.9, 0.7, 0.8, 0.55, 0.85, 0.6].map((w) => { const e = L.el('div', '', scr); L.css(e, { height: '26px', width: `${w * 100}%`, background: '#EFE9EC', borderRadius: '13px', margin: '20px 0' }); return e; });
+      L.el('div', 'db-btn', scr, 'Pedir assinatura da cliente');
       const nome = 'Ana Souza';
       return (u, tl) => {
-        const k = Math.floor(L.clamp((tl - 0.3) / 1.2) * nome.length);
-        const txt = nome.slice(0, k); if (f.textContent !== txt) f.textContent = txt;
-        linhas.forEach((e, i) => { const p = L.seg(tl, 1.4 + i * 0.25, 1.8 + i * 0.25); e.style.background = p > 0.5 ? BLUSH : '#EFE9EC'; });
+        linhas.forEach((e, i) => { const p = L.seg(tl, 0.4 + i * 0.3, 0.8 + i * 0.3); e.style.background = p > 0.5 ? BLUSH : '#EFE9EC'; });
       };
     },
     assinatura(scr) {
@@ -228,7 +226,7 @@
       const capa = L.el('div', '', scr); L.css(capa, { margin: '0 -30px', height: '300px', background: ESM, position: 'relative' });
       const lg = L.el('div', '', capa, 'S'); L.css(lg, { position: 'absolute', left: '30px', bottom: '-44px', width: '96px', height: '96px', borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '42px' });
       const n = L.el('p', 'db-h', scr, 'Studio Lia Unhas'); n.style.marginTop = '62px';
-      L.el('p', 'db-sub', scr, 'Página com o seu logo e a sua cor');
+      L.el('p', 'db-sub', scr, 'Aparência');
       const pal = L.el('div', '', scr); L.css(pal, { display: 'flex', gap: '20px', marginTop: '30px' });
       const CORES = ['#A3124A', '#B9826A', '#7A5BC7', '#5E7A3A', '#33313A'];
       const sw = CORES.map((c) => { const e = L.el('span', '', pal); L.css(e, { width: '70px', height: '70px', borderRadius: '50%', background: c, border: '5px solid #fff', boxShadow: '0 0 0 2px #e3dde0' }); return e; });
@@ -238,6 +236,19 @@
         const cor = typeof c === 'number' ? CORES[c] : c;
         capa.style.background = cor; lg.style.color = cor;
         sw.forEach((e, i) => { e.style.boxShadow = CORES[i] === cor ? `0 0 0 4px ${INK}` : '0 0 0 2px #e3dde0'; });
+      };
+    },
+    profissionais(scr) {
+      L.el('p', 'db-h', scr, 'Profissionais');
+      const card = L.el('div', '', scr); L.css(card, { border: '2px solid #eee', borderRadius: '24px', padding: '22px', marginTop: '14px' });
+      L.el('div', '', card, '<b style="font-size:40px">Lia</b>');
+      const dias = L.el('div', '', card); L.css(dias, { display: 'flex', flexWrap: 'wrap', gap: '10px', margin: '18px 0' });
+      const D = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((x) => L.el('span', 'db-chip', dias, x));
+      const h = L.el('div', '', card, '09:00 às 18:00'); L.css(h, { fontSize: '38px', fontWeight: '700' });
+      const sv = L.el('div', 'db-sub', card, 'Alongamento em gel, Manutenção'); sv.style.marginTop = '14px';
+      return (u, tl) => {
+        D.forEach((e, i) => { const on = tl > 0.4 + i * 0.22; e.style.background = on ? ESM : '#ECE7EA'; e.style.color = on ? '#fff' : '#4b4148'; });
+        const p = ease.outCubic(L.seg(tl, 1.8, 2.3)); L.tf(h, { o: p, y: (1 - p) * 20 }); L.tf(sv, { o: L.seg(tl, 2.3, 2.7) });
       };
     },
     'criar-servicos'(scr) {

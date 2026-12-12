@@ -21,6 +21,9 @@ G = S.grid(C)
 EV = C['events']
 DUR = C['duration']
 FALA_FIM = C['data'].get('fala_fim', DUR)
+# Voz tem picos agudos: com o limitador cortando 7 dB, o AAC subiu o pico para +1,8 dBTP no MP4 (23/12).
+# Solução: compressor suave na voz antes da mixagem (menos trabalho para o limitador) e teto do premaster em -3 dBTP.
+S.premaster.__defaults__ = (S.TARGET_LUFS, -3.0)
 LV = {'music': -17.0, 'voz': 0.0, 'pop': -12.0, 'whoosh': -20.0, 'logo': -6.0}
 
 
@@ -29,7 +32,24 @@ def voz():
     raw = subprocess.run([str(S.FFMPEG), '-v', 'error', '-i', str(mp3), '-f', 'f32le', '-ac', '2', '-ar', str(S.SR), '-'],
                          check=True, capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
-    return x / max(1e-9, np.max(np.abs(x))) * 0.7
+    x = x / max(1e-9, np.max(np.abs(x)))
+    return comprimir(x) * 0.7
+
+
+def comprimir(x, thr_db=-18.0, ratio=3.0, att=0.004, rel=0.09):
+    """Compressor de pico simples (detector estéreo ligado), sem colorir a voz."""
+    det = np.max(np.abs(x), axis=0)
+    a_at, a_rl = np.exp(-1.0 / (att * S.SR)), np.exp(-1.0 / (rel * S.SR))
+    env = np.empty_like(det)
+    e = 0.0
+    for i, v in enumerate(det):
+        e = (a_at * e + (1 - a_at) * v) if v > e else (a_rl * e + (1 - a_rl) * v)
+        env[i] = e
+    lvl = 20 * np.log10(np.maximum(env, 1e-9))
+    over = np.maximum(0.0, lvl - thr_db)
+    g = 10 ** (-(over - over / ratio) / 20)
+    y = x * g[None, :]
+    return y / max(1e-9, np.max(np.abs(y)))
 
 
 def score(mx):

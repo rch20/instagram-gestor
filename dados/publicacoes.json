@@ -964,7 +964,7 @@
     "segmento": "Beleza",
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M5",
-    "legenda": "Sábado, 18h, agenda lotada: \"tem um encaixe hoje? É rapidinho\". O rapidinho: alongamento, pé e mão.\n\nSe você resolver encaixar, use \"Fechar horário\" na agenda do Dia e Beleza: aquele horário fica ocupado e nenhuma outra cliente consegue marcar nele pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#naildesigner #manicure #salaodebeleza #agendamentoonline",
+    "legenda": "Sábado, 18h, agenda quase cheia: \"tem um encaixe hoje? É rapidinho\". O rapidinho: alongamento, pé e mão.\n\nSe você resolver encaixar, use \"Fechar horário\" na agenda do Dia e Beleza: aquele horário fica ocupado e nenhuma outra cliente consegue marcar nele pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#naildesigner #manicure #salaodebeleza #agendamentoonline",
     "estado": "rascunho",
     "pasta_artes": "artes/2026-12-19_reel-encaixe-sabado",
     "agendado_para": "2026-12-19T10:00:00-03:00",
@@ -985,6 +985,11 @@
         "data": "2026-12-12T11:30:00-03:00",
         "estado": "rascunho",
         "nota": "Refeito no formato novo a pedido do dono (12/12). A versão anterior citava 'Exceção de agenda', nome que o sistema trocou por 'Fechar horário' em 10/12."
+      },
+      {
+        "data": "2026-12-12T12:10:00-03:00",
+        "estado": "rascunho",
+        "nota": "Revisão: 'agenda lotada' virou 'quase cheia' (a tela mostra o horário vago que será fechado)."
       }
     ],
     "aprovado_por": "automacao",
@@ -1066,7 +1071,7 @@
     "segmento": "Todos",
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M1",
-    "legenda": "\"Tem horário dia 31?\" Você vai folgar, mas a cliente não sabe. E lá vai você responder uma por uma.\n\nNo Dia e Beleza você cadastra a folga em Bloqueios, com dia inteiro, e a cliente não consegue marcar nesses dias pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
+    "legenda": "\"Tem horário dia 31?\" Você vai folgar, mas a cliente não sabe. E lá vai você responder uma por uma.\n\nNo Dia e Beleza você cadastra a folga em Bloqueios, com dia inteiro, para cada profissional, e a cliente não consegue marcar nesses dias pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
     "estado": "rascunho",
     "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
     "agendado_para": null,
@@ -1082,6 +1087,11 @@
         "data": "2026-12-12T11:30:00-03:00",
         "estado": "rascunho",
         "nota": "Hipótese 2 (canal): este Reel é postado pelo dono no app em 22/12, com áudio do app; o de 26/12 (mesmo molde M1) sai pela API. Comparar alcance em 48 h."
+      },
+      {
+        "data": "2026-12-12T12:10:00-03:00",
+        "estado": "rascunho",
+        "nota": "Revisão: o bloqueio é por profissional (BlocksTab.jsx); legenda ajustada."
       }
     ],
     "molde": "M1",
@@ -1134,15 +1144,15 @@
     "video": "videos/2026-12-24_reel-vespera-natal"
   },
   {
-    "id": "2026-12-25_reel-aniversariantes-janeiro",
+    "id": "2026-12-25_reel-aniversariantes-semana",
     "formato": "reel",
     "pilar": "vídeo M2",
     "segmento": "Todos",
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
-    "legenda": "Você sabe quem faz aniversário em janeiro? Duas atitudes simples fazem a cliente lembrar de você:\n\n1. Mande parabéns no dia, com o nome dela.\n2. Lembre o serviço que ela costuma fazer.\n\nNo Dia e Beleza, a lista de aniversariantes do mês já vem com o parabéns pronto para o WhatsApp.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #fidelizacaodeclientes #agendaonline",
+    "legenda": "Você sabe quem faz aniversário esta semana? Duas atitudes simples fazem a cliente lembrar de você:\n\n1. Mande parabéns no dia, com o nome dela.\n2. Lembre a cliente do serviço que ela costuma fazer.\n\nNo Dia e Beleza, em Aniversariantes, a lista da semana já vem com o parabéns pronto para o WhatsApp.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #fidelizacaodeclientes #agendaonline",
     "estado": "rascunho",
-    "pasta_artes": "artes/2026-12-25_reel-aniversariantes-janeiro",
+    "pasta_artes": "artes/2026-12-25_reel-aniversariantes-semana",
     "agendado_para": "2026-12-25T12:00:00-03:00",
     "link": null,
     "canal": "api",
@@ -1151,10 +1161,15 @@
         "data": "2026-12-12T11:30:00-03:00",
         "estado": "rascunho",
         "nota": "Formato novo (equipe de vídeo, aprovado pelo dono em 12/12): molde M2, narração da voz Dani (ElevenLabs), legenda na tela, telas recriadas do salão de demonstração. Roteiro em editorial/video/roteiros-semana-1.md; projeto em videos/2026-12-25_reel-aniversariantes-janeiro. Aguardando render e conferência visual."
+      },
+      {
+        "data": "2026-12-12T12:10:00-03:00",
+        "estado": "rascunho",
+        "nota": "Revisão: a aba Mês mostra só o mês atual (customer_management.py); o tema 'janeiro' publicado em 25/12 não batia. Virou 'esta semana' (aba Semana = próximos 7 dias)."
       }
     ],
     "molde": "M2",
-    "video": "videos/2026-12-25_reel-aniversariantes-janeiro"
+    "video": "videos/2026-12-25_reel-aniversariantes-semana"
   },
   {
     "id": "2026-12-26_reel-quanto-custa",
@@ -1174,21 +1189,26 @@
         "data": "2026-12-12T11:30:00-03:00",
         "estado": "rascunho",
         "nota": "Formato novo (equipe de vídeo, aprovado pelo dono em 12/12): molde M1, narração da voz Dani (ElevenLabs), legenda na tela, telas recriadas do salão de demonstração. Roteiro em editorial/video/roteiros-semana-1.md; projeto em videos/2026-12-26_reel-quanto-custa. Aguardando render e conferência visual."
+      },
+      {
+        "data": "2026-12-12T12:10:00-03:00",
+        "estado": "rascunho",
+        "nota": "Revisão: rótulo 'Preço à vista' (lido como condição de pagamento) virou 'Preço na página'."
       }
     ],
     "molde": "M1",
     "video": "videos/2026-12-26_reel-quanto-custa"
   },
   {
-    "id": "2026-12-27_reel-pagina-3-passos",
+    "id": "2026-12-27_reel-pagina-4-passos",
     "formato": "reel",
     "pilar": "vídeo M3",
     "segmento": "Todos",
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M3",
-    "legenda": "Sua página de agendamento em 3 passos: o nome do seu negócio, a sua cor e o seu logo, e os seus serviços com preço e duração.\n\nDepois é só colocar o link na bio, e a cliente marca sozinha.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#agendaonline #salaodebeleza #esteticista #agendamentoonline",
+    "legenda": "Sua página de agendamento em 4 passos: a sua cor e o seu logo, os seus serviços com preço e duração, quem atende com os dias e horários de cada um, e o link na bio.\n\nCom isso pronto, a cliente escolhe o horário livre e marca sozinha.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#agendaonline #salaodebeleza #esteticista #agendamentoonline",
     "estado": "rascunho",
-    "pasta_artes": "artes/2026-12-27_reel-pagina-3-passos",
+    "pasta_artes": "artes/2026-12-27_reel-pagina-4-passos",
     "agendado_para": "2026-12-27T10:00:00-03:00",
     "link": null,
     "canal": "api",
@@ -1197,9 +1217,14 @@
         "data": "2026-12-12T11:30:00-03:00",
         "estado": "rascunho",
         "nota": "Formato novo (equipe de vídeo, aprovado pelo dono em 12/12): molde M3, narração da voz Dani (ElevenLabs), legenda na tela, telas recriadas do salão de demonstração. Roteiro em editorial/video/roteiros-semana-1.md; projeto em videos/2026-12-27_reel-pagina-3-passos. Aguardando render e conferência visual."
+      },
+      {
+        "data": "2026-12-12T12:10:00-03:00",
+        "estado": "rascunho",
+        "nota": "Revisão: '3 passos (nome, cor, serviços)' estava errado; sem profissional com dias e horários não aparece horário (PrimeirosPassos.jsx tem Aparência, Categorias, Serviços, Profissionais e Sua página). Virou 4 passos."
       }
     ],
     "molde": "M3",
-    "video": "videos/2026-12-27_reel-pagina-3-passos"
+    "video": "videos/2026-12-27_reel-pagina-4-passos"
   }
 ]
