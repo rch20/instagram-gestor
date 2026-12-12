@@ -1,0 +1,25 @@
+== diaebeleza-2026-12-27-reel-pagina-4-passos.mp4 ==
+  [ok] quadros: 1454 (esperado 1454)
+  [ok] fps: 60
+  [ok] resolucao: 1080x1920
+  [ok] codecs: h264 + aac 48000 Hz
+  [ok] amostras de audio: 1163520 (= 24.2400 s; esperado 1163520)
+  [ok] loudness do MP4: -14.0 LUFS (com passa-altas 200 Hz: -15.2)
+  [ok] true peak do MP4: -1.7 dBTP
+  [ok] audio do MP4 x master.wav: +0.00 ms
+  [ok] cues de audio (master + deslocamento do MP4): 7/7 dentro de 1 quadro, pior 0.0 ms
+       3.160 s  quadro do cue  190  imagem muda no quadro  190 (+0)  33520 px mudaram (mediana dos 3 anteriores: 167)  events.cena_in[0]
+       5.880 s  quadro do cue  353  imagem muda no quadro  353 (+0)  13334 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[1]
+       9.640 s  quadro do cue  578  imagem muda no quadro  579 (+1)  19294 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[2]
+      13.520 s  quadro do cue  811  imagem muda no quadro  812 (+1)  10584 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[3]
+      17.440 s  quadro do cue 1046  imagem muda no quadro 1047 (+1)  4219 px mudaram (mediana dos 3 anteriores: 205)  events.cena_in[4]
+      17.440 s  quadro do cue 1046  imagem muda no quadro 1047 (+1)  4219 px mudaram (mediana dos 3 anteriores: 205)  events.logo_in
+  [ok] imagem no quadro do cue: 6/6 eventos no quadro do cue ou no seguinte
+       3.160 s  audio: desvio 0.0 ms  cena 1 (pop)
+       5.880 s  audio: desvio 0.0 ms  cena 2 (pop)
+       9.640 s  audio: desvio 0.0 ms  cena 3 (pop)
+      13.520 s  audio: desvio 0.0 ms  cena 4 (pop)
+      17.440 s  audio: desvio 0.0 ms  logo (impacto)
+      17.440 s  audio: desvio 0.0 ms  logo no celular (>200 Hz)
+      17.440 s  audio: desvio 0.0 ms  logo (brilho)
+TUDO OK
