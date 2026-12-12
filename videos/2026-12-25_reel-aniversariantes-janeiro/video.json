@@ -1,0 +1,35 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2026-12-25_reel-aniversariantes-janeiro",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "bolo",
+   "texto": "Quem faz aniversário\nem *janeiro*?",
+   "tamanho": 104
+  },
+  {
+   "tipo": "lista",
+   "n": 1,
+   "texto": "Mande parabéns\nno dia"
+  },
+  {
+   "tipo": "lista",
+   "n": 2,
+   "texto": "Lembre o serviço\nque ela faz"
+  },
+  {
+   "tipo": "tela",
+   "tela": "aniversariantes",
+   "rotulo": "Parabéns pronto"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "1",
+  "2"
+ ]
+}

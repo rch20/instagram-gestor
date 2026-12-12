@@ -1,0 +1,46 @@
+{
+ "molde": "M5",
+ "pasta_artes": "artes/2026-12-19_reel-encaixe-sabado",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "relogio",
+   "texto": "Sábado, *18h*.\nAgenda lotada."
+  },
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Tem um encaixe hoje?"
+    },
+    {
+     "texto": "É rapidinho!"
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "texto": "O rapidinho:\n*alongamento,\npé e mão.*"
+  },
+  {
+   "tipo": "tela",
+   "tela": "fechar",
+   "rotulo": "Fechar horário"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "18h",
+  "16:00",
+  "17:00",
+  "18:00",
+  "19:00",
+  "16",
+  "17",
+  "18",
+  "19"
+ ]
+}

@@ -1,0 +1,388 @@
+// Moldes de Reel do Dia e Beleza (12/12/2026) sobre o motor video-motion.
+// Cada cena do roteiro corresponde a um parágrafo da narração (voz Dani). Tipos de cena (CUES.data.cenas[i].tipo):
+//   titulo   linhas grandes; *palavra* sai na cor esmalte; opcional `icone`
+//   balao    balões de mensagem (falas: [{texto, lado:'in'|'out', visto}]), opcional `titulo` em cima
+//   lista    número grande + dica
+//   tela     celular com uma tela recriada do salão de demonstração (tela: pagina, horarios, bloqueios,
+//            aniversariantes, ficha, assinatura, fechar, criar-nome, criar-cor, criar-servicos), `rotulo` em cima
+//   caderno  caderno rabiscado + mensagens chegando (o "antes")
+//   logo     logo + chamada final
+// Legenda da narração (CUES.data.legenda: [[palavra, ini, fim], ...]) sempre visível na faixa y 1330 a 1480.
+// Regra do motor: render é função pura de t. Texto de tela só com rótulos que existem no app.
+(function () {
+  const C = CUES;
+  const K = (window.BRAND && window.BRAND.colores) || {};
+  const ESM = K.primario || '#A3124A';
+  const INK = K.tinta || '#21161F';
+  const BLUSH = K.secundario || '#F5D7E2';
+  const SUAVE = '#5E525A';
+  const LINHA = '#EADDE3';
+  const cenas = (C.data && C.data.cenas) || [];
+  const ease = L.ease;
+
+  const css = document.createElement('style');
+  css.textContent = `
+    .db-t{font-family:'VDisplay',sans-serif;font-weight:800;letter-spacing:-0.035em;line-height:1.02;color:${INK}}
+    .db-s{font-family:'VTexto',sans-serif;color:${INK}}
+    .db-em{color:${ESM}}
+    .db-pill{position:absolute;left:90px;width:900px;text-align:center}
+    .db-pill span{display:inline-block;background:${ESM};color:#fff;border-radius:999px;padding:14px 38px;
+      font-family:'VDisplay',sans-serif;font-weight:800;font-size:56px;letter-spacing:-0.02em}
+    .db-bal{position:absolute;max-width:780px;padding:34px 44px;border-radius:44px;font-family:'VTexto',sans-serif;
+      font-weight:600;font-size:66px;line-height:1.12;letter-spacing:-0.015em;box-shadow:0 18px 50px rgba(70,20,45,.16)}
+    .db-bal.in{background:#fff;color:${INK};border-bottom-left-radius:12px}
+    .db-bal.out{background:${ESM};color:#fff;border-bottom-right-radius:12px}
+    .db-bal .meta{display:block;text-align:right;font-size:30px;font-weight:600;opacity:.7;margin-top:8px}
+    .db-cap{position:absolute;left:70px;width:940px;top:1330px;height:160px;display:flex;align-items:center;justify-content:center}
+    .db-cap div{background:rgba(255,255,255,.94);border-radius:30px;padding:16px 30px;text-align:center;
+      font-family:'VDisplay',sans-serif;font-weight:800;font-size:58px;line-height:1.1;letter-spacing:-0.02em;color:${INK};
+      box-shadow:0 10px 30px rgba(70,20,45,.12);max-width:940px}
+    .db-cap b{font-weight:800;color:${ESM}}
+    .db-scr{position:absolute;inset:0;padding:110px 30px 30px;font-family:'VTexto',sans-serif;color:#1d1d1f}
+    .db-h{font-weight:800;font-size:48px;letter-spacing:-0.02em;margin:0 0 6px}
+    .db-sub{font-size:32px;color:#7a7a80;margin:0 0 18px}
+    .db-row{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;border-bottom:2px solid #f0eaed}
+    .db-row b{display:block;font-size:38px;font-weight:700}
+    .db-row small{display:block;font-size:32px;color:#8a8a90}
+    .db-row em{font-style:normal;font-weight:800;font-size:38px}
+    .db-btn{position:absolute;left:30px;right:30px;bottom:34px;height:104px;border-radius:24px;background:${ESM};color:#fff;
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:38px;text-align:center;padding:0 16px}
+    .db-chip{display:inline-block;font-size:32px;font-weight:700;padding:6px 16px;border-radius:999px;background:#ECE7EA;color:#4b4148}
+    .db-slot{height:96px;border-radius:20px;border:2px solid #e6e1e4;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:38px}
+    .db-day{display:flex;flex-direction:column;align-items:center;padding:12px 0;border-radius:20px;border:2px solid #eee;font-weight:800;font-size:44px}
+    .db-day small{font-weight:600;font-size:32px;color:#8a8a90}
+    .db-field{border:2px solid #e3dde0;border-radius:20px;padding:20px 22px;font-size:38px;margin:10px 0 22px;min-height:92px}
+    .db-lbl{font-size:32px;font-weight:700;color:#5E525A}
+  `;
+  document.head.appendChild(css);
+
+  // ── utilidades ─────────────────────────────────────────────────────────
+  const rich = (s) => String(s).replace(/\*([^*]+)\*/g, '<span class="db-em">$1</span>');
+  const inOut = (tl, dur, a = 0.0, d = 0.42) => {
+    const pin = ease.outQuint(L.seg(tl, a, a + d));
+    const pout = L.seg(tl, dur - 0.05, dur + 0.25);
+    return { p: pin, o: pin * (1 - pout) };
+  };
+
+  // Ícones de traço na cor esmalte (sem emoji)
+  const ST = `fill="none" stroke="${ESM}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"`;
+  const ICON = {
+    calendario: `<svg viewBox="0 0 200 200"><rect x="22" y="38" width="156" height="140" rx="22" ${ST}/><path d="M22 80h156M62 22v32M138 22v32" ${ST}/><rect x="112" y="108" width="40" height="40" rx="8" fill="${ESM}"/></svg>`,
+    relogio: `<svg viewBox="0 0 200 200"><circle cx="100" cy="104" r="76" ${ST}/><path d="M100 60v46l30 20" ${ST}/><path d="M70 18h60" ${ST}/></svg>`,
+    bolo: `<svg viewBox="0 0 200 200"><rect x="34" y="100" width="132" height="76" rx="14" ${ST}/><path d="M34 130c22 14 44 14 66 0s44-14 66 0" ${ST}/><path d="M100 100V66" ${ST}/><path d="M100 30c10 12 10 22 0 28-10-6-10-16 0-28z" fill="${ESM}"/></svg>`,
+    arvore: `<svg viewBox="0 0 200 200"><path d="M100 18l52 70h-26l38 52H36l38-52H48z" ${ST}/><path d="M100 140v40" ${ST}/><circle cx="84" cy="96" r="8" fill="${ESM}"/><circle cx="118" cy="120" r="8" fill="${ESM}"/></svg>`,
+    papel: `<svg viewBox="0 0 200 200"><path d="M50 20h72l36 36v124H50z" ${ST}/><path d="M122 20v36h36" ${ST}/><path d="M74 92h60M74 120h44" ${ST}/><path d="M146 140c8 12 8 20 0 26-8-6-8-14 0-26z" fill="${ESM}"/></svg>`,
+    docs: `<svg viewBox="0 0 200 200"><rect x="30" y="64" width="140" height="70" rx="14" ${ST}/><path d="M60 64V24h80v40M60 112h80v66H60z" ${ST}/></svg>`,
+    link: `<svg viewBox="0 0 200 200"><path d="M86 114a30 30 0 0 0 42 0l30-30a30 30 0 0 0-42-42l-12 12" ${ST}/><path d="M114 86a30 30 0 0 0-42 0l-30 30a30 30 0 0 0 42 42l12-12" ${ST}/></svg>`,
+    agenda: `<svg viewBox="0 0 200 200"><rect x="22" y="22" width="156" height="156" rx="22" ${ST}/><path d="M22 66h156" ${ST}/><rect x="42" y="84" width="50" height="24" rx="6" fill="${ESM}"/><rect x="108" y="140" width="50" height="24" rx="6" fill="${ESM}"/><rect x="108" y="84" width="50" height="24" rx="6" fill="none" stroke="${ESM}" stroke-width="5" stroke-dasharray="8 8"/><rect x="42" y="140" width="50" height="24" rx="6" fill="none" stroke="${ESM}" stroke-width="5" stroke-dasharray="8 8"/></svg>`,
+    status: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="${ESM}" stroke-width="10" stroke-dasharray="40 14"/><circle cx="100" cy="100" r="50" fill="${BLUSH}"/><path d="M78 100l16 16 30-32" ${ST}/></svg>`,
+    pessoas: `<svg viewBox="0 0 200 200"><circle cx="74" cy="72" r="28" ${ST}/><path d="M24 168c4-34 24-52 50-52s46 18 50 52" ${ST}/><circle cx="140" cy="62" r="22" ${ST}/><path d="M134 106c24 0 40 16 44 46" ${ST}/></svg>`,
+    raio: `<svg viewBox="0 0 200 200"><path d="M112 18L46 112h50l-10 70 68-96h-52z" ${ST}/></svg>`,
+  };
+
+  // ── legenda da narração ────────────────────────────────────────────────
+  const words = (C.data && C.data.legenda) || [];
+  const chunks = [];
+  {
+    let cur = [];
+    const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
+    for (const w of words) {
+      cur.push(w);
+      const txt = cur.map((x) => x[0]).join(' ');
+      if (/[.,!?:;…]$/.test(w[0]) || cur.length >= 4 || txt.length >= 24) flush();
+    }
+    flush();
+  }
+  registerLayer({
+    z: 50,
+    build(root) { this.box = L.el('div', 'db-cap', root); this.inner = L.el('div', '', this.box); this.k = -1; },
+    render(t) {
+      let k = -1;
+      for (let i = 0; i < chunks.length; i++) if (t >= chunks[i][0][1] - 0.04) k = i;
+      const ch = chunks[k];
+      const fim = ch ? (chunks[k + 1] ? chunks[k + 1][0][1] - 0.04 : ch[ch.length - 1][2] + 0.5) : 0;
+      if (!ch || t > fim) { this.box.style.opacity = '0'; return; }
+      this.box.style.opacity = '1';
+      const html = ch.map((w) => (t >= w[1] - 0.02 ? `<b>${w[0]}</b>` : w[0])).join(' ');
+      const key = `${k}|${html}`;
+      if (this.k !== key) { this.k = key; this.inner.innerHTML = html; }
+    },
+  });
+
+  // ── telas do celular (salão de demonstração, recriadas) ────────────────
+  const SERV = [['Alongamento em gel', '2h', 'R$ 170'], ['Manutenção', '1h30', 'R$ 120'], ['Banho em gel', '1h30', 'R$ 120'], ['Esmaltação', '40 min', 'R$ 45']];
+  const TELAS = {
+    pagina(scr, o) {
+      scr.style.paddingTop = '0';
+      const capa = L.el('div', '', scr); L.css(capa, { margin: '0 -30px', height: '250px', background: ESM, position: 'relative' });
+      const lg = L.el('div', '', capa, 'S'); L.css(lg, { position: 'absolute', left: '30px', bottom: '-44px', width: '96px', height: '96px', borderRadius: '50%', background: '#fff', color: ESM, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '42px', boxShadow: '0 4px 14px rgba(0,0,0,.15)' });
+      const n = L.el('p', 'db-h', scr, 'Studio Lia Unhas'); n.style.marginTop = '62px';
+      L.el('p', 'db-sub', scr, 'Vila Madalena, São Paulo');
+      const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
+      const btn = L.el('div', 'db-btn', scr, 'Agendar horário');
+      return (u, tl) => {
+        rows.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.15 + i * 0.12, 0.5 + i * 0.12)); L.tf(r, { y: (1 - p) * 30, o: p }); });
+        const em = o.destaque === 'preco';
+        rows.forEach((r) => { const e = r.querySelector('em'); e.style.color = em && tl > 1.0 ? ESM : '#1d1d1f'; });
+        const pulse = 1 + 0.04 * Math.sin(Math.max(0, tl - 1.2) * 6) * (tl > 1.2 ? 1 : 0);
+        L.tf(btn, { s: pulse });
+      };
+    },
+    horarios(scr) {
+      L.el('p', 'db-h', scr, 'Alongamento em gel');
+      L.el('p', 'db-sub', scr, 'Com Lia · 2h');
+      const dias = L.el('div', '', scr); L.css(dias, { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '14px', margin: '10px 0 30px' });
+      const D = [['Seg', '28'], ['Ter', '29'], ['Qua', '30'], ['Sáb', '2']].map(([d, n]) => L.el('span', 'db-day', dias, `<small>${d}</small>${n}`));
+      const grid = L.el('div', '', scr); L.css(grid, { display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px' });
+      const S = ['09:00', '10:30', '14:00', '15:30', '17:00', '18:30'].map((h) => L.el('span', 'db-slot', grid, h));
+      L.el('div', 'db-btn', scr, 'Agendar horário');
+      return (u, tl) => {
+        D.forEach((e, i) => { const on = i === 1 && tl > 0.6; e.style.background = on ? ESM : '#fff'; e.style.color = on ? '#fff' : '#1d1d1f'; e.style.borderColor = on ? ESM : '#eee'; });
+        S.forEach((e, i) => { const p = ease.outCubic(L.seg(tl, 0.8 + i * 0.1, 1.1 + i * 0.1)); L.tf(e, { s: 0.9 + 0.1 * p, o: p }); const on = i === 2 && tl > 2.0; e.style.borderColor = on ? ESM : '#e6e1e4'; e.style.color = on ? ESM : '#1d1d1f'; e.style.borderWidth = on ? '4px' : '2px'; });
+      };
+    },
+    bloqueios(scr) {
+      L.el('p', 'db-h', scr, 'Bloqueios');
+      const itens = [['31 dez', 'Folga'], ['1 jan', 'Folga']].map(([d, m]) => {
+        const r = L.el('div', 'db-row', scr, `<span><b>${d}</b><small>${m}</small></span><span class="db-chip">Dia inteiro</span>`);
+        return r;
+      });
+      const lbl = L.el('p', 'db-sub', scr, 'Sua página'); L.css(lbl, { marginTop: '40px' });
+      const dias = L.el('div', '', scr); L.css(dias, { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '14px' });
+      const D = [['Ter', '29'], ['Qua', '30'], ['Qui', '31'], ['Sex', '1']].map(([d, n]) => L.el('span', 'db-day', dias, `<small>${d}</small>${n}`));
+      return (u, tl, dur) => {
+        itens.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.3 + i * 0.35, 0.7 + i * 0.35)); L.tf(r, { x: (1 - p) * 60, o: p }); });
+        const g = ease.inOutCubic(L.seg(tl, dur * 0.5, dur * 0.5 + 0.6));
+        D.forEach((e, i) => { if (i >= 2) { L.tf(e, { s: 1 - 0.15 * g, o: 1 - 0.8 * g }); e.style.textDecoration = g > 0.5 ? 'line-through' : 'none'; } });
+      };
+    },
+    aniversariantes(scr) {
+      L.el('p', 'db-h', scr, 'Aniversariantes');
+      const tabs = L.el('div', '', scr); L.css(tabs, { display: 'flex', gap: '12px', margin: '8px 0 14px' });
+      ['Hoje', 'Semana', 'Mês'].forEach((x, i) => { const c = L.el('span', 'db-chip', tabs, x); if (i === 2) { c.style.background = ESM; c.style.color = '#fff'; } });
+      const nomes = ['Ana Souza', 'Bruna Lima', 'Carla Dias', 'Elisa Martins'];
+      const rows = nomes.map((n) => {
+        const r = L.el('div', 'db-row', scr, `<span><b>${n}</b></span>`);
+        const b = L.el('span', 'db-chip', r, 'Parabenizar'); L.css(b, { background: '#E7F6EC', color: '#15803D' });
+        return { r, b };
+      });
+      return (u, tl) => {
+        rows.forEach(({ r, b }, i) => {
+          const p = ease.outCubic(L.seg(tl, 0.2 + i * 0.15, 0.55 + i * 0.15)); L.tf(r, { y: (1 - p) * 30, o: p });
+          const on = i === 0 && tl > 1.6; b.style.background = on ? '#15803D' : '#E7F6EC'; b.style.color = on ? '#fff' : '#15803D';
+        });
+      };
+    },
+    ficha(scr) {
+      L.el('p', 'db-h', scr, 'Ficha do atendimento');
+      L.el('div', 'db-lbl', scr, 'Nome completo da cliente');
+      const f = L.el('div', 'db-field', scr, '');
+      const linhas = [0.9, 0.7, 0.8, 0.55].map((w) => { const e = L.el('div', '', scr); L.css(e, { height: '26px', width: `${w * 100}%`, background: '#EFE9EC', borderRadius: '13px', margin: '20px 0' }); return e; });
+      L.el('div', 'db-btn', scr, 'Registrar o atendimento e pedir assinatura');
+      const nome = 'Ana Souza';
+      return (u, tl) => {
+        const k = Math.floor(L.clamp((tl - 0.3) / 1.2) * nome.length);
+        const txt = nome.slice(0, k); if (f.textContent !== txt) f.textContent = txt;
+        linhas.forEach((e, i) => { const p = L.seg(tl, 1.4 + i * 0.25, 1.8 + i * 0.25); e.style.background = p > 0.5 ? BLUSH : '#EFE9EC'; });
+      };
+    },
+    assinatura(scr) {
+      L.el('p', 'db-h', scr, 'Assinatura da cliente');
+      const box = L.el('div', '', scr); L.css(box, { height: '420px', border: '3px dashed #d9cfd4', borderRadius: '24px', marginTop: '20px', position: 'relative' });
+      box.innerHTML = `<svg viewBox="0 0 400 200" style="position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)"><path id="ass" d="M20 140c30-80 50-90 60-40s-10 70 10 40 40-90 60-60-20 80 10 50 50-60 70-30 10 40 40 10 40-30 70-20" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></svg>`;
+      const path = box.querySelector('path');
+      const len = 900; path.style.strokeDasharray = `${len}`;
+      const ok = L.el('div', 'db-chip', scr, 'Termo assinado e salvo'); L.css(ok, { marginTop: '30px', background: '#E7F6EC', color: '#15803D', fontSize: '32px' });
+      return (u, tl, dur) => {
+        const p = ease.inOutCubic(L.seg(tl, 0.3, Math.min(2.4, dur * 0.6)));
+        path.style.strokeDashoffset = `${len * (1 - p)}`;
+        const q = ease.outBack ? ease.outBack(L.seg(tl, Math.min(2.6, dur * 0.65), Math.min(3.0, dur * 0.75))) : L.seg(tl, 2.6, 3.0);
+        L.tf(ok, { s: 0.6 + 0.4 * L.clamp(q, 0, 1.1), o: L.clamp(q) });
+      };
+    },
+    fechar(scr) {
+      L.el('p', 'db-h', scr, 'Sábado');
+      const ag = L.el('div', '', scr); L.css(ag, { position: 'relative', marginTop: '10px' });
+      const horas = ['16:00', '17:00', '18:00', '19:00'];
+      horas.forEach((h, i) => { const r = L.el('div', '', ag); L.css(r, { position: 'absolute', left: '0', top: `${i * 150}px`, fontSize: '28px', color: '#8a8a90', fontWeight: '600' }); r.textContent = h; });
+      [[0, 'Cliente'], [1, 'Cliente'], [3, 'Cliente']].forEach(([i, n]) => { const b = L.el('div', '', ag, n); L.css(b, { position: 'absolute', left: '110px', right: '0', top: `${i * 150}px`, height: '130px', borderRadius: '18px', background: '#F1ECEF', padding: '18px', fontSize: '30px', fontWeight: '700', color: '#5E525A' }); });
+      const fx = L.el('div', '', ag, 'Fechar horário'); L.css(fx, { position: 'absolute', left: '110px', right: '0', top: '300px', height: '130px', borderRadius: '18px', background: '#C2410C', color: '#fff', padding: '18px', fontSize: '32px', fontWeight: '800' });
+      return (u, tl, dur) => { const p = ease.outBack ? L.clamp(ease.outBack(L.seg(tl, dur * 0.35, dur * 0.35 + 0.45)), 0, 1.1) : L.seg(tl, 1, 1.4); L.tf(fx, { s: 0.7 + 0.3 * p, o: L.clamp(p) }); };
+    },
+    'criar-nome'(scr) {
+      L.el('p', 'db-h', scr, 'Crie a sua página de agendamento');
+      L.el('div', 'db-lbl', scr, 'Nome do seu espaço');
+      const f = L.el('div', 'db-field', scr, '');
+      L.el('div', 'db-lbl', scr, 'Endereço da sua página');
+      const link = L.el('div', 'db-field', scr, ''); L.css(link, { color: ESM, fontWeight: '700', fontSize: '28px' });
+      const nome = 'Studio Lia Unhas';
+      return (u, tl) => {
+        const k = Math.floor(L.clamp((tl - 0.3) / 1.6) * nome.length);
+        const txt = nome.slice(0, k); if (f.textContent !== txt) f.textContent = txt;
+        const l = k >= nome.length ? 'studiolia.diaebeleza.com.br' : ''; if (link.textContent !== l) link.textContent = l;
+      };
+    },
+    'criar-cor'(scr) {
+      scr.style.paddingTop = '0';
+      const capa = L.el('div', '', scr); L.css(capa, { margin: '0 -30px', height: '300px', background: ESM, position: 'relative' });
+      const lg = L.el('div', '', capa, 'S'); L.css(lg, { position: 'absolute', left: '30px', bottom: '-44px', width: '96px', height: '96px', borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '42px' });
+      const n = L.el('p', 'db-h', scr, 'Studio Lia Unhas'); n.style.marginTop = '62px';
+      L.el('p', 'db-sub', scr, 'Página com o seu logo e a sua cor');
+      const pal = L.el('div', '', scr); L.css(pal, { display: 'flex', gap: '20px', marginTop: '30px' });
+      const CORES = ['#A3124A', '#B9826A', '#7A5BC7', '#5E7A3A', '#33313A'];
+      const sw = CORES.map((c) => { const e = L.el('span', '', pal); L.css(e, { width: '70px', height: '70px', borderRadius: '50%', background: c, border: '5px solid #fff', boxShadow: '0 0 0 2px #e3dde0' }); return e; });
+      return (u, tl) => {
+        const k = Math.min(CORES.length - 1, Math.floor(Math.max(0, tl - 0.5) / 0.9));
+        const c = tl < 0.5 ? CORES[0] : [2, 1, 3, 0, 2][k];
+        const cor = typeof c === 'number' ? CORES[c] : c;
+        capa.style.background = cor; lg.style.color = cor;
+        sw.forEach((e, i) => { e.style.boxShadow = CORES[i] === cor ? `0 0 0 4px ${INK}` : '0 0 0 2px #e3dde0'; });
+      };
+    },
+    'criar-servicos'(scr) {
+      L.el('p', 'db-h', scr, 'Serviços');
+      const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
+      return (u, tl) => { rows.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.3 + i * 0.5, 0.7 + i * 0.5)); L.tf(r, { x: (1 - p) * 80, o: p }); }); };
+    },
+  };
+
+  // ── construtores de cena ───────────────────────────────────────────────
+  function headline(root, texto, { y = 760, size = 118, w = 900 } = {}) {
+    const box = L.el('div', 'db-t', root);
+    L.css(box, { position: 'absolute', left: `${(1080 - w) / 2}px`, width: `${w}px`, top: `${y}px`, textAlign: 'center', fontSize: `${size}px` });
+    const lines = String(texto).split('\n').map((ln) => L.el('div', '', box, rich(ln)));
+    box.style.transform = 'translateY(-50%)';
+    return {
+      box,
+      render(tl, dur, a = 0) {
+        lines.forEach((e, i) => {
+          const p = ease.outQuint(L.seg(tl, a + i * 0.12, a + i * 0.12 + 0.45));
+          const out = L.seg(tl, dur - 0.05, dur + 0.25);
+          L.tf(e, { y: (1 - p) * 60, o: p * (1 - out), blur: (1 - p) * 8 });
+        });
+      },
+    };
+  }
+  function iconEl(root, nome, { y = 520, size = 300 } = {}) {
+    const e = L.el('div', '', root, ICON[nome] || '');
+    L.css(e, { position: 'absolute', left: `${540 - size / 2}px`, top: `${y - size / 2}px`, width: `${size}px`, height: `${size}px` });
+    return {
+      render(tl, dur) {
+        const sp = L.clamp(L.springIn(tl, 0, 2.8, 0.55), 0, 1.15);
+        const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        L.tf(e, { s: 0.6 + 0.4 * sp, o: Math.min(1, tl / 0.12) * (1 - out), r: (1 - Math.min(1, sp)) * -8 });
+      },
+    };
+  }
+  function pill(root, texto, y) {
+    const b = L.el('div', 'db-pill', root, `<span>${texto}</span>`); b.style.top = `${y}px`;
+    return { render(tl, dur) { const { p, o } = inOut(tl, dur); L.tf(b, { y: (1 - p) * -30, o }); } };
+  }
+
+  const BUILD = {
+    titulo(root, c) {
+      const parts = [];
+      if (c.icone) parts.push(iconEl(root, c.icone, { y: 560, size: 300 }));
+      parts.push(headline(root, c.texto, { y: c.icone ? 960 : 800, size: c.tamanho || 118 }));
+      return (tl, dur) => { parts[0].render(tl, dur, 0); if (parts[1]) parts[1].render(tl, dur, 0.15); };
+    },
+    balao(root, c) {
+      const top = c.titulo ? pill(root, c.titulo, 330) : null;
+      const falas = c.falas || [];
+      const els = falas.map((f, i) => {
+        const b = L.el('div', `db-bal ${f.lado || 'in'}`, root, f.texto + (f.visto ? '<span class="meta">visualizada</span>' : ''));
+        return b;
+      });
+      let medido = false;
+      return (tl, dur) => {
+        if (top) top.render(tl, dur);
+        if (!medido) { medido = true; els.forEach((b) => { b.dataset.h = String(b.offsetHeight || 150); }); }
+        // empilha de baixo (y 1220) para cima; cada fala entra no seu tempo (fração da cena)
+        const n = els.length;
+        let yb = 1230;
+        for (let i = n - 1; i >= 0; i--) {
+          const f = falas[i]; const b = els[i];
+          const at = (f.em != null ? f.em : i / Math.max(1, n)) * dur * 0.85;
+          const h = Number(b.dataset.h);
+          const vis = tl >= at;
+          if (!vis) { b.style.opacity = '0'; continue; }
+          const sp = L.clamp(L.springIn(tl, at, 2.6, 0.62), 0, 1.2);
+          const out = L.seg(tl, dur - 0.05, dur + 0.25);
+          const x = f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
+          b.style.left = `${x}px`; b.style.top = `${yb - h}px`;
+          L.tf(b, { s: 0.8 + 0.2 * sp, o: Math.min(1, (tl - at) / 0.1) * (1 - out), origin: f.lado === 'out' ? 'right bottom' : 'left bottom' });
+          yb -= h + 30;
+        }
+      };
+    },
+    lista(root, c) {
+      const num = L.el('div', 'db-t', root, String(c.n));
+      L.css(num, { position: 'absolute', left: '390px', top: '400px', width: '300px', height: '300px', borderRadius: '50%', background: ESM, color: '#fff', fontSize: '190px', display: 'flex', alignItems: 'center', justifyContent: 'center' });
+      const h = headline(root, c.texto, { y: 1000, size: c.tamanho || 100 });
+      return (tl, dur) => {
+        const sp = L.clamp(L.springIn(tl, 0, 3, 0.5), 0, 1.15); const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        L.tf(num, { s: 0.5 + 0.5 * sp, o: Math.min(1, tl / 0.1) * (1 - out) });
+        h.render(tl, dur, 0.18);
+      };
+    },
+    tela(root, c) {
+      const top = c.rotulo ? pill(root, c.rotulo, 316) : null;
+      const ph = L.makePhone(root, { x: 230, y: 410, w: 620, h: 905, battery: false });
+      ph.root.style.borderRadius = '70px'; ph.screen.style.borderRadius = '54px';
+      ph.root.querySelector('.notch').style.transform = 'scale(.6)';
+      const scr = L.el('div', 'db-scr', ph.screen);
+      const upd = (TELAS[c.tela] || (() => () => {}))(scr, c);
+      return (tl, dur) => {
+        if (top) top.render(tl, dur);
+        const p = ease.outQuint(L.seg(tl, 0, 0.55)); const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        L.tf(ph.root, { y: (1 - p) * 220 + out * 60, o: Math.min(1, p * 1.6) * (1 - out) });
+        upd(null, tl, dur);
+      };
+    },
+    caderno(root, c) {
+      const top = pill(root, c.rotulo || 'ANTES', 330);
+      const cad = L.el('div', '', root);
+      L.css(cad, { position: 'absolute', left: '170px', top: '470px', width: '740px', height: '760px', borderRadius: '28px', background: '#FFFDF5', boxShadow: '0 20px 60px rgba(70,20,45,.18)', backgroundImage: 'repeating-linear-gradient(#FFFDF5 0 66px, #E6DCC8 66px 69px)', transform: 'rotate(-3deg)' });
+      const ris = L.el('div', '', cad);
+      ris.innerHTML = `<svg viewBox="0 0 740 760" style="position:absolute;inset:0"><g fill="none" stroke="#6B5B66" stroke-width="6" stroke-linecap="round">
+        <path d="M60 110c60-10 140 6 220-4"/><path d="M60 180c80 6 150-8 260 0"/><path d="M60 250c40-6 120 8 180 0"/>
+        <path d="M60 320c90 8 120-10 230 2"/><path d="M60 390c70-4 100 8 200-2"/><path d="M330 160l260 140M590 160L330 300" stroke="${ESM}" stroke-width="8"/>
+        <path d="M60 470c60 6 130-6 210 2"/><path d="M60 540c90-6 130 8 250 0"/></g></svg>`;
+      const msgs = (c.mensagens || []).map((m, i) => { const b = L.el('div', 'db-bal in', root, m); L.css(b, { fontSize: '50px', padding: '22px 34px', left: i % 2 ? '420px' : '120px', top: `${560 + i * 210}px` }); return b; });
+      return (tl, dur) => {
+        top.render(tl, dur);
+        const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        const p = ease.outQuint(L.seg(tl, 0, 0.5));
+        L.tf(cad, { y: (1 - p) * 120, o: p * (1 - out), r: -3 + L.shake(tl, 1.2, 3).x * 0.3 });
+        msgs.forEach((b, i) => { const at = 0.35 + i * 0.45; const sp = L.clamp(L.springIn(tl, at, 3, 0.5), 0, 1.2); L.tf(b, { s: 0.7 + 0.3 * sp, o: (tl >= at ? Math.min(1, (tl - at) / 0.1) : 0) * (1 - out), r: (i % 2 ? 4 : -4) }); });
+      };
+    },
+    logo(root, c) {
+      const lg = L.makeLogo(root, { height: 104, dark: false });
+      L.css(lg.box, { left: '0', width: '1080px', top: '560px', justifyContent: 'center' });
+      const extra = c.mensagem ? headline(root, c.mensagem, { y: 820, size: 76, w: 880 }) : null;
+      const cta = L.el('div', 'db-t', root, `<div style="font-size:96px">Teste 14 dias grátis</div><div style="font-size:58px;color:${SUAVE};margin-top:14px">${c.sub || 'sem cartão · link da bio'}</div>`);
+      L.css(cta, { position: 'absolute', left: '90px', width: '900px', top: c.mensagem ? '960px' : '780px', textAlign: 'center' });
+      return (tl) => {
+        const sp = L.springIn(tl, 0.05, 2.4, 0.6);
+        L.tf(lg.box, { y: (1 - sp) * -120, s: 0.75 + 0.25 * sp, o: Math.min(1, tl / 0.1) });
+        if (extra) extra.render(tl, 1e9, 0.25);
+        const p = ease.outQuint(L.seg(tl, 0.45, 0.95));
+        L.tf(cta, { y: (1 - p) * 50, o: p });
+      };
+    },
+  };
+
+  // registra uma cena por item de data.cenas (ids c0, c1, ...)
+  cenas.forEach((c, i) => {
+    let up = null;
+    const sc = C.scenes[i];
+    registerScene({
+      id: `c${i}`,
+      pre: 0.0,
+      post: i === cenas.length - 1 ? 0 : 0.3,
+      build(root) { up = (BUILD[c.tipo] || BUILD.titulo)(root, c); },
+      render(tl) { up(tl, sc.end - sc.start); },
+    });
+  });
+})();

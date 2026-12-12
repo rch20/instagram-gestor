@@ -5,13 +5,17 @@
   "autorizacao": "Dono no chat: 'quero que voce seja autonomo, veja o que é relevante e poste sem minha autorização'",
   "ativar_somente_apos_primeira_publicacao_confirmada": true,
   "limites": {
-    "posts_feed_por_semana": 3,
+    "posts_feed_por_semana": 7,
     "atraso_maximo_horas": 3
   },
   "horarios_padrao": [
+    "segunda 12:00",
     "terça 12:00",
+    "quarta 12:00",
     "quinta 12:00",
-    "sábado 10:00"
+    "sexta 12:00",
+    "sábado 10:00",
+    "domingo 10:00"
   ],
   "meta_token": {
     "salvo_em": null,
@@ -21,5 +25,5 @@
     "nota": "Se trocar para uma chave que vence, preencher 'salvo_em' (AAAA-MM-DD) e 'validade_dias'; a conferência avisa antes. Para desligar a chave: Meta Business Suite → Usuários do sistema → Publicador → Anular tokens."
   },
   "canal_padrao": "api",
-  "frequencia_decidida_em": "2026-10-29: 3 por semana (dono: \"vamos em sua recomendação\")"
+  "frequencia_decidida_em": "2026-12-12: 7 Reels por semana (dono aprovou a missão da equipe de vídeo; antes: 3 por semana desde 29/10)"
 }

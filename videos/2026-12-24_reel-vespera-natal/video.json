@@ -1,0 +1,31 @@
+{
+ "molde": "M5",
+ "pasta_artes": "artes/2026-12-24_reel-vespera-natal",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Dá pra encaixar uma escova hoje?"
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "icone": "arvore",
+   "texto": "*24/12*, 18h."
+  },
+  {
+   "tipo": "logo",
+   "mensagem": "Boas festas pra quem atende\naté o *último minuto*."
+  }
+ ],
+ "numeros_ok": [
+  "24/12",
+  "24",
+  "12",
+  "18h",
+  "18"
+ ]
+}

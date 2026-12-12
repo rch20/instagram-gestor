@@ -1,0 +1,50 @@
+{
+ "molde": "M3",
+ "pasta_artes": "artes/2026-12-27_reel-pagina-3-passos",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "tela",
+   "tela": "pagina",
+   "rotulo": "Em 3 passos"
+  },
+  {
+   "tipo": "tela",
+   "tela": "criar-nome",
+   "rotulo": "1. O nome"
+  },
+  {
+   "tipo": "tela",
+   "tela": "criar-cor",
+   "rotulo": "2. Cor e logo"
+  },
+  {
+   "tipo": "tela",
+   "tela": "criar-servicos",
+   "rotulo": "3. Serviços"
+  },
+  {
+   "tipo": "titulo",
+   "icone": "link",
+   "texto": "Link na bio,\na cliente *marca sozinha*.",
+   "tamanho": 100
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "3",
+  "1",
+  "2",
+  "170",
+  "120",
+  "45",
+  "2h",
+  "1h30",
+  "40",
+  "R$ 170",
+  "R$ 120",
+  "R$ 45"
+ ]
+}

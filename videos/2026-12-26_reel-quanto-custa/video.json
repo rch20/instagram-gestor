@@ -1,0 +1,65 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2026-12-26_reel-quanto-custa",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Quanto custa?"
+    }
+   ]
+  },
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Quanto custa?",
+     "em": 0
+    },
+    {
+     "texto": "Te mandei a tabela!",
+     "lado": "out",
+     "visto": true,
+     "em": 0.25
+    }
+   ]
+  },
+  {
+   "tipo": "balao",
+   "titulo": "Todo dia",
+   "falas": [
+    {
+     "texto": "Quanto custa?"
+    },
+    {
+     "texto": "Qual o valor?"
+    },
+    {
+     "texto": "Quanto tá?"
+    }
+   ]
+  },
+  {
+   "tipo": "tela",
+   "tela": "pagina",
+   "destaque": "preco",
+   "rotulo": "Preço à vista"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "170",
+  "120",
+  "45",
+  "2h",
+  "1h30",
+  "40",
+  "R$ 170",
+  "R$ 120",
+  "R$ 45"
+ ]
+}

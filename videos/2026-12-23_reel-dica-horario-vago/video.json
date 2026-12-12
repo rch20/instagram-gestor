@@ -1,0 +1,50 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2026-12-23_reel-dica-horario-vago",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "agenda",
+   "texto": "Agenda vazia\nentre o *Natal*\ne o *Ano Novo*?"
+  },
+  {
+   "tipo": "lista",
+   "n": 1,
+   "texto": "Poste os horários\nlivres no status"
+  },
+  {
+   "tipo": "lista",
+   "n": 2,
+   "texto": "Chame quem vem\ntodo mês"
+  },
+  {
+   "tipo": "lista",
+   "n": 3,
+   "texto": "Ofereça um\nserviço rápido"
+  },
+  {
+   "tipo": "tela",
+   "tela": "horarios",
+   "rotulo": "Só o que está livre"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "1",
+  "2",
+  "3",
+  "2h",
+  "28",
+  "29",
+  "30",
+  "09:00",
+  "10:30",
+  "14:00",
+  "15:30",
+  "17:00",
+  "18:30"
+ ]
+}

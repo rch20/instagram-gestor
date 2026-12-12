@@ -1,0 +1,32 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2026-12-17_reel-ficha-digital",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "papel",
+   "texto": "Ficha no papel\n*some e molha.*"
+  },
+  {
+   "tipo": "tela",
+   "tela": "ficha",
+   "rotulo": "No celular"
+  },
+  {
+   "tipo": "tela",
+   "tela": "assinatura",
+   "rotulo": "Assinada com o dedo"
+  },
+  {
+   "tipo": "titulo",
+   "icone": "docs",
+   "texto": "Imprime, salva em PDF\nou manda no *WhatsApp*.",
+   "tamanho": 100
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": []
+}

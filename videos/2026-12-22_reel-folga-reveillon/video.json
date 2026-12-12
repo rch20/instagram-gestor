@@ -1,0 +1,50 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Tem horário dia 31?"
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "icone": "calendario",
+   "texto": "Você vai folgar.\n*Ela não sabe.*"
+  },
+  {
+   "tipo": "balao",
+   "titulo": "Uma por uma",
+   "falas": [
+    {
+     "texto": "Tem horário dia 31?"
+    },
+    {
+     "texto": "E dia 1º?"
+    },
+    {
+     "texto": "Vai abrir no feriado?"
+    }
+   ]
+  },
+  {
+   "tipo": "tela",
+   "tela": "bloqueios",
+   "rotulo": "Bloqueios"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "31",
+  "1º",
+  "1",
+  "29",
+  "30"
+ ]
+}

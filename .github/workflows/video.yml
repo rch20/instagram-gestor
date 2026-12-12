@@ -1,0 +1,107 @@
+name: Render de Reel (video-motion)
+
+# Monta, renderiza e confere um Reel feito em código (12/12/2026).
+# Entrada: videos/<id>/ com video.json, narracao.txt, narracao.mp3 e alinhamento.json (voz Dani).
+# Saída: artes/<id>/reel.mp4 + capa.jpg (o que o publicar-ig.yml usa), videos/<id>/folha.jpg (folha de contato),
+# videos/<id>/verificacao.json, e o MP4 também como artefato do workflow. Não publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Pasta em videos/ (ex.: 2026-12-17_reel-ficha-digital)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-${{ inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          case "$ID" in *[!a-z0-9_-]*|"") echo "::error::id inválido"; exit 1;; esac
+          for f in video.json narracao.mp3 alinhamento.json; do
+            [ -f "videos/$ID/$f" ] || { echo "::error::Falta videos/$ID/$f"; exit 1; }
+          done
+      - name: Instalar o motor
+        run: |
+          node ferramentas/video/motor/tools/setup.mjs
+          cd ~/.video-motion/deps && sudo npx playwright install-deps chromium >/dev/null
+      - name: Montar o projeto
+        env:
+          ID: ${{ inputs.id }}
+        run: python3 ferramentas/video/montar.py "videos/$ID" --saida "build/$ID"
+      - name: Tempos, texto e áudio
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          cd "build/$ID"
+          python3 tools/make_cues.py
+          python3 tools/check_text.py --dom
+          python3 audio/make_audio.py
+      - name: Render e montagem
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          cd "build/$ID"
+          node tools/render.mjs --workers 4
+          node tools/assemble.mjs
+      - name: Verificar
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          cd "build/$ID"
+          set +e
+          python3 tools/verify.py | tee out/verify.txt
+          echo "VERIFY=$?" >> $GITHUB_ENV
+          DUR=$(python3 -c "import json;print(json.load(open('cues.json'))['duration'])")
+          node tools/preview.mjs --range "0.4:$DUR:1.2" --sheet --out frames-preview/folha || true
+      - name: Guardar
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          B="build/$ID"; A="artes/$ID"; V="videos/$ID"
+          mkdir -p "$A"
+          MP4=$(ls $B/out/*.mp4 | head -1); CAPA=$(ls $B/out/*-capa.png | head -1)
+          cp "$MP4" "$A/reel.mp4"
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          "$FF" -y -loglevel error -i "$CAPA" -q:v 3 "$A/capa.jpg"
+          [ -f "$B/frames-preview/folha/sheet.png" ] && "$FF" -y -loglevel error -i "$B/frames-preview/folha/sheet.png" -vf "scale=1600:-2" -q:v 4 "$V/folha.jpg" || true
+          cp "$B/out/verify.json" "$V/verificacao.json" 2>/dev/null || true
+          cp "$B/out/verify.txt" "$V/verificacao.txt" 2>/dev/null || true
+          cp "$B/audio/loudness.txt" "$V/loudness.txt" 2>/dev/null || true
+          ls -la "$A" "$V"
+          while IFS= read -r l; do echo "::notice::$l"; done < "$V/verificacao.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ inputs.id }}
+          path: build/${{ inputs.id }}/out/*.mp4
+          retention-days: 30
+      - name: Salvar no repositório
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          git config user.name "video"
+          git config user.email "actions@users.noreply.github.com"
+          git add "artes/$ID" "videos/$ID"
+          git diff --cached --quiet && exit 0
+          git commit -m "Reel renderizado: $ID"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
+      - name: Resultado da verificação
+        run: |
+          if [ "$VERIFY" != "0" ]; then echo "::error::verify.py reprovou (ver videos/${{ inputs.id }}/verificacao.txt)"; exit 1; fi
