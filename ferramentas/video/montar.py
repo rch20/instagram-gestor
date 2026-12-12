@@ -22,7 +22,7 @@ RAIZ = AQUI.parent.parent
 FIM_LOGO = 2.4  # segundos de logo depois do fim da fala
 # Dados fictícios das telas recriadas do salão de demonstração (dieb.js): preços e horários de exemplo, não são promessa.
 DEMO = ["R$ 170", "R$ 120", "R$ 45", "1h30", "40 min", "2h", "09:00", "10:30", "14:00", "15:30", "16:00", "17:00", "18:00",
-        "18:30", "19:00", "31 dez", "1 jan", "28", "29", "30", "31", "2", "1"]
+        "18:30", "19:00", "13:00", "12:00", "10:00", "31 dez", "1 jan", "28", "29", "30", "31", "2", "1"]
 
 
 def palavras(al):
