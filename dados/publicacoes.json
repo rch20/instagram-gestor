@@ -1320,5 +1320,143 @@
       }
     ],
     "ig_media_id": "17917048233592177"
+  },
+  {
+    "id": "2026-12-13_reel-vou-ver-e-te-aviso",
+    "formato": "reel",
+    "pilar": "vídeo M5",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M5",
+    "legenda": "\"Vou ver e te aviso.\" Três semanas depois: \"tem horário amanhã?\"\n\nQuem atende com hora marcada conhece. Com a sua página de agendamento, ela vê os horários livres e marca sozinha, na hora que decidir.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-13_reel-vou-ver-e-te-aviso",
+    "agendado_para": "2026-12-13T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M5",
+    "video": "videos/2026-12-13_reel-vou-ver-e-te-aviso",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M5. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-14_reel-anotou-errado",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1",
+    "legenda": "Marcou por mensagem, anotou correndo, e no dia chegaram duas clientes no mesmo horário.\n\nQuando a cliente marca pela sua página do Dia e Beleza, o horário cai sozinho na sua agenda, com o nome dela e o serviço. Nada de copiar da conversa para o caderno.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #esteticista #agendamentoonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-14_reel-anotou-errado",
+    "agendado_para": "2026-12-14T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2026-12-14_reel-anotou-errado",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M1. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16_reel-dica-agenda-fim-de-ano",
+    "formato": "reel",
+    "pilar": "vídeo M2",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M2",
+    "legenda": "Três ajustes na agenda antes do fim de ano:\n\n1. Avise as suas folgas com antecedência.\n2. Abra um horário extra no dia de mais procura.\n3. Deixe um intervalo entre os serviços longos.\n\nNo Dia e Beleza, \"Abrir horário\" libera aquele horário na sua página e as clientes já podem marcar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #empreendedorismofeminino #esteticista #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-16_reel-dica-agenda-fim-de-ano",
+    "agendado_para": "2026-12-16T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M2",
+    "video": "videos/2026-12-16_reel-dica-agenda-fim-de-ano",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M2. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-18_reel-remarcar-pelo-link",
+    "formato": "reel",
+    "pilar": "vídeo M3",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M3",
+    "legenda": "A cliente precisa remarcar? Ela mesma resolve, sem te chamar.\n\n1. Abre o link que recebeu quando marcou.\n2. Escolhe um horário livre.\n3. Confirma, e a sua agenda já muda.\n\nVocê define até quantas horas antes ela pode remarcar. Pelo mesmo link ela também acompanha ou cancela o horário.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #manicure #agendamentoonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-18_reel-remarcar-pelo-link",
+    "agendado_para": "2026-12-18T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M3",
+    "video": "videos/2026-12-18_reel-remarcar-pelo-link",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M3. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-20_reel-antes-depois-equipe",
+    "formato": "reel",
+    "pilar": "vídeo M4",
+    "segmento": "Salões com equipe",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M4",
+    "legenda": "Antes: cada profissional com o seu caderno, e ninguém sabe quem está livre. Depois: a equipe toda na mesma agenda, no celular.\n\nNo Dia e Beleza, cada profissional tem os seus dias, horários e serviços, e você vê o dia de todo mundo no mesmo painel.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #donadesalao #barbearia #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-20_reel-antes-depois-equipe",
+    "agendado_para": "2026-12-20T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M4",
+    "video": "videos/2026-12-20_reel-antes-depois-equipe",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M4. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-22_reel-duas-no-mesmo-horario",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1",
+    "legenda": "Marcou a cliente na mão e nem viu que o horário já tinha dona?\n\nNo Dia e Beleza, quando você marca por cima de outro agendamento, o sistema avisa antes. Se for um encaixe combinado com as duas, é só tocar em \"Marcar mesmo assim\".\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #naildesigner #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-22_reel-duas-no-mesmo-horario",
+    "agendado_para": "2026-12-22T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2026-12-22_reel-duas-no-mesmo-horario",
+    "historico": [
+      {
+        "data": "2026-12-12T11:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Grade de 1 Reel por dia a partir de 13/12 (dono, 12/12). Molde M1. Recursos conferidos no código: página cai na agenda; Abrir horário ('Para as clientes marcarem'); link da cliente com Remarcar/Cancelar horário e prazo reschedule_hours_limit (SettingsTab); aviso 'bate com outro agendamento' + 'Marcar mesmo assim' (utils/encaixe.js, utils/agenda.py)."
+      }
+    ]
   }
 ]
