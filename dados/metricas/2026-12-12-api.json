@@ -1,6 +1,6 @@
 {
  "fonte": "Instagram Graph API v21 (META_IG_TOKEN, usuário do sistema Publicador), só leitura",
- "coletado_em": "2026-12-12T01:18:35-03:00",
+ "coletado_em": "2026-12-12T09:10:27-03:00",
  "periodos": {
   "7d": {
    "desde": "2026-12-05",
@@ -49,6 +49,9 @@
    "follows_and_unfollows": null
   }
  },
+ "audiencia": {
+  "online_followers": null
+ },
  "posts": [
   {
    "id": "18108188537366656",
@@ -58,14 +61,16 @@
    "legenda_inicio": "23h47 e chega: “oi, tem horário amanhã?” kkkk\n\nFoi por isso que a gente fez o link de agen",
    "metricas": {
     "reach": 53,
-    "views": 76,
+    "views": 77,
     "likes": 2,
     "comments": 1,
     "saved": 0,
     "shares": 1,
     "total_interactions": 6,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 9898,
+    "ig_reels_video_view_total_time": 692871
    }
   },
   {
@@ -101,7 +106,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 8030,
+    "ig_reels_video_view_total_time": 56214
    }
   },
   {
@@ -155,7 +162,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 9049,
+    "ig_reels_video_view_total_time": 54294
    }
   },
   {
@@ -191,7 +200,9 @@
     "shares": 0,
     "total_interactions": 1,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 6344,
+    "ig_reels_video_view_total_time": 38068
    }
   },
   {
@@ -209,7 +220,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 6873,
+    "ig_reels_video_view_total_time": 27495
    }
   },
   {
@@ -227,7 +240,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 8378,
+    "ig_reels_video_view_total_time": 75403
    }
   },
   {
@@ -245,7 +260,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 8737,
+    "ig_reels_video_view_total_time": 69901
    }
   },
   {
@@ -263,7 +280,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 7095,
+    "ig_reels_video_view_total_time": 49667
    }
   },
   {
@@ -299,7 +318,9 @@
     "shares": 0,
     "total_interactions": 2,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 8489,
+    "ig_reels_video_view_total_time": 67918
    }
   },
   {
@@ -317,7 +338,9 @@
     "shares": 0,
     "total_interactions": 1,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 2898,
+    "ig_reels_video_view_total_time": 26087
    }
   },
   {
@@ -371,7 +394,9 @@
     "shares": 0,
     "total_interactions": 0,
     "profile_visits": null,
-    "follows": null
+    "follows": null,
+    "ig_reels_avg_watch_time": 11542,
+    "ig_reels_video_view_total_time": 138505
    }
   },
   {
