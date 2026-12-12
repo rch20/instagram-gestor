@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel animado "cliente que marca e falta" (12/12/2026). Narração da voz Dani (ElevenLabs, Eleven v4), em narracao.mp3;
+     as cenas seguem o início de cada parágrafo (alinhamento.json) e a legenda segue cada palavra (palavras.json).
+     Recursos citados, conferidos no código do Dia e Beleza em 12/12/2026: lembrete por e-mail 24 h e 2 h antes
+     (backend/scheduler.py, utils/avisos_email.py: "Seu horário é amanhã", botão "Vou comparecer", "Não vai conseguir ir?
+     Avise por aqui"); selos da agenda "Presença confirmada" e "Avisou que não vem" (PresencaAgendamento.jsx);
+     sinal por Pix (opcional, por profissional). Nome da cliente e horários são ilustrativos. -->
+<style>
+@font-face{font-family:B;src:url(../../ferramentas/artes/fontes/bricolage-400.ttf);font-weight:400}
+@font-face{font-family:B;src:url(../../ferramentas/artes/fontes/bricolage-700.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBF6F7;font-family:B,sans-serif;color:#21161F;-webkit-font-smoothing:antialiased}
+#barra{position:absolute;left:0;top:0;height:10px;background:#A3124A}
+.marca{position:absolute;left:88px;top:170px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700}
+.marca i{width:18px;height:18px;border-radius:50%;background:#A3124A}
+.cena{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.c{position:absolute;left:88px;width:904px}
+.etq{font-size:34px;font-weight:700;color:#A3124A;letter-spacing:.09em;text-transform:uppercase;margin-bottom:30px}
+.h{font-weight:700;letter-spacing:-.04em;line-height:1.02}
+em{font-style:normal;color:#A3124A}
+.p{font-size:46px;color:#5E525A;line-height:1.35}
+/* cartão da agenda */
+.slot{position:absolute;left:88px;width:904px;background:#fff;border:3px solid #EADDE3;border-radius:40px;padding:40px 46px;display:flex;gap:40px;align-items:center}
+.slot .hora{font-size:64px;font-weight:700;letter-spacing:-.03em;width:200px}
+.slot .info{flex:1}
+.slot .serv{font-size:50px;font-weight:700;letter-spacing:-.02em}
+.slot .cli{font-size:40px;color:#5E525A;margin-top:6px}
+.selo{display:inline-flex;align-items:center;gap:12px;margin-top:20px;font-size:34px;font-weight:700;padding:12px 24px;border-radius:999px;border:3px solid}
+.selo.ok{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.selo.nao{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.selo.vazio{background:#F4EEF1;color:#5E525A;border-color:#EADDE3}
+.selo svg{width:34px;height:34px}
+/* e-mail */
+.mail{position:absolute;left:88px;width:904px;background:#fff;border:3px solid #EADDE3;border-radius:40px;padding:48px 54px;box-shadow:0 30px 60px -30px rgba(163,18,74,.25)}
+.mail .de{font-size:32px;color:#5E525A;display:flex;align-items:center;gap:14px}
+.mail .de i{width:14px;height:14px;border-radius:50%;background:#A3124A}
+.mail .ass{font-size:62px;font-weight:700;letter-spacing:-.03em;margin-top:22px}
+.mail .txt{font-size:40px;color:#5E525A;margin-top:16px}
+.mail .ag{font-size:44px;font-weight:700;margin-top:26px;padding:26px 30px;background:#FBF6F7;border-radius:24px}
+.btn{display:inline-block;margin-top:34px;background:#A3124A;color:#fff;font-size:46px;font-weight:700;padding:30px 54px;border-radius:999px}
+.mail .rod{font-size:34px;color:#5E525A;margin-top:30px}
+.mail .rod u{color:#21161F}
+.pill{position:absolute;font-size:42px;font-weight:700;padding:20px 34px;border-radius:999px;background:#A3124A;color:#fff}
+.dedo{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(33,22,31,.18);border:5px solid rgba(33,22,31,.55);opacity:0}
+/* legenda */
+#leg{position:absolute;left:88px;width:904px;top:1468px;font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:#21161F}
+#leg span{opacity:.32}
+#leg span.ja{opacity:1}
+#leg span.agora{opacity:1;color:#A3124A}
+</style></head><body>
+<div id="barra"></div><div class="marca"><i></i>Dia e Beleza</div>
+
+<!-- 1. A falta -->
+<div class="cena" id="s1">
+  <div class="c" style="top:330px"><div class="etq">Terça, 14h</div>
+    <div class="h" style="font-size:150px">Ela marcou…<br>e <em>não veio.</em></div></div>
+  <div class="slot" id="slot1" style="top:900px">
+    <div class="hora">14:00</div>
+    <div class="info"><div class="serv">Manicure</div><div class="cli">Carla</div>
+      <div class="selo vazio" id="vazio1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cadeira vazia</div></div>
+  </div>
+</div>
+
+<!-- 2. O lembrete -->
+<div class="cena" id="s2">
+  <div class="c" style="top:300px"><div class="etq">No Dia e Beleza</div>
+    <div class="h" style="font-size:120px">Lembrete<br><em>por e-mail.</em></div></div>
+  <div class="mail" id="mail2" style="top:690px">
+    <div class="de"><i></i>Seu salão</div>
+    <div class="ass">Seu horário é amanhã</div>
+    <div class="txt">Passando para lembrar do seu agendamento:</div>
+    <div class="ag">Manicure · amanhã, 14:00</div>
+    <div class="btn" id="btn2">Vou comparecer</div>
+  </div>
+  <div class="pill" id="pa" style="top:1345px;left:88px">1 dia antes</div>
+  <div class="pill" id="pb" style="top:1345px;left:420px">2 horas antes</div>
+</div>
+
+<!-- 3. Confirmou -->
+<div class="cena" id="s3">
+  <div class="c" style="top:300px"><div class="etq">Um toque</div>
+    <div class="h" style="font-size:104px">E você vê<br><em>quem confirmou.</em></div></div>
+  <div class="mail" id="mail3" style="top:660px;padding:40px 54px">
+    <div class="ass" style="margin-top:0;font-size:54px">Seu horário é amanhã</div>
+    <div class="btn" id="btn3">Vou comparecer</div>
+  </div>
+  <div class="dedo" id="dedo3" style="left:470px;top:820px"></div>
+  <div class="slot" id="slot3" style="top:1050px">
+    <div class="hora">14:00</div>
+    <div class="info"><div class="serv">Manicure</div><div class="cli">Carla</div>
+      <div class="selo ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>Presença confirmada</div></div>
+  </div>
+</div>
+
+<!-- 4. Avisou que não vem -->
+<div class="cena" id="s4">
+  <div class="c" style="top:300px"><div class="etq">Não vai conseguir ir?</div>
+    <div class="h" style="font-size:120px">Ela avisa<br><em>antes.</em></div></div>
+  <div class="mail" id="mail4" style="top:700px;padding:40px 54px">
+    <div class="rod" style="margin-top:0;font-size:42px">Não vai conseguir ir? <u id="link4">Avise por aqui</u></div>
+  </div>
+  <div class="dedo" id="dedo4" style="left:690px;top:705px"></div>
+  <div class="slot" id="slot4" style="top:960px">
+    <div class="hora">14:00</div>
+    <div class="info"><div class="serv">Manicure</div><div class="cli">Carla</div>
+      <div class="selo nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Avisou que não vem</div></div>
+  </div>
+  <div class="c p" id="t4" style="top:1290px;color:#21161F">Ainda dá tempo de oferecer o horário para outra cliente.</div>
+</div>
+
+<!-- 5. Sinal no Pix -->
+<div class="cena" id="s5">
+  <div class="c" style="top:520px"><div class="etq">Quer mais garantia?</div>
+    <div class="h" style="font-size:150px">Sinal<br>no <em>Pix.</em></div>
+    <div class="p" style="margin-top:44px">A cliente paga pelo Pix para garantir o horário. Opcional: você escolhe.</div></div>
+</div>
+
+<!-- 6. Chamada -->
+<div class="cena" id="s6">
+  <div class="c" style="top:520px">
+    <div class="h" style="font-size:132px">Saiba antes<br><em>quem vem.</em></div>
+    <div class="p" style="margin-top:50px;color:#21161F">Teste 14 dias grátis, sem cartão.</div>
+    <div class="p" style="margin-top:22px;font-size:58px;font-weight:700;color:#A3124A">Link na bio</div></div>
+</div>
+
+<div id="leg"></div>
+
+<script>
+const PALAVRAS = [["Ela", 0.0, 0.16], ["marcou…", 0.24, 1.12], ["você", 1.16, 1.36], ["guardou", 1.52, 1.76], ["o", 1.8, 1.84], ["horário…", 1.92, 2.72], ["e", 2.76, 2.8], ["ela", 2.88, 3.12], ["simplesmente", 3.28, 4.08], ["não", 4.24, 4.4], ["apareceu.", 4.48, 5.36], ["No", 5.6, 5.68], ["Dia", 5.76, 5.92], ["e", 5.95, 5.97], ["Beleza,", 6.0, 6.64], ["a", 6.68, 6.72], ["sua", 6.76, 6.88], ["cliente", 6.96, 7.28], ["recebe", 7.44, 7.68], ["um", 7.72, 7.76], ["lembrete", 7.84, 8.32], ["por", 8.4, 8.48], ["e-mail", 8.52, 8.88], ["um", 9.04, 9.2], ["dia", 9.28, 9.52], ["antes.", 9.76, 10.08], ["E", 10.32, 10.4], ["de", 10.44, 10.48], ["novo,", 10.56, 11.12], ["duas", 11.28, 11.6], ["horas", 11.68, 11.92], ["antes.", 12.0, 12.48], ["Ali", 12.88, 13.12], ["mesmo,", 13.24, 13.6], ["ela", 13.68, 13.76], ["toca", 13.84, 14.16], ["em", 14.24, 14.4], ["\"Vou", 14.56, 14.72], ["comparecer\"…", 14.8, 15.92], ["e", 15.96, 16.0], ["você", 16.08, 16.32], ["vê", 16.4, 16.56], ["na", 16.6, 16.64], ["agenda", 16.72, 17.12], ["quem", 17.28, 17.44], ["já", 17.48, 17.6], ["confirmou.", 17.8, 18.24], ["Não", 18.64, 18.72], ["vai", 18.76, 18.84], ["conseguir", 18.88, 19.28], ["ir?", 19.4, 19.6], ["Ela", 19.92, 20.08], ["avisa", 20.16, 20.4], ["pelo", 20.44, 20.64], ["mesmo", 20.72, 21.04], ["lembrete,", 21.12, 21.84], ["e", 21.88, 21.92], ["ainda", 22.0, 22.16], ["dá", 22.24, 22.4], ["tempo", 22.52, 22.72], ["de", 22.76, 22.8], ["você", 22.88, 23.04], ["encaixar", 23.12, 23.52], ["outra", 23.6, 23.84], ["cliente.", 24.12, 24.6], ["Quer", 24.8, 24.88], ["mais", 24.96, 25.12], ["garantia?", 25.2, 25.84], ["Cobre", 26.16, 26.4], ["um", 26.44, 26.48], ["sinal", 26.56, 26.8], ["no", 26.84, 26.88], ["Pix", 27.04, 27.28], ["pra", 27.36, 27.44], ["segurar", 27.52, 27.92], ["o", 27.96, 28.0], ["horário.", 28.08, 28.48], ["Teste", 28.8, 29.12], ["grátis", 29.2, 29.52], ["por", 29.6, 29.68], ["catorze", 29.76, 30.24], ["dias,", 30.4, 30.8], ["sem", 30.96, 31.12], ["cartão.", 31.28, 31.76], ["Link", 31.92, 32.16], ["na", 32.24, 32.32], ["bio.", 32.48, 32.96]];
+window.DURACAO = 33.8;
+const $=s=>document.querySelector(s);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const mola=x=>{x=cl(x);return x>=1?1:1-Math.exp(-6*x)*Math.cos(9*x);};
+const p=(t,a,b)=>cl((t-a)/(b-a));
+// cenas: início de cada parágrafo da narração (alinhamento.json)
+const CENAS=[['#s1',0,5.5],['#s2',5.5,12.8],['#s3',12.8,18.55],['#s4',18.55,24.7],['#s5',24.7,28.7],['#s6',28.7,99]];
+const entra=(el,t,a,d=60)=>{const k=mola(p(t,a,a+.7));el.style.opacity=t<a?0:cl(k*1.8);el.style.transform=`translateY(${(1-k)*d}px)`;};
+// legenda em blocos de até 5 palavras, quebrando em pontuação
+const BLOCOS=[];let b=[];
+PALAVRAS.forEach((w,i)=>{b.push(i);if(/[.,?!…:]["”]?$/.test(w[0])||b.length>=5){BLOCOS.push(b);b=[];}});
+if(b.length)BLOCOS.push(b);
+const leg=$('#leg');let blocoAtual=-1;
+function legenda(t){
+  let k=BLOCOS.findIndex(bl=>t<PALAVRAS[bl[bl.length-1]][2]+.25);
+  if(k<0){leg.style.opacity=0;return;}
+  if(t<PALAVRAS[BLOCOS[k][0]][1]-.6){leg.style.opacity=0;return;}
+  if(k!==blocoAtual){leg.innerHTML=BLOCOS[k].map(i=>`<span>${PALAVRAS[i][0]}</span>`).join(' ');blocoAtual=k;}
+  leg.style.opacity=1;
+  [...leg.children].forEach((s,j)=>{const w=PALAVRAS[BLOCOS[k][j]];s.className=t>=w[2]?'ja':t>=w[1]?'agora':'';});
+}
+function toque(el,t,a){const k=p(t,a,a+.45);el.style.opacity=t<a-.3||t>a+.6?0:(t<a?p(t,a-.3,a):1-k);el.style.transform=`scale(${t<a?1.2-.2*p(t,a-.3,a):1+.5*k})`;}
+window.seek=t=>{
+  $('#barra').style.width=(t/DURACAO*1080)+'px';
+  CENAS.forEach(([id,a,z],i)=>{const e=$(id);
+    const ent=i===0?1:eio(p(t,a,a+.35)), sai=eio(p(t,z-.3,z));
+    e.style.opacity=t<a?0:ent*(1-sai); e.style.transform=`translateY(${(1-ent)*50-50*sai}px)`;});
+  // 1: card da agenda, selo "Cadeira vazia" em "não apareceu"
+  entra($('#slot1'),t,0.9); $('#vazio1').style.opacity=cl(p(t,4.2,4.6));
+  $('#slot1').style.borderColor=t>4.2?'#A3124A':'#EADDE3';
+  // 2: e-mail e os dois momentos ("um dia antes" 9,3 s; "duas horas antes" 11,3 s)
+  entra($('#mail2'),t,6.2); entra($('#pa'),t,9.2,30); entra($('#pb'),t,11.2,30);
+  // 3: toque em "Vou comparecer" (14,4 s) e selo na agenda ("confirmou" 17,8 s)
+  entra($('#mail3'),t,12.9); toque($('#dedo3'),t,14.5);
+  $('#btn3').style.transform=`scale(${1-.06*(p(t,14.45,14.6)-p(t,14.6,14.9))})`;
+  entra($('#slot3'),t,16.4);
+  // 4: "Avise por aqui" (20,2 s), selo, e o encaixe (23,1 s)
+  entra($('#mail4'),t,18.7); toque($('#dedo4'),t,20.2); entra($('#slot4'),t,20.9); entra($('#t4'),t,22.6,30);
+  legenda(t);
+};
+window.seek(0);
+</script></body></html>

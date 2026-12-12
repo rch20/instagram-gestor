@@ -41,10 +41,16 @@ const soQuadro = arg('--quadro', null);
   }
   await browser.close();
   const saida = path.join(pasta, 'reel.mp4');
+  // Narração (12/12/2026): se a pasta tiver narracao.mp3, ela vira o som do Reel (completada com silêncio até o fim);
+  // sem ela, o Reel sai com faixa muda como antes.
+  const narr = path.join(pasta, 'narracao.mp3');
+  const audio = fs.existsSync(narr)
+    ? ['-i', narr, '-af', 'apad', '-ar', '44100', '-ac', '2']
+    : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
   const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'q%05d.jpg'),
-    '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
+    ...audio,
     '-vf', 'format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-crf', '19', '-r', String(FPS),
-    '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', saida], { stdio: 'inherit' });
+    '-c:a', 'aac', '-b:a', '160k', '-t', String(dur), '-movflags', '+faststart', saida], { stdio: 'inherit' });
   fs.rmSync(tmp, { recursive: true, force: true });
   if (r.status !== 0) process.exit(r.status || 1);
   console.log(`gerado ${saida} (${total} quadros, ${dur}s)`);
