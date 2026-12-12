@@ -27,6 +27,21 @@ e `registro/pendencias.md` antes de agir.
 - Métricas reais do @diaebeleza: `metricas.yml` roda sozinho todo dia (~8h17) e salva `dados/metricas/AAAA-MM-DD-api.*`.
 - Concorrentes: `coletar-perfis.yml` toda segunda.
 
+## Equipe de vídeo (desde 12/12/2026, aprovada pelo dono)
+
+- Meta: **7 Reels por semana** (limite em `dados/config.json`), nos 5 moldes aprovados de `editorial/video/moldes.md`
+  (2 dor e solução, 2 dica, 1 função em passos, 1 antes e depois, 1 data ou humor). Da semana 2 em diante a automação
+  produz e publica sem pedir aprovação, **dentro desses moldes**; formato novo, tema sensível ou promessa comercial nova
+  pedem OK do dono.
+- Fluxo de um Reel: `videos/<id>/video.json` (uma cena por parágrafo) + `narracao.txt` → narração da voz Dani pelo
+  workflow `narracao.yml` do repositório do Dia e Beleza (a chave da ElevenLabs está lá; pasta
+  `deploy/tutoriais/reel-<id>`, voz `PznTnBc8X6pvixs9UkQm`, modelo `eleven_v4`; o áudio sai no branch `screenshots`,
+  `shots/audio/reel-<id>/`) → copiar `narracao.mp3` e `alinhamento.json` para `videos/<id>/` → `video.yml` (render,
+  verificação, `artes/<id>/reel.mp4`, `videos/<id>/folha.jpg`).
+- Antes de aprovar: `verificacao.txt` sem FALHOU, folha de contato olhada, revisão adversária de texto (recurso existe
+  e funciona como a fala diz; rótulo de tela existe **e** no mesmo papel; pré-requisitos do sistema não omitidos).
+- Registrar em cada item: molde, data e métricas em 48 h e 7 dias (`metricas.yml` já traz o tempo médio assistido).
+
 ## Manhã (~7h30)
 
 1. Conferir em `dados/publicacoes.json` o que saiu (estado `publicado` com link) e o que deu `erro`.
