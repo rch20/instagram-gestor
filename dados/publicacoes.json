@@ -973,5 +973,27 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-22_reel-cliente-que-falta",
+    "teste_de_validacao": false,
+    "estado": "revisao",
+    "formato": "reel",
+    "pilar": "dor e solucao",
+    "objetivo": "mostrar lembrete com 'Vou comparecer' e sinal por Pix contra faltas",
+    "formula": "dor -> recurso -> prova na tela -> chamada",
+    "pasta_artes": "artes/2026-12-22_reel-cliente-que-falta",
+    "legenda": "Ela marcou, você guardou o horário… e a cadeira ficou vazia.\n\nNo Dia e Beleza, a cliente recebe um lembrete por e-mail 1 dia antes e de novo 2 horas antes. Ali mesmo ela toca em \"Vou comparecer\", e a sua agenda mostra quem confirmou. Se não puder ir, ela avisa pelo mesmo lembrete e você ainda tem tempo de oferecer o horário para outra cliente.\n\nQuer mais garantia? Ligue o sinal por Pix para segurar o horário.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#agendamentoonline #manicure #salaodebeleza #designdesobrancelhas",
+    "hashtags_motivo": "publico de unhas e sobrancelha; termo do produto",
+    "agendado_para": null,
+    "postGroupId": null,
+    "link": null,
+    "historico": [
+      {
+        "data": "2026-12-12",
+        "evento": "criado com narracao da voz Dani (ElevenLabs v4); aguardando o dono"
+      }
+    ],
+    "postedId": null
   }
 ]
