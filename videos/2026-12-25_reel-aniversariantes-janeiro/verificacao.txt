@@ -1,0 +1,23 @@
+== diaebeleza-2026-12-25-reel-aniversariantes-janeiro.mp4 ==
+  [ok] quadros: 1282 (esperado 1282)
+  [ok] fps: 60
+  [ok] resolucao: 1080x1920
+  [ok] codecs: h264 + aac 48000 Hz
+  [ok] amostras de audio: 1025280 (= 21.3600 s; esperado 1025280)
+  [ok] loudness do MP4: -14.0 LUFS (com passa-altas 200 Hz: -15.2)
+  [ok] true peak do MP4: -1.8 dBTP
+  [ok] audio do MP4 x master.wav: +0.00 ms
+  [ok] cues de audio (master + deslocamento do MP4): 6/6 dentro de 1 quadro, pior 0.0 ms
+       2.680 s  quadro do cue  161  imagem muda no quadro  162 (+1)  4903 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[0]
+       6.280 s  quadro do cue  377  imagem muda no quadro  377 (+0)  1880 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[1]
+       9.800 s  quadro do cue  588  imagem muda no quadro  588 (+0)  6759 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[2]
+      14.520 s  quadro do cue  871  imagem muda no quadro  871 (+0)  1734 px mudaram (mediana dos 3 anteriores: 234)  events.cena_in[3]
+      14.520 s  quadro do cue  871  imagem muda no quadro  871 (+0)  1734 px mudaram (mediana dos 3 anteriores: 234)  events.logo_in
+  [ok] imagem no quadro do cue: 5/5 eventos no quadro do cue ou no seguinte
+       2.680 s  audio: desvio 0.0 ms  cena 1 (pop)
+       6.280 s  audio: desvio 0.0 ms  cena 2 (pop)
+       9.800 s  audio: desvio 0.0 ms  cena 3 (pop)
+      14.520 s  audio: desvio 0.0 ms  logo (impacto)
+      14.520 s  audio: desvio 0.0 ms  logo no celular (>200 Hz)
+      14.520 s  audio: desvio 0.0 ms  logo (brilho)
+TUDO OK
