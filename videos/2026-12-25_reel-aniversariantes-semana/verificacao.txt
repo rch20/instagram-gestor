@@ -8,9 +8,9 @@
   [ok] true peak do MP4: -2.8 dBTP
   [ok] audio do MP4 x master.wav: +0.00 ms
   [ok] cues de audio (master + deslocamento do MP4): 6/6 dentro de 1 quadro, pior 0.0 ms
-       2.520 s  quadro do cue  151  imagem muda no quadro  152 (+1)  4985 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[0]
+       2.520 s  quadro do cue  151  imagem muda no quadro  152 (+1)  4800 px mudaram (mediana dos 3 anteriores: 2)  events.cena_in[0]
        6.040 s  quadro do cue  362  imagem muda no quadro  363 (+1)  6024 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[1]
-       9.960 s  quadro do cue  598  imagem muda no quadro  598 (+0)  18146 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[2]
+       9.960 s  quadro do cue  598  imagem muda no quadro  598 (+0)  18205 px mudaram (mediana dos 3 anteriores: 0)  events.cena_in[2]
       14.840 s  quadro do cue  890  imagem muda no quadro  891 (+1)  12696 px mudaram (mediana dos 3 anteriores: 218)  events.cena_in[3]
       14.840 s  quadro do cue  890  imagem muda no quadro  891 (+1)  12696 px mudaram (mediana dos 3 anteriores: 218)  events.logo_in
   [ok] imagem no quadro do cue: 5/5 eventos no quadro do cue ou no seguinte

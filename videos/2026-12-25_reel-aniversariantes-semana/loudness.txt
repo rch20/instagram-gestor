@@ -1,5 +1,5 @@
 2026-12-25_reel-aniversariantes-semana: relatorio de loudness e conferencia do audio
-gerado em 2026-12-12 13:33:50
+gerado em 2026-12-12 13:42:20
 
 == MASTER (master.wav) ==
   formato: 48000 Hz, 2 canais, PCM_24, 1032960 amostras = 21.520000 s (esperado 1032960 = 21.520000 s)
@@ -20,8 +20,8 @@ gerado em 2026-12-12 13:33:50
     
       True peak:
         Peak:       -2.9 dBFS
-    [out#0/null @ 0x62c60eb76a00] video:0KiB audio:4035KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:21.52 bitrate=N/A speed= 336x elapsed=0:00:00.06
+    [out#0/null @ 0x56cf23bd9a00] video:0KiB audio:4035KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:21.52 bitrate=N/A speed= 323x elapsed=0:00:00.06
 
 == MASTER com passa-altas de 200 Hz (simula alto-falante de celular) ==
   Integrado -15.6 LUFS (-1.6 LU)   True peak -0.7 dBTP   LRA 2.3 LU
@@ -39,8 +39,8 @@ gerado em 2026-12-12 13:33:50
     
       True peak:
         Peak:       -0.7 dBFS
-    [out#0/null @ 0x6099340b4a00] video:0KiB audio:4035KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:21.52 bitrate=N/A speed= 307x elapsed=0:00:00.07
+    [out#0/null @ 0x5bab03320a00] video:0KiB audio:4035KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:21.52 bitrate=N/A speed= 291x elapsed=0:00:00.07
 
 == loudnorm (duas passadas, linear=true) ==
   passada 1 (medicao): {"input_i": "-14.39", "input_tp": "-2.95", "input_lra": "5.20", "input_thresh": "-24.46", "output_i": "-14.23", "output_tp": "-2.87", "output_lra": "0.90", "output_thresh": "-24.29", "normalization_type": "dynamic", "target_offset": "0.23"}
