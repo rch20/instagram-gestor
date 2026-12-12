@@ -114,11 +114,11 @@
   const TELAS = {
     pagina(scr, o) {
       scr.style.paddingTop = '0';
-      const capa = L.el('div', '', scr); L.css(capa, { margin: '0 -30px', height: '250px', background: ESM, position: 'relative' });
+      const capa = L.el('div', '', scr); L.css(capa, { margin: '0 -30px', height: '210px', background: ESM, position: 'relative' });
       const lg = L.el('div', '', capa, 'S'); L.css(lg, { position: 'absolute', left: '30px', bottom: '-44px', width: '96px', height: '96px', borderRadius: '50%', background: '#fff', color: ESM, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '42px', boxShadow: '0 4px 14px rgba(0,0,0,.15)' });
       const n = L.el('p', 'db-h', scr, 'Studio Lia Unhas'); n.style.marginTop = '62px';
       L.el('p', 'db-sub', scr, 'Vila Madalena, São Paulo');
-      const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
+      const rows = SERV.slice(0, 3).map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
       const btn = L.el('div', 'db-btn', scr, 'Agendar horário');
       return (u, tl) => {
         rows.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.15 + i * 0.12, 0.5 + i * 0.12)); L.tf(r, { y: (1 - p) * 30, o: p }); });
@@ -250,11 +250,27 @@
   function headline(root, texto, { y = 760, size = 118, w = 900 } = {}) {
     const box = L.el('div', 'db-t', root);
     L.css(box, { position: 'absolute', left: `${(1080 - w) / 2}px`, width: `${w}px`, top: `${y}px`, textAlign: 'center', fontSize: `${size}px` });
-    const lines = String(texto).split('\n').map((ln) => L.el('div', '', box, rich(ln)));
+    let aberto = false;  // *destaque* pode atravessar linhas
+    const partes = String(texto).split('\n').map((ln) => {
+      let x = (aberto ? '*' : '') + ln;
+      const n = (ln.match(/\*/g) || []).length;
+      if (n % 2) aberto = !aberto;
+      if (aberto) x += '*';
+      return x;
+    });
+    const lines = partes.map((ln) => { const e = L.el('div', '', box, rich(ln)); e.style.whiteSpace = 'nowrap'; return e; });
     box.style.transform = 'translateY(-50%)';
+    let fit = false;
     return {
       box,
       render(tl, dur, a = 0) {
+        if (!fit) {  // reduz a fonte até a linha mais larga caber em w (medido depois das fontes carregadas)
+          fit = true;
+          const prev = box.style.display; box.style.display = '';
+          const larg = Math.max(...lines.map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; }));
+          if (larg > w) box.style.fontSize = `${Math.floor(size * (w / larg) * 0.98)}px`;
+          box.style.display = prev;
+        }
         lines.forEach((e, i) => {
           const p = ease.outQuint(L.seg(tl, a + i * 0.12, a + i * 0.12 + 0.45));
           const out = L.seg(tl, dur - 0.05, dur + 0.25);
@@ -291,6 +307,7 @@
       const falas = c.falas || [];
       const els = falas.map((f, i) => {
         const b = L.el('div', `db-bal ${f.lado || 'in'}`, root, f.texto + (f.visto ? '<span class="meta">visualizada</span>' : ''));
+        if (falas.length === 1) L.css(b, { fontSize: '92px', padding: '44px 56px' });  // gancho de uma fala só: maior
         return b;
       });
       let medido = false;
@@ -299,7 +316,7 @@
         if (!medido) { medido = true; els.forEach((b) => { b.dataset.h = String(b.offsetHeight || 150); }); }
         // empilha de baixo (y 1220) para cima; cada fala entra no seu tempo (fração da cena)
         const n = els.length;
-        let yb = 1230;
+        let yb = n === 1 ? 980 : 1230;
         for (let i = n - 1; i >= 0; i--) {
           const f = falas[i]; const b = els[i];
           const at = (f.em != null ? f.em : i / Math.max(1, n)) * dur * 0.85;
@@ -380,7 +397,7 @@
     registerScene({
       id: `c${i}`,
       pre: 0.0,
-      post: i === cenas.length - 1 ? 0 : 0.3,
+      post: i === cenas.length - 1 ? 0 : 0.2,
       build(root) { up = (BUILD[c.tipo] || BUILD.titulo)(root, c); },
       render(tl) { up(tl, sc.end - sc.start); },
     });
