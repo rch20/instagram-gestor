@@ -65,7 +65,7 @@
       "cue_frame": 65,
       "visual_frame": 65,
       "delta": 0,
-      "pixels": 340
+      "pixels": 335
     },
     {
       "t": 4.44,
@@ -89,7 +89,7 @@
       "cue_frame": 732,
       "visual_frame": 732,
       "delta": 0,
-      "pixels": 4072
+      "pixels": 4068
     },
     {
       "t": 12.2,
@@ -97,7 +97,7 @@
       "cue_frame": 732,
       "visual_frame": 732,
       "delta": 0,
-      "pixels": 4072
+      "pixels": 4068
     }
   ],
   "audio_cues": [
