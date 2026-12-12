@@ -1299,20 +1299,26 @@
   {
     "id": "2026-12-12_story-folga-reveillon",
     "formato": "story",
-    "estado": "aprovado",
+    "estado": "publicado",
     "aprovado_por": "dono",
     "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
     "legenda": "",
     "canal": "api",
     "agendado_para": "2026-12-12T11:15:24-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/stories/diaebeleza/4050565852939700750",
     "objetivo": "levar quem vê os stories ao Reel da folga do Réveillon",
     "historico": [
       {
         "data": "2026-12-12T11:15:24-03:00",
         "estado": "aprovado",
         "nota": "Pedido do dono no chat (12/12): colocar o Reel nos stories. Pela API sai o vídeo inteiro como story (o adesivo de compartilhar o Reel só existe no app)."
+      },
+      {
+        "data": "2026-12-12T14:17:27.117372+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (story). https://www.instagram.com/stories/diaebeleza/4050565852939700750"
       }
-    ]
+    ],
+    "ig_media_id": "17917048233592177"
   }
 ]
