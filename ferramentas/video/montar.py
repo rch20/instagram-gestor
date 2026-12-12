@@ -93,6 +93,8 @@ def main():
         idx.write_text(html, encoding="utf-8")
     shutil.copy(src / "narracao.mp3", dst / "audio" / "narracao.mp3")
     shutil.copy(AQUI / "make_audio_dieb.py", dst / "audio" / "make_audio.py")
+    if spec.get("musica"):  # trilha pronta no lugar da sintética (12/12/2026, teste pedido pelo dono)
+        shutil.copy(RAIZ / spec["musica"], dst / "audio" / "musica.mp3")
     print(f"projeto: {dst}  duração {dur} s, {len(cenas)} cenas, inícios {starts}")
 
 

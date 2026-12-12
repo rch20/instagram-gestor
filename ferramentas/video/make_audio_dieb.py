@@ -24,7 +24,7 @@ FALA_FIM = C['data'].get('fala_fim', DUR)
 # Voz tem picos agudos: com o limitador cortando 7 dB, o AAC subiu o pico para +1,8 dBTP no MP4 (23/12).
 # Solução: compressor suave na voz antes da mixagem (menos trabalho para o limitador) e teto do premaster em -3 dBTP.
 S.premaster.__defaults__ = (S.TARGET_LUFS, -3.0)
-LV = {'music': -17.0, 'voz': 0.0, 'pop': -12.0, 'whoosh': -20.0, 'logo': -6.0}
+LV = {'trilha': -9.0, 'music': -17.0, 'voz': 0.0, 'pop': -12.0, 'whoosh': -20.0, 'logo': -6.0}
 
 
 def voz():
@@ -52,9 +52,30 @@ def comprimir(x, thr_db=-18.0, ratio=3.0, att=0.004, rel=0.09):
     return y / max(1e-9, np.max(np.abs(y)))
 
 
+def musica():
+    """Trilha pronta (audio/musica.mp3), com entrada curta e saída suave; None se não houver."""
+    f = Path(__file__).resolve().parent / 'musica.mp3'
+    if not f.exists():
+        return None
+    raw = subprocess.run([str(S.FFMPEG), '-v', 'error', '-i', str(f), '-t', str(DUR), '-f', 'f32le', '-ac', '2', '-ar', str(S.SR), '-'],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.astype(np.float64)
+    n = x.shape[1]
+    g = np.ones(n)
+    k = min(n, int(0.25 * S.SR)); g[:k] = np.linspace(0, 1, k)
+    k2 = min(n, int(1.2 * S.SR)); g[n - k2:] *= np.linspace(1, 0, k2)
+    return x * g[None, :] / max(1e-9, np.max(np.abs(x)))
+
+
 def score(mx):
     logo_t = EV.get('logo_in')
-    if G:
+    trilha = musica()
+    if trilha is not None:
+        mx.add('music', trilha, 0.0, LV['trilha'], 0.0)
+        # abaixa a música enquanto a Dani fala (palavra a palavra, com folga)
+        for w in C['data'].get('legenda', []):
+            mx.duck.append((float(w[1]), 9.0, 0.12, max(0.05, float(w[2]) - float(w[1])), 0.35))
+    elif G:
         S.groove(mx, G, 0.0, DUR, chords=('C', 'Am', 'F', 'G'), level=LV['music'], kick_skip=[logo_t] if logo_t else (),
                  hats=True, bass=True, plucks=False, pad=True, clap_on=False)
     mx.add('voz', voz(), 0.0, LV['voz'], 0.0, {'room': 0.04})

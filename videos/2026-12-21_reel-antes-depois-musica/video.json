@@ -1,0 +1,39 @@
+{
+ "molde": "M4",
+ "pasta_artes": "artes/2026-12-21_reel-antes-depois-musica",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "caderno",
+   "rotulo": "ANTES",
+   "mensagens": [
+    "Tem horário?",
+    "Quanto custa?",
+    "Pode amanhã?"
+   ]
+  },
+  {
+   "tipo": "tela",
+   "tela": "horarios",
+   "rotulo": "DEPOIS"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "2h",
+  "28",
+  "29",
+  "30",
+  "2",
+  "09:00",
+  "10:30",
+  "14:00",
+  "15:30",
+  "17:00",
+  "18:30"
+ ],
+ "musica": "ferramentas/video/musicas/build-together-now_trecho.mp3",
+ "teste": "versão com a música Build Together Now (12/12, pedido do dono); não está na fila"
+}
