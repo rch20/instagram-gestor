@@ -1,10 +1,10 @@
 2026-12-19_reel-encaixe-sabado: relatorio de loudness e conferencia do audio
-gerado em 2026-12-12 13:25:45
+gerado em 2026-12-12 13:33:13
 
 == MASTER (master.wav) ==
-  formato: 48000 Hz, 2 canais, PCM_24, 1052160 amostras = 21.920000 s (esperado 1052160 = 21.920000 s)
-  Integrado: -14.0 LUFS   True peak: -2.0 dBTP   LRA: 2.5 LU
-  pico de amostra: -1.98 dBFS; ultimos 5 ms: pico 0.0e+00
+  formato: 48000 Hz, 2 canais, PCM_24, 1075200 amostras = 22.400000 s (esperado 1075200 = 22.400000 s)
+  Integrado: -14.0 LUFS   True peak: -2.9 dBTP   LRA: 1.5 LU
+  pico de amostra: -2.97 dBFS; ultimos 5 ms: pico 0.0e+00
   ebur128 (ffmpeg):
     Summary:
     
@@ -13,65 +13,65 @@ gerado em 2026-12-12 13:25:45
         Threshold: -24.0 LUFS
     
       Loudness range:
-        LRA:         2.5 LU
+        LRA:         1.5 LU
         Threshold: -33.9 LUFS
-        LRA low:   -15.2 LUFS
-        LRA high:  -12.8 LUFS
+        LRA low:   -14.6 LUFS
+        LRA high:  -13.1 LUFS
     
       True peak:
-        Peak:       -2.0 dBFS
-    [out#0/null @ 0x61af81d59a00] video:0KiB audio:4110KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:21.92 bitrate=N/A speed= 311x elapsed=0:00:00.07
+        Peak:       -2.9 dBFS
+    [out#0/null @ 0x639b5aab3a00] video:0KiB audio:4200KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:22.40 bitrate=N/A speed= 400x elapsed=0:00:00.05
 
 == MASTER com passa-altas de 200 Hz (simula alto-falante de celular) ==
-  Integrado -15.3 LUFS (-1.3 LU)   True peak 0.0 dBTP   LRA 2.7 LU
+  Integrado -15.5 LUFS (-1.5 LU)   True peak -0.9 dBTP   LRA 1.9 LU
     Summary:
     
       Integrated loudness:
-        I:         -15.3 LUFS
-        Threshold: -25.3 LUFS
+        I:         -15.5 LUFS
+        Threshold: -25.6 LUFS
     
       Loudness range:
-        LRA:         2.7 LU
-        Threshold: -35.2 LUFS
-        LRA low:   -16.7 LUFS
-        LRA high:  -14.0 LUFS
+        LRA:         1.9 LU
+        Threshold: -35.4 LUFS
+        LRA low:   -16.3 LUFS
+        LRA high:  -14.4 LUFS
     
       True peak:
-        Peak:        0.0 dBFS
-    [out#0/null @ 0x602a24c7ba00] video:0KiB audio:4110KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:21.92 bitrate=N/A speed= 285x elapsed=0:00:00.07
+        Peak:       -0.9 dBFS
+    [out#0/null @ 0x5bec3e767a00] video:0KiB audio:4200KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:22.40 bitrate=N/A speed= 359x elapsed=0:00:00.06
 
 == loudnorm (duas passadas, linear=true) ==
-  passada 1 (medicao): {"input_i": "-14.42", "input_tp": "-1.98", "input_lra": "6.70", "input_thresh": "-24.49", "output_i": "-14.33", "output_tp": "-2.06", "output_lra": "2.10", "output_thresh": "-24.37", "normalization_type": "dynamic", "target_offset": "0.33"}
-  passada 2 (aplicacao linear): {"input_i": "-14.02", "input_tp": "-2.00", "input_lra": "2.30", "input_thresh": "-24.06", "output_i": "-13.59", "output_tp": "-1.58", "output_lra": "2.30", "output_thresh": "-23.63", "normalization_type": "linear", "target_offset": "-0.41"}
-    filtro: loudnorm=I=-14.0:TP=-1:LRA=8:measured_I=-14.42:measured_TP=-1.98:measured_LRA=6.70:measured_thresh=-24.49:offset=0.33:linear=true:print_format=json,aresample=48000
-  passada 2 refeita com a medicao da propria passada 2: {"input_i": "-14.02", "input_tp": "-2.00", "input_lra": "2.30", "input_thresh": "-24.06", "output_i": "-13.99", "output_tp": "-1.98", "output_lra": "2.30", "output_thresh": "-24.03", "normalization_type": "linear", "target_offset": "-0.01"}
-    filtro: loudnorm=I=-14.0:TP=-1:LRA=7.0:measured_I=-14.02:measured_TP=-2.00:measured_LRA=2.30:measured_thresh=-24.06:offset=-0.41:linear=true:print_format=json,aresample=48000
+  passada 1 (medicao): {"input_i": "-14.35", "input_tp": "-2.95", "input_lra": "4.90", "input_thresh": "-24.42", "output_i": "-14.15", "output_tp": "-2.89", "output_lra": "1.00", "output_thresh": "-24.21", "normalization_type": "dynamic", "target_offset": "0.15"}
+  passada 2 (aplicacao linear): {"input_i": "-14.03", "input_tp": "-3.00", "input_lra": "1.10", "input_thresh": "-24.07", "output_i": "-13.66", "output_tp": "-2.65", "output_lra": "1.10", "output_thresh": "-23.72", "normalization_type": "linear", "target_offset": "-0.34"}
+    filtro: loudnorm=I=-14.0:TP=-1:LRA=7.0:measured_I=-14.35:measured_TP=-2.95:measured_LRA=4.90:measured_thresh=-24.42:offset=0.15:linear=true:print_format=json,aresample=48000
+  passada 2 refeita com a medicao da propria passada 2: {"input_i": "-14.03", "input_tp": "-3.00", "input_lra": "1.10", "input_thresh": "-24.07", "output_i": "-13.99", "output_tp": "-2.97", "output_lra": "1.20", "output_thresh": "-24.04", "normalization_type": "linear", "target_offset": "-0.01"}
+    filtro: loudnorm=I=-14.0:TP=-1:LRA=7.0:measured_I=-14.03:measured_TP=-3.00:measured_LRA=1.10:measured_thresh=-24.07:offset=-0.34:linear=true:print_format=json,aresample=48000
   alinhamento loudnorm x premaster: 0 amostras (corrigido)
-  premaster: ganho +4.70 dB, reducao maxima do limitador -6.99 dB
+  premaster: ganho +6.29 dB, reducao maxima do limitador -7.48 dB
 
 == Loudness por cena (relativo ao integrado) ==
-  c0               0.00-  3.24s  media   +0.2 LU  pico momentaneo   +3.3 LU
-  c1               3.24-  6.68s  media   +0.6 LU  pico momentaneo   +3.2 LU
-  c2               6.68- 10.04s  media   -0.8 LU  pico momentaneo   +1.8 LU
-  c3              10.04- 15.32s  media   +0.7 LU  pico momentaneo   +4.8 LU
-  c4              15.32- 21.92s  media   -0.9 LU  pico momentaneo   +3.8 LU
+  c0               0.00-  3.56s  media   +0.1 LU  pico momentaneo   +2.5 LU
+  c1               3.56-  7.16s  media   +0.1 LU  pico momentaneo   +2.2 LU
+  c2               7.16- 10.52s  media   -0.4 LU  pico momentaneo   +1.1 LU
+  c3              10.52- 15.88s  media   +0.6 LU  pico momentaneo   +2.7 LU
+  c4              15.88- 22.40s  media   -0.7 LU  pico momentaneo   +2.7 LU
 == Pancadas no alto-falante de celular (200-8000 Hz: 100 ms depois / 150 ms antes) ==
-   15.32 s  +12.6 dB  logo (impacto)
+   15.88 s   +6.6 dB  logo (impacto)
 == Estalos, DC e mono ==
-  bordas dos sons: maior |amostra| no inicio/fim de um som = 3.2e-04 do pico dele
-  DC: L -4.89e-05  R -4.94e-05
-  mono (celular de 1 alto-falante): -0.31 LU; correlacao L/R 0.87
+  bordas dos sons: maior |amostra| no inicio/fim de um som = 8.3e-05 do pico dele
+  DC: L -6.49e-05  R -6.56e-05
+  mono (celular de 1 alto-falante): -0.43 LU; correlacao L/R 0.83
 
 == Conferencia dos cues (master e barramento de origem; tolerancia 1 quadro = 16.7 ms) ==
   6 eventos pontuais (6 com filtro casado); dentro de 1 quadro (16.7 ms): 6 de 6
-  maior desvio: filtro casado no master 0.0 ms, no stem 0.0 ms; ataque de energia no master 2 ms
-  correlacao do filtro casado: stem minima 0.82, master minima 0.81 (1 = som identico ao molde)
+  maior desvio: filtro casado no master 0.1 ms, no stem 0.0 ms; ataque de energia no master 2 ms
+  correlacao do filtro casado: stem minima 0.82, master minima 0.80 (1 = som identico ao molde)
      cue(s) janela | casado master  | casado stem   | ataque master stem | subida  freq      evento
-     3.2400   40ms |  +0.0ms 0.98 |  +0.0ms 0.99 |   +1ms   +1ms    | +20.3dB           cena 1 (pop)
-     6.6800   40ms |  +0.0ms 0.99 |  +0.0ms 0.99 |   +1ms   +1ms    | +22.1dB           cena 2 (pop)
-    10.0400   40ms |  +0.0ms 0.98 |  +0.0ms 0.99 |   +1ms   +1ms    | +18.3dB           cena 3 (pop)
-    15.3200   40ms |  +0.0ms 0.89 |  -0.0ms 0.85 |   -2ms   -1ms    | +19.0dB           logo (impacto)
-    15.3200   40ms |  -0.0ms 0.82 |  +0.0ms 0.84 |   +0ms   +0ms    | +17.8dB           logo no celular (>200 Hz)
-    15.3200   40ms |  +0.0ms 0.81 |  +0.0ms 0.82 |   +0ms   -2ms    | +23.4dB           logo (brilho)
+     3.5600   40ms |  +0.0ms 0.98 |  +0.0ms 0.99 |   +0ms   +1ms    | +18.9dB           cena 1 (pop)
+     7.1600   40ms |  +0.0ms 0.97 |  +0.0ms 0.99 |   +1ms   +1ms    | +20.1dB           cena 2 (pop)
+    10.5200   40ms |  +0.0ms 0.98 |  +0.0ms 0.99 |   +1ms   +1ms    | +20.2dB           cena 3 (pop)
+    15.8800   40ms |  -0.1ms 0.84 |  -0.0ms 0.85 |   +0ms   -1ms    | +13.9dB           logo (impacto)
+    15.8800   40ms |  -0.0ms 0.80 |  +0.0ms 0.84 |   +0ms   +0ms    | +12.2dB           logo no celular (>200 Hz)
+    15.8800   40ms |  +0.0ms 0.81 |  +0.0ms 0.82 |   -2ms   -2ms    | +22.1dB           logo (brilho)
