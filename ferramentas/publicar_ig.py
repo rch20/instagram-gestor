@@ -19,7 +19,7 @@ Travas (qualquer uma falhando = nada é publicado):
 - item existe, está "aprovado", não é "collab_manual" nem "manual" (esses o dono publica pelo app);
 - item não tem postGroupId (já está na Publora) nem ig_media_id/link (já publicado);
 - "agendado_para" com fuso, no máximo 30 min no futuro e no máximo 24 h no passado;
-- formatos: post/carrossel (1 a 10 JPEGs), reel (reel.mp4), story (1 JPEG 1080x1920);
+- formatos: post/carrossel (1 a 10 JPEGs), reel (reel.mp4), story (1 JPEG 1080x1920, ou reel.mp4 da pasta como story em vídeo);
 - legenda até 2.200 caracteres (story não usa legenda).
 """
 import datetime as dt
@@ -150,7 +150,11 @@ def publicar(alvo):
             esperar(c, 600)
         else:
             fotos = sorted(glob.glob(os.path.join(pasta, "*.jpg")))
-            if formato == "story":
+            if formato == "story" and os.path.isfile(os.path.join(pasta, "reel.mp4")):
+                # Story em vídeo (12/12/2026): o reel.mp4 da pasta vai inteiro como story (até 60 s), sem legenda.
+                c = chamar("POST", f"{conta_ig()}/media", media_type="STORIES", video_url=url(os.path.join(pasta, "reel.mp4")))["id"]
+                esperar(c, 600)
+            elif formato == "story":
                 if len(fotos) != 1:
                     falha(f"Story precisa de exatamente 1 JPEG (tem {len(fotos)}).")
                 c = chamar("POST", f"{conta_ig()}/media", media_type="STORIES", image_url=url(fotos[0]))["id"]

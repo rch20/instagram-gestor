@@ -1091,9 +1091,9 @@
     "legenda": "\"Tem horário dia 31?\" Você vai folgar, mas a cliente não sabe. E lá vai você responder uma por uma.\n\nNo Dia e Beleza você cadastra a folga em Bloqueios, com dia inteiro, para cada profissional, e a cliente não consegue marcar nesses dias pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
     "estado": "aprovado",
     "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
-    "agendado_para": null,
+    "agendado_para": "2026-12-12T11:15:24-03:00",
     "link": null,
-    "canal": "manual",
+    "canal": "api",
     "historico": [
       {
         "data": "2026-12-12T11:30:00-03:00",
@@ -1119,6 +1119,11 @@
         "data": "2026-12-12T13:05:00-03:00",
         "estado": "aprovado",
         "nota": "Dono avisou no chat que vai postar este Reel pelo app agora (12/12), não em 22/12. Quando aparecer nas métricas, marcar publicado com o link. A vaga de 22/12 fica livre."
+      },
+      {
+        "data": "2026-12-12T11:15:24-03:00",
+        "estado": "aprovado",
+        "nota": "Dono pediu no chat para publicar agora pela API (12/12), em vez de postar pelo app. Conferido antes: não estava no perfil (métricas da API às 11h11). O teste de canal app x API fica sem par por enquanto."
       }
     ],
     "molde": "M1",
@@ -1284,5 +1289,24 @@
     "molde": "M3",
     "video": "videos/2026-12-27_reel-pagina-4-passos",
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-12_story-folga-reveillon",
+    "formato": "story",
+    "estado": "aprovado",
+    "aprovado_por": "dono",
+    "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
+    "legenda": "",
+    "canal": "api",
+    "agendado_para": "2026-12-12T11:15:24-03:00",
+    "link": null,
+    "objetivo": "levar quem vê os stories ao Reel da folga do Réveillon",
+    "historico": [
+      {
+        "data": "2026-12-12T11:15:24-03:00",
+        "estado": "aprovado",
+        "nota": "Pedido do dono no chat (12/12): colocar o Reel nos stories. Pela API sai o vídeo inteiro como story (o adesivo de compartilhar o Reel só existe no app)."
+      }
+    ]
   }
 ]
