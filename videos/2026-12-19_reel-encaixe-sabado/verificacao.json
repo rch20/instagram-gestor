@@ -65,7 +65,7 @@
       "cue_frame": 214,
       "visual_frame": 214,
       "delta": 0,
-      "pixels": 2635
+      "pixels": 2661
     },
     {
       "t": 7.16,
@@ -73,7 +73,7 @@
       "cue_frame": 430,
       "visual_frame": 430,
       "delta": 0,
-      "pixels": 2857
+      "pixels": 2835
     },
     {
       "t": 10.52,
@@ -89,7 +89,7 @@
       "cue_frame": 953,
       "visual_frame": 953,
       "delta": 0,
-      "pixels": 5748
+      "pixels": 5848
     },
     {
       "t": 15.88,
@@ -97,7 +97,7 @@
       "cue_frame": 953,
       "visual_frame": 953,
       "delta": 0,
-      "pixels": 5748
+      "pixels": 5848
     }
   ],
   "audio_cues": [
