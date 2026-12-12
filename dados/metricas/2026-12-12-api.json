@@ -1,6 +1,6 @@
 {
  "fonte": "Instagram Graph API v21 (META_IG_TOKEN, usuário do sistema Publicador), só leitura",
- "coletado_em": "2026-12-12T09:10:27-03:00",
+ "coletado_em": "2026-12-12T11:12:08-03:00",
  "periodos": {
   "7d": {
    "desde": "2026-12-05",
@@ -69,8 +69,8 @@
     "total_interactions": 6,
     "profile_visits": null,
     "follows": null,
-    "ig_reels_avg_watch_time": 9898,
-    "ig_reels_video_view_total_time": 692871
+    "ig_reels_avg_watch_time": 10370,
+    "ig_reels_video_view_total_time": 736299
    }
   },
   {
