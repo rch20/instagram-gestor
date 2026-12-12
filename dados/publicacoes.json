@@ -1114,6 +1114,11 @@
         "data": "2026-12-12T12:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (dono aprovou os moldes e roteiros em 12/12). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; revisão adversária de texto feita por agente independente (correções aplicadas); rótulos de tela conferidos no código; render video.yml com verificação sem falha (1205 quadros, 60 fps, 1080x1920, -14 LUFS, imagem e som no mesmo quadro); quadro 0 e folha de contato conferidos. Canal manual: o dono posta pelo app em 22/12 (teste de canal x 26/12 pela API); depois marcar publicado com o link."
+      },
+      {
+        "data": "2026-12-12T13:05:00-03:00",
+        "estado": "aprovado",
+        "nota": "Dono avisou no chat que vai postar este Reel pelo app agora (12/12), não em 22/12. Quando aparecer nas métricas, marcar publicado com o link. A vaga de 22/12 fica livre."
       }
     ],
     "molde": "M1",
