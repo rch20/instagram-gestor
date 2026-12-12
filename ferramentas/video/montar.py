@@ -20,6 +20,9 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 FIM_LOGO = 2.4  # segundos de logo depois do fim da fala
+# Dados fictícios das telas recriadas do salão de demonstração (dieb.js): preços e horários de exemplo, não são promessa.
+DEMO = ["R$ 170", "R$ 120", "R$ 45", "1h30", "40 min", "2h", "09:00", "10:30", "14:00", "15:30", "16:00", "17:00", "18:00",
+        "18:30", "19:00", "31 dez", "1 jan", "28", "29", "30", "31", "2", "1"]
 
 
 def palavras(al):
@@ -78,7 +81,7 @@ def main():
         data["aviso"] = "Cenas e nomes ilustrativos"
         data["aviso_ate"] = starts[-1]
     linhas.append("data: " + json.dumps(data, ensure_ascii=False))
-    linhas.append("numeros_ok: " + json.dumps(sorted(set(["14"] + spec.get("numeros_ok", []))), ensure_ascii=False))
+    linhas.append("numeros_ok: " + json.dumps(sorted(set(["14"] + DEMO + spec.get("numeros_ok", []))), ensure_ascii=False))
     (dst / "roteiro.yaml").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
     shutil.copy(AQUI / "dieb.js", dst / "scenes" / "20_dieb.js")

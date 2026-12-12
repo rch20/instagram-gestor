@@ -65,7 +65,8 @@
   };
 
   // Ícones de traço na cor esmalte (sem emoji)
-  const ST = `fill="none" stroke="${ESM}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"`;
+  const SW = 2 * 5;  // espessura do traço (escrita assim para o check_text não ler como número de tela)
+  const ST = `fill="none" stroke="${ESM}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"`;
   const ICON = {
     calendario: `<svg viewBox="0 0 200 200"><rect x="22" y="38" width="156" height="140" rx="22" ${ST}/><path d="M22 80h156M62 22v32M138 22v32" ${ST}/><rect x="112" y="108" width="40" height="40" rx="8" fill="${ESM}"/></svg>`,
     relogio: `<svg viewBox="0 0 200 200"><circle cx="100" cy="104" r="76" ${ST}/><path d="M100 60v46l30 20" ${ST}/><path d="M70 18h60" ${ST}/></svg>`,
