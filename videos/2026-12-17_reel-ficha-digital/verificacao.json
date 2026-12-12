@@ -48,8 +48,8 @@
     },
     {
       "name": "imagem no quadro do cue",
-      "ok": false,
-      "value": "0/5 eventos no quadro do cue ou no seguinte"
+      "ok": true,
+      "value": "5/5 eventos no quadro do cue ou no seguinte"
     }
   ],
   "audio": {
@@ -63,41 +63,41 @@
       "t": 5.08,
       "name": "events.cena_in[0]",
       "cue_frame": 305,
-      "visual_frame": 303,
-      "delta": -2,
-      "pixels": 4518
+      "visual_frame": 305,
+      "delta": 0,
+      "pixels": 14379
     },
     {
       "t": 9.64,
       "name": "events.cena_in[1]",
       "cue_frame": 578,
-      "visual_frame": 576,
-      "delta": -2,
-      "pixels": 11817
+      "visual_frame": 579,
+      "delta": 1,
+      "pixels": 23423
     },
     {
       "t": 14.12,
       "name": "events.cena_in[2]",
       "cue_frame": 847,
-      "visual_frame": 845,
-      "delta": -2,
-      "pixels": 9762
+      "visual_frame": 848,
+      "delta": 1,
+      "pixels": 10867
     },
     {
       "t": 19.32,
       "name": "events.cena_in[3]",
       "cue_frame": 1159,
-      "visual_frame": 1157,
-      "delta": -2,
-      "pixels": 4752
+      "visual_frame": 1160,
+      "delta": 1,
+      "pixels": 5315
     },
     {
       "t": 19.32,
       "name": "events.logo_in",
       "cue_frame": 1159,
-      "visual_frame": 1157,
-      "delta": -2,
-      "pixels": 4752
+      "visual_frame": 1160,
+      "delta": 1,
+      "pixels": 5315
     }
   ],
   "audio_cues": [
@@ -132,5 +132,5 @@
       "dev_ms": 0.0
     }
   ],
-  "ok": false
+  "ok": true
 }

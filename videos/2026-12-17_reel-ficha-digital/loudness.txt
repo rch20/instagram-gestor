@@ -1,5 +1,5 @@
 2026-12-17_reel-ficha-digital: relatorio de loudness e conferencia do audio
-gerado em 2026-12-12 13:21:10
+gerado em 2026-12-12 13:25:39
 
 == MASTER (master.wav) ==
   formato: 48000 Hz, 2 canais, PCM_24, 1251840 amostras = 26.080000 s (esperado 1251840 = 26.080000 s)
@@ -20,8 +20,8 @@ gerado em 2026-12-12 13:21:10
     
       True peak:
         Peak:       -2.0 dBFS
-    [out#0/null @ 0x58aa2c64ea00] video:0KiB audio:4890KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:26.08 bitrate=N/A speed= 405x elapsed=0:00:00.06
+    [out#0/null @ 0x5fd862ec8a00] video:0KiB audio:4890KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:26.08 bitrate=N/A speed= 392x elapsed=0:00:00.06
 
 == MASTER com passa-altas de 200 Hz (simula alto-falante de celular) ==
   Integrado -15.1 LUFS (-1.1 LU)   True peak -0.3 dBTP   LRA 2.2 LU
@@ -39,7 +39,7 @@ gerado em 2026-12-12 13:21:10
     
       True peak:
         Peak:       -0.3 dBFS
-    [out#0/null @ 0x5e51cf4b2a00] video:0KiB audio:4890KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    [out#0/null @ 0x56b67fb26a00] video:0KiB audio:4890KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
     size=N/A time=00:00:26.08 bitrate=N/A speed= 358x elapsed=0:00:00.07
 
 == loudnorm (duas passadas, linear=true) ==
