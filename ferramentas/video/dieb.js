@@ -60,7 +60,7 @@
   const rich = (s) => String(s).replace(/\*([^*]+)\*/g, '<span class="db-em">$1</span>');
   const inOut = (tl, dur, a = 0.0, d = 0.42) => {
     const pin = ease.outQuint(L.seg(tl, a, a + d));
-    const pout = L.seg(tl, dur - 0.05, dur + 0.25);
+    const pout = L.seg(tl, dur, dur + 0.25);
     return { p: pin, o: pin * (1 - pout) };
   };
 
@@ -274,7 +274,7 @@
         }
         lines.forEach((e, i) => {
           const p = ease.outQuint(L.seg(tl, a + i * 0.12, a + i * 0.12 + 0.45));
-          const out = L.seg(tl, dur - 0.05, dur + 0.25);
+          const out = L.seg(tl, dur, dur + 0.25);
           L.tf(e, { y: (1 - p) * 60, o: p * (1 - out), blur: (1 - p) * 8 });
         });
       },
@@ -286,7 +286,7 @@
     return {
       render(tl, dur) {
         const sp = L.clamp(L.springIn(tl, 0, 2.8, 0.55), 0, 1.15);
-        const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        const out = L.seg(tl, dur, dur + 0.25);
         L.tf(e, { s: 0.6 + 0.4 * sp, o: Math.min(1, tl / 0.12) * (1 - out), r: (1 - Math.min(1, sp)) * -8 });
       },
     };
@@ -325,7 +325,7 @@
           const vis = tl >= at;
           if (!vis) { b.style.opacity = '0'; continue; }
           const sp = L.clamp(L.springIn(tl, at, 2.6, 0.62), 0, 1.2);
-          const out = L.seg(tl, dur - 0.05, dur + 0.25);
+          const out = L.seg(tl, dur, dur + 0.25);
           const x = f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
           b.style.left = `${x}px`; b.style.top = `${yb - h}px`;
           L.tf(b, { s: 0.8 + 0.2 * sp, o: Math.min(1, (tl - at) / 0.1) * (1 - out), origin: f.lado === 'out' ? 'right bottom' : 'left bottom' });
@@ -338,7 +338,7 @@
       L.css(num, { position: 'absolute', left: '390px', top: '400px', width: '300px', height: '300px', borderRadius: '50%', background: ESM, color: '#fff', fontSize: '190px', display: 'flex', alignItems: 'center', justifyContent: 'center' });
       const h = headline(root, c.texto, { y: 1000, size: c.tamanho || 100 });
       return (tl, dur) => {
-        const sp = L.clamp(L.springIn(tl, 0, 3, 0.5), 0, 1.15); const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        const sp = L.clamp(L.springIn(tl, 0, 3, 0.5), 0, 1.15); const out = L.seg(tl, dur, dur + 0.25);
         L.tf(num, { s: 0.5 + 0.5 * sp, o: Math.min(1, tl / 0.1) * (1 - out) });
         h.render(tl, dur, 0.18);
       };
@@ -352,7 +352,7 @@
       const upd = (TELAS[c.tela] || (() => () => {}))(scr, c);
       return (tl, dur) => {
         if (top) top.render(tl, dur);
-        const p = ease.outQuint(L.seg(tl, 0, 0.55)); const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        const p = ease.outQuint(L.seg(tl, 0, 0.55)); const out = L.seg(tl, dur, dur + 0.25);
         L.tf(ph.root, { y: (1 - p) * 220 + out * 60, o: Math.min(1, p * 1.6) * (1 - out) });
         upd(null, tl, dur);
       };
@@ -369,7 +369,7 @@
       const msgs = (c.mensagens || []).map((m, i) => { const b = L.el('div', 'db-bal in', root, m); L.css(b, { fontSize: '50px', padding: '22px 34px', left: i % 2 ? '420px' : '120px', top: `${560 + i * 210}px` }); return b; });
       return (tl, dur) => {
         top.render(tl, dur);
-        const out = L.seg(tl, dur - 0.05, dur + 0.25);
+        const out = L.seg(tl, dur, dur + 0.25);
         const p = ease.outQuint(L.seg(tl, 0, 0.5));
         L.tf(cad, { y: (1 - p) * 120, o: p * (1 - out), r: -3 + L.shake(tl, 1.2, 3).x * 0.3 });
         msgs.forEach((b, i) => { const at = 0.35 + i * 0.45; const sp = L.clamp(L.springIn(tl, at, 3, 0.5), 0, 1.2); L.tf(b, { s: 0.7 + 0.3 * sp, o: (tl >= at ? Math.min(1, (tl - at) / 0.1) : 0) * (1 - out), r: (i % 2 ? 4 : -4) }); });

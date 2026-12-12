@@ -67,8 +67,9 @@ jobs:
         run: |
           cd "build/$ID"
           set +e
-          python3 tools/verify.py | tee out/verify.txt
+          python3 tools/verify.py > out/verify.txt 2>&1
           echo "VERIFY=$?" >> $GITHUB_ENV
+          cat out/verify.txt
           DUR=$(python3 -c "import json;print(json.load(open('cues.json'))['duration'])")
           node tools/preview.mjs --range "0.4:$DUR:1.2" --sheet --out frames-preview/folha || true
       - name: Guardar
