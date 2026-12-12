@@ -325,7 +325,7 @@
       let medido = false;
       return (tl, dur) => {
         if (top) top.render(tl, dur);
-        if (!medido) { medido = true; els.forEach((b) => { b.dataset.h = String(b.offsetHeight || 150); }); }
+        if (!medido) { medido = true; els.forEach((b) => { b.dataset.h = String(b.offsetHeight || 150); b.dataset.w = String(b.offsetWidth || 700); }); }
         // empilha de baixo (y 1220) para cima; cada fala entra no seu tempo (fração da cena)
         const n = els.length;
         let yb = n === 1 ? 980 : 1230;
@@ -337,7 +337,7 @@
           if (!vis) { b.style.opacity = '0'; continue; }
           const sp = L.clamp(L.springIn(tl, at, 2.6, 0.62), 0, 1.2);
           const out = L.seg(tl, dur, dur + 0.25);
-          const x = n === 1 ? (1080 - (b.offsetWidth || 700)) / 2 : f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
+          const x = n === 1 ? (1080 - Number(b.dataset.w)) / 2 : f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
           b.style.left = `${x}px`; b.style.top = `${yb - h}px`;
           L.tf(b, { s: 0.8 + 0.2 * sp, o: Math.min(1, (tl - at) / 0.1) * (1 - out), origin: n === 1 ? 'center bottom' : f.lado === 'out' ? 'right bottom' : 'left bottom' });
           yb -= h + 30;
@@ -411,7 +411,8 @@
       pre: 0.0,
       post: i === cenas.length - 1 ? 0 : 0.2,
       build(root) { up = (BUILD[c.tipo] || BUILD.titulo)(root, c); },
-      render(tl) { up(tl, sc.end - sc.start); },
+      // 1ª cena já entra pronta: o quadro 0 é o gancho e precisa estar aceso (o feed mostra esse quadro primeiro)
+      render(tl) { up(i === 0 ? tl + 0.8 : tl, sc.end - sc.start + (i === 0 ? 0.8 : 0)); },
     });
   });
 })();
