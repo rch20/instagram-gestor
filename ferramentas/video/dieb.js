@@ -319,7 +319,7 @@
       const falas = c.falas || [];
       const els = falas.map((f, i) => {
         const b = L.el('div', `db-bal ${f.lado || 'in'}`, root, f.texto + (f.visto ? '<span class="meta">visualizada</span>' : ''));
-        if (falas.length === 1) L.css(b, { fontSize: '92px', padding: '44px 56px' });  // gancho de uma fala só: maior
+        if (falas.length === 1) L.css(b, { fontSize: '92px', padding: '44px 56px', maxWidth: '900px', textAlign: 'center' });  // gancho de uma fala só: maior
         return b;
       });
       let medido = false;
@@ -337,9 +337,9 @@
           if (!vis) { b.style.opacity = '0'; continue; }
           const sp = L.clamp(L.springIn(tl, at, 2.6, 0.62), 0, 1.2);
           const out = L.seg(tl, dur, dur + 0.25);
-          const x = f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
+          const x = n === 1 ? (1080 - (b.offsetWidth || 700)) / 2 : f.lado === 'out' ? 1080 - 90 - Math.min(780, b.offsetWidth || 600) : 90;
           b.style.left = `${x}px`; b.style.top = `${yb - h}px`;
-          L.tf(b, { s: 0.8 + 0.2 * sp, o: Math.min(1, (tl - at) / 0.1) * (1 - out), origin: f.lado === 'out' ? 'right bottom' : 'left bottom' });
+          L.tf(b, { s: 0.8 + 0.2 * sp, o: Math.min(1, (tl - at) / 0.1) * (1 - out), origin: n === 1 ? 'center bottom' : f.lado === 'out' ? 'right bottom' : 'left bottom' });
           yb -= h + 30;
         }
       };
