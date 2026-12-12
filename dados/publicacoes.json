@@ -1089,10 +1089,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M1",
     "legenda": "\"Tem horário dia 31?\" Você vai folgar, mas a cliente não sabe. E lá vai você responder uma por uma.\n\nNo Dia e Beleza você cadastra a folga em Bloqueios, com dia inteiro, para cada profissional, e a cliente não consegue marcar nesses dias pela sua página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-22_reel-folga-reveillon",
     "agendado_para": "2026-12-12T11:15:24-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/Dg2fxRcBrm4/",
     "canal": "api",
     "historico": [
       {
@@ -1124,11 +1124,17 @@
         "data": "2026-12-12T11:15:24-03:00",
         "estado": "aprovado",
         "nota": "Dono pediu no chat para publicar agora pela API (12/12), em vez de postar pelo app. Conferido antes: não estava no perfil (métricas da API às 11h11). O teste de canal app x API fica sem par por enquanto."
+      },
+      {
+        "data": "2026-12-12T14:15:49.624597+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/Dg2fxRcBrm4/"
       }
     ],
     "molde": "M1",
     "video": "videos/2026-12-22_reel-folga-reveillon",
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "17979228474176122"
   },
   {
     "id": "2026-12-23_reel-dica-horario-vago",
