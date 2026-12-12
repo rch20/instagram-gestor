@@ -1,0 +1,37 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2026-12-14_reel-anotou-errado",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "titulo": "Era quinta ou sexta?",
+   "falas": [
+    {
+     "texto": "Pode ser quinta?"
+    },
+    {
+     "texto": "Ou sexta, tanto faz!"
+    },
+    {
+     "texto": "Fechado!",
+     "lado": "out"
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "icone": "pessoas",
+   "texto": "Duas clientes,\n*mesmo horário*."
+  },
+  {
+   "tipo": "tela",
+   "tela": "agenda",
+   "rotulo": "Cai sozinho na agenda"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": []
+}

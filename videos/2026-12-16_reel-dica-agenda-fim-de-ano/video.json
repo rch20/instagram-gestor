@@ -1,0 +1,46 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2026-12-16_reel-dica-agenda-fim-de-ano",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "calendario",
+   "texto": "Três ajustes na agenda\nantes do *fim de ano*.",
+   "tamanho": 100
+  },
+  {
+   "tipo": "lista",
+   "n": 1,
+   "texto": "Avise as folgas\ncom antecedência"
+  },
+  {
+   "tipo": "lista",
+   "n": 2,
+   "texto": "Abra horário extra\nno dia mais cheio"
+  },
+  {
+   "tipo": "lista",
+   "n": 3,
+   "texto": "Deixe intervalo\nentre serviços longos"
+  },
+  {
+   "tipo": "tela",
+   "tela": "abrir",
+   "rotulo": "Abrir horário"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "1",
+  "2",
+  "3",
+  "09:00",
+  "13:00",
+  "10:30",
+  "12:00"
+ ],
+ "musica": "ferramentas/video/musicas/build-together-now_trecho.mp3"
+}

@@ -1,0 +1,27 @@
+{
+ "molde": "M4",
+ "pasta_artes": "artes/2026-12-20_reel-antes-depois-equipe",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "caderno",
+   "rotulo": "ANTES",
+   "mensagens": [
+    "Quem tá livre às 14h?",
+    "Não sei, vê no caderno!"
+   ]
+  },
+  {
+   "tipo": "tela",
+   "tela": "equipe",
+   "rotulo": "DEPOIS"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "14h"
+ ],
+ "musica": "ferramentas/video/musicas/build-together-now_trecho.mp3"
+}

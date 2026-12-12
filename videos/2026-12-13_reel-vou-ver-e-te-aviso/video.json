@@ -1,0 +1,34 @@
+{
+ "molde": "M5",
+ "pasta_artes": "artes/2026-12-13_reel-vou-ver-e-te-aviso",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Vou ver e te aviso."
+    }
+   ]
+  },
+  {
+   "tipo": "balao",
+   "titulo": "Três semanas depois",
+   "falas": [
+    {
+     "texto": "Tem horário amanhã?"
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "icone": "relogio",
+   "texto": "Quem atende com\nhora marcada *conhece*."
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [],
+ "musica": "ferramentas/video/musicas/build-together-now_trecho.mp3"
+}

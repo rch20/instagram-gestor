@@ -1,0 +1,40 @@
+{
+ "molde": "M3",
+ "pasta_artes": "artes/2026-12-18_reel-remarcar-pelo-link",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "icone": "raio",
+   "texto": "Remarcar sem\nte chamar, em *3 passos*.",
+   "tamanho": 104
+  },
+  {
+   "tipo": "tela",
+   "tela": "meuhorario",
+   "rotulo": "1. O link dela"
+  },
+  {
+   "tipo": "tela",
+   "tela": "horarios",
+   "rotulo": "2. Horário livre"
+  },
+  {
+   "tipo": "tela",
+   "tela": "agenda",
+   "rotulo": "3. Agenda atualizada"
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "3",
+  "1",
+  "2",
+  "10:30",
+  "14:00",
+  "15:30",
+  "17:00"
+ ]
+}

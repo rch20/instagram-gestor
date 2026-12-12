@@ -251,6 +251,67 @@
         const p = ease.outCubic(L.seg(tl, 1.8, 2.3)); L.tf(h, { o: p, y: (1 - p) * 20 }); L.tf(sv, { o: L.seg(tl, 2.3, 2.7) });
       };
     },
+    agenda(scr) {
+      // agendamento feito pela página cai sozinho na agenda (Hoje)
+      L.el('p', 'db-h', scr, 'Hoje');
+      const ag = L.el('div', '', scr); L.css(ag, { position: 'relative', marginTop: '10px' });
+      ['09:00', '10:30', '14:00', '15:30'].forEach((h, i) => { const r = L.el('div', '', ag, h); L.css(r, { position: 'absolute', left: '0', top: `${i * 150}px`, fontSize: '30px', color: '#8a8a90', fontWeight: '600' }); });
+      [[0, 'Bruna Lima', 'Esmaltação'], [2, 'Carla Dias', 'Banho em gel']].forEach(([i, n, sv]) => { const b = L.el('div', '', ag, `${n}<br><span style="font-weight:600;color:#8a8a90">${sv}</span>`); L.css(b, { position: 'absolute', left: '120px', right: '0', top: `${i * 150}px`, height: '130px', borderRadius: '18px', background: '#F1ECEF', padding: '16px 18px', fontSize: '32px', fontWeight: '700', color: '#4b4148', lineHeight: '1.25' }); });
+      const novo = L.el('div', '', ag, `Ana Souza<br><span style="font-weight:600;opacity:.85">Manutenção</span>`);
+      L.css(novo, { position: 'absolute', left: '120px', right: '0', top: '150px', height: '130px', borderRadius: '18px', background: ESM, color: '#fff', padding: '16px 18px', fontSize: '32px', fontWeight: '700', lineHeight: '1.25' });
+      return (u, tl, dur) => { const p = L.clamp(ease.outBack(L.seg(tl, dur * 0.3, dur * 0.3 + 0.45)), 0, 1.1); L.tf(novo, { s: 0.7 + 0.3 * p, o: L.clamp(p) }); };
+    },
+    abrir(scr) {
+      L.el('p', 'db-h', scr, 'Domingo');
+      const card = L.el('div', '', scr); L.css(card, { marginTop: '20px', borderRadius: '24px', background: '#ECFDF5', border: '3px solid #047857', padding: '26px' });
+      L.el('div', '', card, '<b style="font-size:40px;color:#047857">Abrir horário</b><br><span style="font-size:32px;color:#3f6b5a">Para as clientes marcarem</span>');
+      const h = L.el('div', '', card, '09:00 às 13:00'); L.css(h, { fontSize: '40px', fontWeight: '800', marginTop: '18px' });
+      const grid = L.el('div', '', scr); L.css(grid, { display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px', marginTop: '30px' });
+      const S = ['09:00', '10:30', '12:00'].map((x) => L.el('span', 'db-slot', grid, x));
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.2, 0.6)); L.tf(card, { s: 0.9 + 0.1 * p, o: p });
+        S.forEach((e, i) => { const q = ease.outCubic(L.seg(tl, dur * 0.4 + i * 0.15, dur * 0.4 + 0.35 + i * 0.15)); L.tf(e, { s: 0.8 + 0.2 * q, o: q }); });
+      };
+    },
+    meuhorario(scr) {
+      L.el('p', 'db-h', scr, 'Manutenção');
+      L.el('p', 'db-sub', scr, 'Studio Lia Unhas');
+      const st = L.el('span', 'db-chip', scr, 'Confirmado'); L.css(st, { background: '#E7F6EC', color: '#15803D' });
+      const bts = L.el('div', '', scr); L.css(bts, { display: 'grid', gap: '16px', marginTop: '40px' });
+      const rem = L.el('div', 'db-slot', bts, 'Remarcar');
+      const can = L.el('div', 'db-slot', bts, 'Cancelar horário'); can.style.color = '#DC2626';
+      const esc = L.el('p', 'db-h', scr, 'Escolha o novo horário'); L.css(esc, { marginTop: '40px', fontSize: '40px' });
+      const grid = L.el('div', '', scr); L.css(grid, { display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px', marginTop: '10px' });
+      const S = ['10:30', '14:00', '15:30', '17:00'].map((x) => L.el('span', 'db-slot', grid, x));
+      const ok = L.el('div', 'db-chip', scr, 'Horário remarcado.'); L.css(ok, { marginTop: '26px', background: '#E7F6EC', color: '#15803D', fontSize: '34px' });
+      return (u, tl, dur) => {
+        const a = dur * 0.25, b = dur * 0.55, c = dur * 0.78;
+        rem.style.borderColor = tl > a ? ESM : '#e6e1e4'; rem.style.color = tl > a ? ESM : '#1d1d1f';
+        const q = L.seg(tl, a + 0.2, a + 0.6); L.tf(esc, { o: q }); S.forEach((e, i) => { L.tf(e, { o: L.seg(tl, a + 0.3 + i * 0.1, a + 0.6 + i * 0.1) }); const on = i === 1 && tl > b; e.style.borderColor = on ? ESM : '#e6e1e4'; e.style.color = on ? ESM : '#1d1d1f'; });
+        const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1); L.tf(ok, { s: 0.7 + 0.3 * r, o: L.clamp(r) });
+      };
+    },
+    conflito(scr) {
+      L.el('p', 'db-h', scr, 'Sábado');
+      const ag = L.el('div', '', scr); L.css(ag, { position: 'relative', marginTop: '10px', height: '300px' });
+      const b1 = L.el('div', '', ag, 'Bruna Lima<br><span style="font-weight:600;color:#8a8a90">10:00</span>'); L.css(b1, { position: 'absolute', left: '0', right: '0', top: '0', height: '130px', borderRadius: '18px', background: '#F1ECEF', padding: '16px 18px', fontSize: '32px', fontWeight: '700', color: '#4b4148', lineHeight: '1.25' });
+      const toast = L.el('div', '', scr); L.css(toast, { borderRadius: '24px', background: '#fff', boxShadow: '0 12px 40px rgba(0,0,0,.16)', border: '2px solid #FECACA', padding: '24px', fontSize: '32px', lineHeight: '1.3' });
+      toast.innerHTML = `<b>Esse horário bate com outro agendamento das 10:00.</b><br><span style="color:#6b6b70">Se for um encaixe combinado, marque mesmo assim.</span>`;
+      const bt = L.el('div', 'db-chip', toast, 'Marcar mesmo assim'); L.css(bt, { marginTop: '18px', background: INK, color: '#fff', fontSize: '32px' });
+      return (u, tl, dur) => { const p = L.clamp(ease.outBack(L.seg(tl, dur * 0.25, dur * 0.25 + 0.45)), 0, 1.1); L.tf(toast, { y: (1 - L.clamp(p)) * -80, s: 0.9 + 0.1 * p, o: L.clamp(p) }); const on = tl > dur * 0.7; bt.style.background = on ? ESM : INK; };
+    },
+    equipe(scr) {
+      L.el('p', 'db-h', scr, 'Hoje');
+      const cols = L.el('div', '', scr); L.css(cols, { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px', marginTop: '14px' });
+      const P = [['Lia', [0, 2]], ['Bia', [1, 3]], ['Duda', [0, 1, 3]]];
+      const blocos = [];
+      P.forEach(([n, idx]) => {
+        const c = L.el('div', '', cols); L.el('div', '', c, `<b style="font-size:32px">${n}</b>`);
+        const col = L.el('div', '', c); L.css(col, { position: 'relative', height: '560px', marginTop: '10px', borderRadius: '16px', background: '#FAF7F8' });
+        idx.forEach((k) => { const b = L.el('div', '', col); L.css(b, { position: 'absolute', left: '6px', right: '6px', top: `${10 + k * 135}px`, height: '120px', borderRadius: '14px', background: k % 2 ? BLUSH : ESM }); blocos.push(b); });
+      });
+      return (u, tl) => { blocos.forEach((b, i) => { const p = ease.outCubic(L.seg(tl, 0.3 + i * 0.12, 0.6 + i * 0.12)); L.tf(b, { s: 0.85 + 0.15 * p, o: p }); }); };
+    },
     'criar-servicos'(scr) {
       L.el('p', 'db-h', scr, 'Serviços');
       const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
