@@ -1,5 +1,5 @@
 2026-12-24_reel-vespera-natal: relatorio de loudness e conferencia do audio
-gerado em 2026-12-12 13:33:56
+gerado em 2026-12-12 13:42:12
 
 == MASTER (master.wav) ==
   formato: 48000 Hz, 2 canais, PCM_24, 518400 amostras = 10.800000 s (esperado 518400 = 10.800000 s)
@@ -20,8 +20,8 @@ gerado em 2026-12-12 13:33:56
     
       True peak:
         Peak:       -3.0 dBFS
-    [out#0/null @ 0x61bd57f90a00] video:0KiB audio:2025KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:10.80 bitrate=N/A speed= 419x elapsed=0:00:00.02
+    [out#0/null @ 0x613c1a87ba00] video:0KiB audio:2025KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:10.80 bitrate=N/A speed= 387x elapsed=0:00:00.02
 
 == MASTER com passa-altas de 200 Hz (simula alto-falante de celular) ==
   Integrado -15.1 LUFS (-1.1 LU)   True peak -0.4 dBTP   LRA 4.3 LU
@@ -39,8 +39,8 @@ gerado em 2026-12-12 13:33:56
     
       True peak:
         Peak:       -0.4 dBFS
-    [out#0/null @ 0x5f9a9ed51a00] video:0KiB audio:2025KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-    size=N/A time=00:00:10.80 bitrate=N/A speed= 374x elapsed=0:00:00.02
+    [out#0/null @ 0x5a068628da00] video:0KiB audio:2025KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+    size=N/A time=00:00:10.80 bitrate=N/A speed= 337x elapsed=0:00:00.03
 
 == loudnorm (duas passadas, linear=true) ==
   passada 1 (medicao): {"input_i": "-14.77", "input_tp": "-2.97", "input_lra": "8.20", "input_thresh": "-24.96", "output_i": "-14.66", "output_tp": "-3.29", "output_lra": "1.90", "output_thresh": "-24.79", "normalization_type": "dynamic", "target_offset": "0.66"}
