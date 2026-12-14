@@ -1374,10 +1374,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M1",
     "legenda": "Marcou por mensagem, anotou correndo, e no dia chegaram duas clientes no mesmo horário.\n\nQuando a cliente marca pela sua página do Dia e Beleza, o horário cai sozinho na sua agenda, com o nome dela e o serviço. Nada de copiar da conversa para o caderno.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #esteticista #agendamentoonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-14_reel-anotou-errado",
     "agendado_para": "2026-12-14T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/Dg7ubk3poJ8/",
     "canal": "api",
     "molde": "M1",
     "video": "videos/2026-12-14_reel-anotou-errado",
@@ -1391,9 +1391,15 @@
         "data": "2026-12-12T12:20:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (grade de 1 por dia aprovada pelo dono em 12/12, moldes aprovados). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; recursos e rótulos conferidos no código; render video.yml sem falha (1229 quadros); folha de contato conferida. Trilha sintética."
+      },
+      {
+        "data": "2026-12-14T15:00:00.647849+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/Dg7ubk3poJ8/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18349811683257036"
   },
   {
     "id": "2026-12-16_reel-dica-agenda-fim-de-ano",
