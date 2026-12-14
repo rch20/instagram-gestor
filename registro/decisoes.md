@@ -56,3 +56,8 @@
 - 2026-12-12 (dono, no chat): aprovou kit, moldes e os 7 roteiros de 21 a 27/12; limite sobe de 3 para 7 posts por semana; canal segue a API, com 2 Reels postados pelo dono no app para comparar o alcance (hipótese 2: 22/12 pelo app x 26/12 pela API, mesmo molde M1); os Reels de 17 e 19/12 passam para o formato novo. Publora segue desligada.
 - 2026-12-12: o Reel de 19/12 citava "Exceção de agenda"; o sistema renomeou para "Fechar horário" em 10/12 (EntradaAgenda.jsx). A versão nova usa o nome atual.
 - 2026-12-12 (dono): entre a música enviada (Build Together Now) e a trilha sintética, preferiu a trilha sintética. Trecho da música e o vídeo de teste apagados do repositório (público, licença não confirmada). O suporte a trilha pronta ("musica" no video.json) continua no motor para uma música licenciada no futuro.
+
+## 2026-12-14 — Teste: mascote pela API
+- Dono notou que o Reel do calendário com rosto (23h47) foi o que mais deu resultado. Dado real (Graph API, 13/12 23h31): alcance 55 e 81 visualizações, contra 3 a 7 de alcance dos outros 11 Reels.
+- Como ele foi o único postado pelo app, o resultado mistura duas causas (boneco e app). Dono escolheu testar: o Reel da mascote "A ficha que voou" (`2026-12-17_reel-mascote-ficha`, versão 1) sai pela API na qui 17/12 12h, no lugar do `2026-12-17_reel-ficha-digital` (mesmo assunto, volta para revisão sem vaga).
+- Leitura em 48 h: perto de 30 ou mais de alcance indica que o boneco funciona; 3 a 7 indica que o peso foi do app.
