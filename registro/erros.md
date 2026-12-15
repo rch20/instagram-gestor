@@ -15,3 +15,5 @@
   - Tratado (Tarde 13h40): reel.mp4 com as mesmas características do Reel de 17/11 que saiu normal; provável falha passageira da Meta. Item voltou para 'aprovado' e o publicar-ig.yml foi disparado de novo (1ª nova tentativa, ainda dentro do limite de 3 h).
 
 - 2026-12-09 13h34: gerar-artes.yml falhou no passo Salvar (execução 48350441563): o `git add *.jpg` exige ao menos um JPG e a pasta do Reel só tinha `reel-animado.html`. Resolvido incluindo `capa.jpg` (quadro 0) na pasta; segunda execução ok (48350785406). Para os próximos Reels animados: incluir `arte.json` ou `capa.jpg` antes de disparar.
+
+- 2026-12-14: a capa dos Reels (`capa.jpg`, gerada pelo video.yml) nunca era enviada pelo `publicar_ig.py`; o Instagram usava o 1º quadro do vídeo e os Reels de 12 a 14/12 aparecem no perfil só com um balão de conversa, sem título. Corrigido no mesmo dia (cover_url com recuo para o quadro padrão se a Meta recusar). Os Reels já publicados não mudam pela API; a capa deles só pode ser trocada pelo app.

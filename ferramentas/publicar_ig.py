@@ -145,8 +145,19 @@ def publicar(alvo):
             video = os.path.join(pasta, "reel.mp4")
             if not os.path.isfile(video):
                 falha("Reel sem reel.mp4 na pasta de artes.")
-            c = chamar("POST", f"{conta_ig()}/media", media_type="REELS", video_url=url(video), caption=legenda,
-                       share_to_feed="true", **extra)["id"]
+            comum = dict(media_type="REELS", video_url=url(video), caption=legenda, share_to_feed="true", **extra)
+            # Capa (14/12/2026): o video.yml gera capa.jpg com o título do assunto, mas ela nunca era enviada e o
+            # Instagram usava o 1º quadro (só um balão de conversa no perfil). Se a Meta recusar a capa, sai com o
+            # quadro padrão, como antes, para não travar a publicação.
+            capa = os.path.join(pasta, "capa.jpg")
+            if os.path.isfile(capa):
+                try:
+                    c = chamar("POST", f"{conta_ig()}/media", cover_url=url(capa), **comum)["id"]
+                    esperar(c, 600)
+                    return c
+                except RuntimeError as e:
+                    print(f"::warning::Capa recusada pela Meta ({str(e)[:160]}); publicando com o quadro padrão.")
+            c = chamar("POST", f"{conta_ig()}/media", **comum)["id"]
             esperar(c, 600)
         else:
             fotos = sorted(glob.glob(os.path.join(pasta, "*.jpg")))
