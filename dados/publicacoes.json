@@ -950,10 +950,10 @@
     "objetivo": "salvamentos",
     "formula": "IG5 listicle (ig-carousel-planner)",
     "legenda": "Pedido de agendamento chegou: ele já vale ou espera você olhar? No Dia e Beleza, quem escolhe é você, com uma chave só.\n\nEm Configurações, a opção \"Aprovar cada agendamento\" faz cada pedido da sua página ficar em Aprovações até você confirmar ou recusar. Enquanto isso, a cliente vê \"Aguardando aprovação\". Se não der, você recusa com o motivo e pode sugerir outra data e horário.\n\nCom a chave desligada, o horário é confirmado na hora e a cliente não fica esperando a sua resposta. Aprovar antes combina com quem faz muito serviço que pede avaliação; confirmar na hora combina com serviço simples e dia corrido de atendimento.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #cabeleireira #lashdesigner #agendamentoonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-15_aprovar-cada-agendamento",
     "agendado_para": "2026-12-15T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/p/Dg-TWWqmJPm/",
     "canal": "api",
     "historico": [
       {
@@ -965,9 +965,15 @@
         "data": "2026-12-05T13:40:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação. Checklist: gancho em 118 caracteres; um chamado (chamado padrão do dono: link da bio ou WhatsApp do perfil; a última lâmina só resume, sem botão); 5 hashtags; 0 emoji; sem vocabulário de IA; nenhum número de resultado nem preço; recursos conferidos no código em 05/12 (diaebelezaultimate 37f4252); artes geradas por gerar-artes.yml (execução 47542703684): 7 lâminas 1080x1350 JPEG conferidas, texto legível, nada cortado. Canal api, ter 15/12 12h (1º post da semana 14–20/12; 7º de dezembro pela API)."
+      },
+      {
+        "data": "2026-12-15T15:00:01.053951+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (carrossel). https://www.instagram.com/p/Dg-TWWqmJPm/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18143177569710667"
   },
   {
     "id": "2026-12-19_reel-encaixe-sabado",
