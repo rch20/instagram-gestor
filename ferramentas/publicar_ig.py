@@ -103,6 +103,26 @@ def testar():
         falha(f"A chave é da conta @{eu.get('username')}, não do @diaebeleza.")
 
 
+def testar_capa(alvo):
+    """Confere se a Meta aceita a capa.jpg de um Reel: cria o contêiner e espera ficar pronto, SEM publicar.
+
+    Não grava nada; o contêiner não publicado expira sozinho em 24 h. Uso: id "testar-capa:<id do item>".
+    """
+    ref = os.environ.get("GITHUB_SHA", "main")
+    itens = json.load(open(ARQ, encoding="utf-8"))
+    item = next((i for i in itens if i.get("id") == alvo), None)
+    if not item or item.get("formato") != "reel":
+        falha(f"{alvo} não existe ou não é Reel.")
+    pasta = item.get("pasta_artes", "")
+    video, capa = os.path.join(pasta, "reel.mp4"), os.path.join(pasta, "capa.jpg")
+    if not (os.path.isfile(video) and os.path.isfile(capa)):
+        falha(f"{alvo} sem reel.mp4 ou capa.jpg.")
+    url = lambda p: RAW.format(ref=ref, path=p)  # noqa: E731
+    c = chamar("POST", f"{conta_ig()}/media", media_type="REELS", video_url=url(video), cover_url=url(capa))["id"]
+    esperar(c, 600)
+    print(f"Capa aceita pela Meta: contêiner {c} pronto e NÃO publicado (expira em 24 h).")
+
+
 def publicar(alvo):
     ref = os.environ.get("GITHUB_SHA", "main")
     itens = json.load(open(ARQ, encoding="utf-8"))
@@ -279,6 +299,8 @@ if __name__ == "__main__":
     alvo = sys.argv[1].strip()
     if alvo == "testar":
         testar()
+    elif alvo.startswith("testar-capa:"):
+        testar_capa(alvo.split(":", 1)[1])
     elif alvo == "devidos":
         esperar_e_publicar()
     else:
