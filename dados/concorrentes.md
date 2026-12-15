@@ -106,6 +106,21 @@ Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 202
 | @appbarber | 36.473 | 36.466 | −7 |
 | @simplesagenda | 19.015 | 19.191 | +176 |
 
+## Coleta semanal — 14/12/2026 (segunda, noite)
+
+Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 2026-12-15 00:32 UTC
+(14/12 21h32 em São Paulo), execução 49429921465. Arquivo: `dados/metricas/perfis-2026-12-15-0032.json`.
+
+| Perfil | Seguidores 07/12 | Seguidores 14/12 | Diferença |
+|---|---|---|---|
+| @diaebeleza | 24 | 28 | +4 |
+| @trinksoficial | 98.381 | 98.439 | +58 |
+| @booksybrasil | 62.915 | 62.928 | +13 |
+| @appbarber | 36.466 | 36.480 | +14 |
+| @simplesagenda | 19.191 | 19.372 | +181 |
+
+Observação: @diaebeleza passou a seguir 185 contas (eram 67 em 12/12, pela API da Meta). A automação não segue contas.
+
 ## Posts recentes dos concorrentes — 01/12/2026
 
 Fonte: Apify `apify/instagram-post-scraper` (dados públicos), execução NHTqcb6qLlcURkiNs, 36 posts (até 12 por perfil, sem fixados). Booksy não retornou posts.
