@@ -1422,10 +1422,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
     "legenda": "Três ajustes na agenda antes do fim de ano:\n\n1. Avise as suas folgas com antecedência.\n2. Abra um horário extra no dia de mais procura.\n3. Deixe um intervalo entre os serviços longos.\n\nNo Dia e Beleza, \"Abrir horário\" libera aquele horário na sua página e as clientes já podem marcar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #empreendedorismofeminino #esteticista #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-16_reel-dica-agenda-fim-de-ano",
     "agendado_para": "2026-12-16T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhA4AgNO4J5/",
     "canal": "api",
     "molde": "M2",
     "video": "videos/2026-12-16_reel-dica-agenda-fim-de-ano",
@@ -1439,9 +1439,15 @@
         "data": "2026-12-12T12:20:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (grade de 1 por dia aprovada pelo dono em 12/12, moldes aprovados). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; recursos e rótulos conferidos no código; render video.yml sem falha (1536 quadros); folha de contato conferida. Trilha: música do dono (Build Together Now)."
+      },
+      {
+        "data": "2026-12-16T15:00:00.986512+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhA4AgNO4J5/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18432664006159645"
   },
   {
     "id": "2026-12-18_reel-remarcar-pelo-link",
