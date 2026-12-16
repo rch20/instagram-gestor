@@ -3,7 +3,7 @@
 //   titulo   linhas grandes; *palavra* sai na cor esmalte; opcional `icone`
 //   balao    balões de mensagem (falas: [{texto, lado:'in'|'out', visto}]), opcional `titulo` em cima
 //   lista    número grande + dica
-//   tela     celular com uma tela recriada do salão de demonstração (tela: pagina, horarios, bloqueios,
+//   tela     celular com uma tela recriada do salão de demonstração (tela: pagina, horarios, sinal, bloqueios,
 //            aniversariantes, ficha, assinatura, fechar, criar-nome, criar-cor, criar-servicos), `rotulo` em cima
 //   caderno  caderno rabiscado + mensagens chegando (o "antes")
 //   logo     logo + chamada final
@@ -289,6 +289,23 @@
         rem.style.borderColor = tl > a ? ESM : '#e6e1e4'; rem.style.color = tl > a ? ESM : '#1d1d1f';
         const q = L.seg(tl, a + 0.2, a + 0.6); L.tf(esc, { o: q }); S.forEach((e, i) => { L.tf(e, { o: L.seg(tl, a + 0.3 + i * 0.1, a + 0.6 + i * 0.1) }); const on = i === 1 && tl > b; e.style.borderColor = on ? ESM : '#e6e1e4'; e.style.color = on ? ESM : '#1d1d1f'; });
         const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1); L.tf(ok, { s: 0.7 + 0.3 * r, o: L.clamp(r) });
+      };
+    },
+    sinal(scr) {
+      // tela real do sinal no Pix (SinalPix.jsx): valor, copiar código, enviar comprovante (16/12/2026)
+      L.el('p', 'db-h', scr, 'Sinal para garantir o horário');
+      L.el('p', 'db-sub', scr, 'Manutenção · Ter 29 · 14:00');
+      const val = L.el('div', '', scr, 'R$ 45,00'); L.css(val, { fontSize: '84px', fontWeight: '800', letterSpacing: '-0.03em', margin: '18px 0 6px', color: INK });
+      L.el('p', 'db-sub', scr, 'Pague por Pix e envie o comprovante');
+      const cp = L.el('div', 'db-slot', scr, 'Copiar código Pix'); L.css(cp, { marginTop: '26px', textAlign: 'center' });
+      const env = L.el('div', 'db-btn', scr, 'Enviar comprovante');
+      const ok = L.el('div', 'db-chip', scr, 'Comprovante enviado!'); L.css(ok, { marginTop: '26px', background: '#E7F6EC', color: '#15803D', fontSize: '36px' });
+      return (u, tl, dur) => {
+        const a = dur * 0.3, c = dur * 0.68;
+        const on = tl > a; cp.textContent = on ? 'Código copiado' : 'Copiar código Pix';
+        cp.style.borderColor = on ? '#15803D' : ESM; cp.style.color = on ? '#15803D' : ESM; cp.style.borderWidth = '4px';
+        const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1); L.tf(ok, { s: 0.7 + 0.3 * r, o: L.clamp(r) });
+        env.style.opacity = tl > c ? 0.5 : 1;
       };
     },
     conflito(scr) {

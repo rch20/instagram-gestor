@@ -1,0 +1,66 @@
+{
+ "molde": "anuncio",
+ "pasta_artes": "artes/2026-12-16_anuncio-agenda-30s",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "balao",
+   "falas": [
+    {
+     "texto": "Tem horário amanhã?"
+    },
+    {
+     "texto": "Quanto custa?"
+    },
+    {
+     "texto": "Pode ser às 15h?"
+    }
+   ]
+  },
+  {
+   "tipo": "tela",
+   "tela": "pagina",
+   "rotulo": "Sua página"
+  },
+  {
+   "tipo": "tela",
+   "tela": "horarios",
+   "rotulo": "Marca sozinha"
+  },
+  {
+   "tipo": "tela",
+   "tela": "sinal",
+   "rotulo": "Sinal no Pix"
+  },
+  {
+   "tipo": "tela",
+   "tela": "agenda",
+   "rotulo": "Na sua agenda"
+  },
+  {
+   "tipo": "logo",
+   "sub": "sem cartão · diaebeleza.com.br"
+  }
+ ],
+ "numeros_ok": [
+  "15h",
+  "14",
+  "R$ 45,00",
+  "R$ 45",
+  "29",
+  "14:00",
+  "R$ 170",
+  "R$ 120",
+  "2h",
+  "1h30",
+  "40 min",
+  "09:00",
+  "10:30",
+  "15:30",
+  "17:00",
+  "18:30",
+  "28",
+  "30",
+  "2"
+ ]
+}
