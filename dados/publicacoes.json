@@ -1463,10 +1463,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M3",
     "legenda": "A cliente precisa remarcar? Ela mesma resolve, sem te chamar.\n\n1. Abre o link que recebeu quando marcou.\n2. Escolhe um horário livre.\n3. Confirma, e a sua agenda já muda.\n\nVocê define até quantas horas antes ela pode remarcar. Pelo mesmo link ela também acompanha ou cancela o horário.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #manicure #agendamentoonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-18_reel-remarcar-pelo-link",
     "agendado_para": "2026-12-18T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhGBmIOBKCr/",
     "canal": "api",
     "molde": "M3",
     "video": "videos/2026-12-18_reel-remarcar-pelo-link",
@@ -1480,9 +1480,15 @@
         "data": "2026-12-12T12:20:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (grade de 1 por dia aprovada pelo dono em 12/12, moldes aprovados). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; recursos e rótulos conferidos no código; render video.yml sem falha (1378 quadros); folha de contato conferida. Trilha sintética."
+      },
+      {
+        "data": "2026-12-18T15:00:00.703209+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhGBmIOBKCr/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18216610792367497"
   },
   {
     "id": "2026-12-20_reel-antes-depois-equipe",
