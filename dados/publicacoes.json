@@ -1561,5 +1561,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-29_reel-preco-em-janeiro",
+    "formato": "reel",
+    "pilar": "vídeo M2",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M2",
+    "legenda": "Vai mudar o preço em janeiro? Três cuidados para a cliente não ser pega de surpresa:\n\n1. Avise antes da virada.\n2. Diga a partir de que dia vale o preço novo.\n3. Com quem já marcou, combine o valor antes do atendimento.\n\nNo Dia e Beleza, você troca o preço em Serviços e a sua página já mostra o valor novo para quem for marcar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-29_reel-preco-em-janeiro",
+    "agendado_para": "2026-12-29T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M2",
+    "video": "videos/2026-12-29_reel-preco-em-janeiro",
+    "historico": [
+      {
+        "data": "2026-12-19T13:40:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para ter 29/12 12h coberto. Molde M2 (dica), voz Dani. Tema novo: reajuste de preço na virada do ano. Conferido no código do Dia e Beleza (ServicesTab.jsx; PUT /salon/services em server.py; SalonPublicPage.jsx/BookingTab.jsx leem o preço do serviço): trocar o preço do serviço muda o valor exibido na página. A fala sobre quem já marcou é conselho de gestão, não recurso do sistema."
+      }
+    ]
   }
 ]

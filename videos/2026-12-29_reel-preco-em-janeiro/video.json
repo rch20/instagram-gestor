@@ -1,0 +1,14 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2026-12-29_reel-preco-em-janeiro",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "titulo", "icone": "calendario", "texto": "Vai mudar\no *preço*\nem janeiro?"},
+  {"tipo": "lista", "n": 1, "texto": "Avise antes\nda virada"},
+  {"tipo": "lista", "n": 2, "texto": "Diga o dia em que\no preço novo vale"},
+  {"tipo": "lista", "n": 3, "texto": "Combine com quem\njá marcou"},
+  {"tipo": "tela", "tela": "pagina", "destaque": "preco", "rotulo": "O preço na sua página"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["1", "2", "3", "2h", "1h30", "R$ 170", "R$ 120"]
+}
