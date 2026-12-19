@@ -1570,7 +1570,7 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
     "legenda": "Vai mudar o preço em janeiro? Três cuidados para a cliente não ser pega de surpresa:\n\n1. Avise antes da virada.\n2. Diga a partir de que dia vale o preço novo.\n3. Com quem já marcou, combine o valor antes do atendimento.\n\nNo Dia e Beleza, você troca o preço em Serviços e a sua página já mostra o valor novo para quem for marcar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
-    "estado": "rascunho",
+    "estado": "aprovado",
     "pasta_artes": "artes/2026-12-29_reel-preco-em-janeiro",
     "agendado_para": "2026-12-29T12:00:00-03:00",
     "link": null,
@@ -1582,7 +1582,13 @@
         "data": "2026-12-19T13:40:00-03:00",
         "estado": "rascunho",
         "nota": "Criado pela rotina da tarde para ter 29/12 12h coberto. Molde M2 (dica), voz Dani. Tema novo: reajuste de preço na virada do ano. Conferido no código do Dia e Beleza (ServicesTab.jsx; PUT /salon/services em server.py; SalonPublicPage.jsx/BookingTab.jsx leem o preço do serviço): trocar o preço do serviço muda o valor exibido na página. A fala sobre quem já marcou é conselho de gestão, não recurso do sistema."
+      },
+      {
+        "data": "2026-12-19T14:10:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para ter 12h (molde M2 aprovado pelo dono). Checklist: gancho nos 125 primeiros caracteres (85); um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; recurso e rótulo conferidos no código; texto revisto pela própria rotina, sem agente independente; render video.yml (50512409243) TUDO OK (1565 quadros, 26 s, -14 LUFS); capa e folha de contato olhadas: legível, nada cortado. Capa sem ícone genérico (pendência de 14/12). Áudio medido, não ouvido. Aceite da Meta não testado."
       }
-    ]
+    ],
+    "aprovado_por": "automacao"
   }
 ]
