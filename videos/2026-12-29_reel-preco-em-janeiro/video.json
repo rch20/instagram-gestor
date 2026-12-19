@@ -10,5 +10,5 @@
   {"tipo": "tela", "tela": "pagina", "destaque": "preco", "rotulo": "O preço na sua página"},
   {"tipo": "logo"}
  ],
- "numeros_ok": ["1", "2", "3", "2h", "1h30", "R$ 170", "R$ 120"]
+ "numeros_ok": ["1", "2", "3", "2h", "1h30", "R$ 170", "R$ 120", "R$ 45,00"]
 }
