@@ -3,7 +3,7 @@
  "pasta_artes": "artes/2026-12-29_reel-preco-em-janeiro",
  "encenado": true,
  "cenas": [
-  {"tipo": "titulo", "icone": "calendario", "texto": "Vai mudar\no *preço*\nem janeiro?"},
+  {"tipo": "titulo", "texto": "Vai mudar\no *preço*\nem janeiro?", "tamanho": 176},
   {"tipo": "lista", "n": 1, "texto": "Avise antes\nda virada"},
   {"tipo": "lista", "n": 2, "texto": "Diga o dia em que\no preço novo vale"},
   {"tipo": "lista", "n": 3, "texto": "Combine com quem\njá marcou"},
