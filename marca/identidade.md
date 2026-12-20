@@ -27,6 +27,8 @@
 - Agenda, clientes, serviços, profissionais e bloqueios no mesmo painel, no celular ou no computador.
 - Sinal por Pix antes do atendimento (opcional, por profissional).
 - Aprovação manual de agendamentos (opcional).
+- **Financeiro, resultado do mês** (conferido no código em 20/12/2026, ResumoMensal.jsx, routes/financeiro.py): faturamento bruto,
+  menos taxas da maquininha e do Pix (a dona preenche; começam em 0%), despesas e comissões pagas. Sem trava de plano.
 - Pacotes, **clube mensal** (a cliente paga uma mensalidade ao salão e usa os serviços do clube; renova com um toque,
   sem cobrança automática; nome "Clube" decidido pelo dono em 15/11/2026), indicações, aniversariantes, financeiro e relatórios.
   **Clube desligado no sistema desde 24/11/2026 ("em breve", decisão do dono; backend/utils/clube.py ATIVO=False): não citar
@@ -46,14 +48,15 @@
   página de agendamento do salão. Responde as clientes a qualquer hora só com os dados do salão (serviços, preços, profissionais,
   dias de funcionamento e o que a dona escrever); consulta a agenda na hora e mostra horários livres com botão para agendar.
   **Não marca, não reserva e não cancela sozinha**; não inventa preço nem promoção; sem a informação, indica o WhatsApp do salão.
-  A dona liga e desliga. Vem no plano Premium e no teste grátis (teste = Premium completo); no vitalício só se liberada.
+  A dona liga e desliga. **Desde 14/12/2026 vem no plano Pro** (antes, Premium) e no teste grátis (teste = Pro completo); no vitalício só se liberada.
 - **Decoração da data** (conferido no código em 13/11 e 14/11/2026, backend/utils/datas_comemorativas.py, DecoracoesCard.jsx,
   PrecoPromo.jsx): Black Friday e Fim de ano na página de agendamento. A dona liga no painel, em Aparência (não liga sozinha);
   faixa com a mensagem dela (até 80 caracteres); desconto opcional de 5 a 30% em todos os serviços ou só nos escolhidos, com
   preço de/por, válido pelo dia do atendimento; ela escolhe os dias (Black Friday entre 01/11 e 07/12; Fim de ano entre 15/11 e
   31/12); a faixa some sozinha no fim. Todos os planos. O desconto não vale em agendamento manual da dona, pacote ou clube.
 - **14 dias grátis, sem cartão de crédito.**
-- Planos (conferidos no sistema em 14/11/2026): **Básico R$ 29,90** e **Premium R$ 69,90 por mês**. Preços sempre
+- Planos (conferidos no código em 20/12/2026, backend/utils/planos.py; três planos desde 14/12, decisão do dono): **Básico R$ 29,90**
+  (até 2 profissionais), **Premium R$ 69,90** (até 6) e **Pro R$ 129,90 por mês** (até 15). Preços sempre
   conferidos na página de planos antes de citar (o valor de R$ 39,90 anotado em 01/11 não é o que o sistema cobra).
 - Exemplo real autorizado: o estúdio Unhas Capão (https://unhascapao.diaebeleza.com.br) — **sem citar
   nomes de pessoas nem endereço.**
