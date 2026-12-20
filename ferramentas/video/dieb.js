@@ -329,6 +329,21 @@
       });
       return (u, tl) => { blocos.forEach((b, i) => { const p = ease.outCubic(L.seg(tl, 0.3 + i * 0.12, 0.6 + i * 0.12)); L.tf(b, { s: 0.85 + 0.15 * p, o: p }); }); };
     },
+    financeiro(scr) {
+      // Financeiro > resumo do mês (ResumoMensal.jsx): mesmos rótulos do app, valores de exemplo (20/12/2026)
+      L.el('p', 'db-h', scr, 'Financeiro');
+      L.el('p', 'db-sub', scr, 'Valores de exemplo');
+      const rows = [['Faturamento bruto', 'R$ 4.800', INK], ['Taxas (maquininha e Pix)', '− R$ 120', '#DC2626'], ['Despesas', '− R$ 1.650', '#DC2626']].map(([a, v, c]) => {
+        const r = L.el('div', 'db-row', scr, `<span style="font-size:34px;font-weight:600;color:#5E525A;max-width:300px;line-height:1.15">${a}</span><em>${v}</em>`);
+        const e = r.querySelector('em'); e.style.color = c; e.style.whiteSpace = 'nowrap'; r.style.padding = '28px 4px'; return r;
+      });
+      const res = L.el('div', '', scr); L.css(res, { marginTop: '34px', borderRadius: '24px', background: '#E7F6EC', color: '#15803D', padding: '26px 28px' });
+      res.innerHTML = '<div style="font-size:36px;font-weight:700">Resultado do mês</div><div style="font-size:84px;font-weight:800;letter-spacing:-0.03em;line-height:1.1">R$ 3.030</div>';
+      return (u, tl, dur) => {
+        rows.forEach((r, i) => { const at = 0.3 + i * dur * 0.16; const p = ease.outCubic(L.seg(tl, at, at + 0.4)); L.tf(r, { x: (1 - p) * 60, o: p }); });
+        const c = dur * 0.6; const q = L.clamp(ease.outBack(L.seg(tl, c, c + 0.45)), 0, 1.1); L.tf(res, { s: 0.8 + 0.2 * q, o: L.clamp(q) });
+      };
+    },
     'criar-servicos'(scr) {
       L.el('p', 'db-h', scr, 'Serviços');
       const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));

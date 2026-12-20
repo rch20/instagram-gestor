@@ -1,0 +1,36 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2026-12-30_reel-sobrou-quanto",
+ "encenado": true,
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "texto": "Dezembro\n*lotado*.\nE sobrou\nquanto?",
+   "tamanho": 176
+  },
+  {
+   "tipo": "titulo",
+   "texto": "Produto.\nAluguel.\n*Maquininha*.",
+   "tamanho": 150
+  },
+  {
+   "tipo": "tela",
+   "tela": "financeiro",
+   "rotulo": "Resultado do mês"
+  },
+  {
+   "tipo": "titulo",
+   "texto": "O que entrou,\nmenos o que *saiu*.",
+   "tamanho": 124
+  },
+  {
+   "tipo": "logo"
+  }
+ ],
+ "numeros_ok": [
+  "R$ 4.800",
+  "R$ 120",
+  "R$ 1.650",
+  "R$ 3.030"
+ ]
+}

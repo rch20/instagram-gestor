@@ -1596,5 +1596,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-30_reel-sobrou-quanto",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Todos",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1",
+    "legenda": "Dezembro lotado. E sobrou quanto?\n\nEntrou dinheiro o mês inteiro, mas também teve produto, aluguel e a taxa da maquininha. Olhar só o que entrou engana.\n\nNo Dia e Beleza, você registra o que recebeu e o que gastou, preenche as taxas da sua maquininha e o Financeiro mostra o resultado do mês.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #gestaodesalao",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2026-12-30_reel-sobrou-quanto",
+    "agendado_para": "2026-12-30T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2026-12-30_reel-sobrou-quanto",
+    "historico": [
+      {
+        "data": "2026-12-20T13:36:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para ter 30/12 12h coberto. Molde M1 (dor e solução), voz Dani. Tema novo: resultado do mês. Conferido no código do Dia e Beleza (ResumoMensal.jsx, FinancialTab.jsx, routes/financeiro.py): Financeiro > Mês mostra faturamento bruto, taxas, despesas, comissões pagas e resultado, sem trava de plano; as taxas começam em 0% e a dona preenche. Tela nova 'financeiro' em ferramentas/video/dieb.js, com os rótulos do app e valores de exemplo."
+      }
+    ]
   }
 ]
