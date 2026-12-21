@@ -1,0 +1,41 @@
+{
+  "formato": "post",
+  "laminas": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Para quem atende com hora marcada",
+      "titulo": "Você não precisa\nresponder cliente\n**às 23h**",
+      "texto": "Responder tudo na hora parece cuidado. Com o tempo, vira cansaço. Cinco lembretes para guardar."
+    },
+    {
+      "numero": "1",
+      "titulo": "Não é a rapidez que fideliza",
+      "texto": "A cliente volta pelo atendimento na cadeira, não pela resposta dada à meia-noite."
+    },
+    {
+      "numero": "2",
+      "titulo": "Tenha hora para o celular",
+      "texto": "Escolha quando você responde mensagens e conte para as clientes. Combinado claro evita mal-entendido."
+    },
+    {
+      "numero": "3",
+      "titulo": "Deixe prontas as respostas",
+      "texto": "Preço, endereço, como marcar. Mensagens salvas no celular resolvem muita conversa sem você digitar tudo de novo."
+    },
+    {
+      "numero": "4",
+      "titulo": "A cliente pode marcar sem você",
+      "texto": "Numa página de agendamento, ela vê os horários livres e marca sozinha, a qualquer hora. Você confere de manhã."
+    },
+    {
+      "numero": "5",
+      "titulo": "Seu descanso faz parte do serviço",
+      "texto": "Profissional esgotada atende pior. Guardar a noite é cuidar de quem senta na sua cadeira amanhã."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Resumo **para salvar**",
+      "texto": "Hora certa para responder, mensagens prontas e uma agenda que funciona sem você. A noite volta a ser sua."
+    }
+  ]
+}

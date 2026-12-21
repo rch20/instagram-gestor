@@ -1,0 +1,41 @@
+{
+  "formato": "post",
+  "laminas": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Salão de beleza",
+      "titulo": "Cobrar o que vale\n**não é ganância**",
+      "texto": "Se você sente culpa toda vez que fala o preço, este carrossel é para você."
+    },
+    {
+      "numero": "1",
+      "titulo": "Seu preço paga mais que a hora",
+      "texto": "Produto, aluguel, cursos, material, o tempo de preparo e o de limpeza. Tudo isso está dentro do valor."
+    },
+    {
+      "numero": "2",
+      "titulo": "Desconto toda hora ensina a pedir desconto",
+      "texto": "Promoção com data e motivo é estratégia. Desconto dado no direct toda semana vira o seu preço de verdade."
+    },
+    {
+      "numero": "3",
+      "titulo": "Fale o preço sem pedir desculpa",
+      "texto": "Sem \"é que…\", sem \"mas faço por menos\". Diga o valor e o que está incluso. Ponto."
+    },
+    {
+      "numero": "4",
+      "titulo": "Quem vem só pelo preço vai embora pelo preço",
+      "texto": "Cliente que fica pelo seu trabalho não troca de salão por qualquer diferença. É essa que vale cuidar."
+    },
+    {
+      "numero": "5",
+      "titulo": "Reajuste avisado é respeito",
+      "texto": "Avise com antecedência, explique em uma frase e mantenha a data. Ninguém gosta de surpresa na hora de pagar."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Resumo **para salvar**",
+      "texto": "Some todos os custos, cobre por eles, fale o preço sem desculpa e avise antes de reajustar."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "formato": "post",
+  "laminas": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Para quem vive de agenda",
+      "titulo": "Tirar folga\n**não é perder cliente**",
+      "texto": "Fim de ano chegando e você com medo de fechar a agenda? Leia antes de decidir."
+    },
+    {
+      "numero": "1",
+      "titulo": "Quem nunca para, uma hora para à força",
+      "texto": "Costas, mãos, cabeça cheia. Folga marcada por você é melhor que a parada que o corpo impõe."
+    },
+    {
+      "numero": "2",
+      "titulo": "Avise antes e a cliente se organiza",
+      "texto": "Conte com antecedência os dias em que vai fechar. Quem sabe antes marca antes ou deixa para a volta."
+    },
+    {
+      "numero": "3",
+      "titulo": "Bloqueie na agenda, não só na cabeça",
+      "texto": "Folga que não está bloqueada vira \"só um encaixe\". Bloqueado, o horário nem aparece para a cliente marcar."
+    },
+    {
+      "numero": "4",
+      "titulo": "Deixe a volta já aberta",
+      "texto": "Antes de sair, libere os horários de quando você volta. Assim a cliente já garante o dela enquanto você descansa."
+    },
+    {
+      "numero": "5",
+      "titulo": "Descansar também é profissionalismo",
+      "texto": "Mão firme, paciência e boa conversa dependem de você estar inteira."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Resumo **para salvar**",
+      "texto": "Escolha os dias, avise as clientes, bloqueie na agenda e deixe a volta aberta. Depois, descanse de verdade."
+    }
+  ]
+}

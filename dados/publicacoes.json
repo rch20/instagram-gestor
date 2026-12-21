@@ -1625,5 +1625,71 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2026-12-21_dica-nao-responder-23h",
+    "formato": "carrossel",
+    "canal": "manual",
+    "pilar": "Dica de gestão (autoajuda para a dona do salão)",
+    "segmento": "Beleza",
+    "objetivo": "salvamentos e compartilhamentos",
+    "formula": "IG5 listicle (ig-carousel-planner)",
+    "serie": "Dicas de autoajuda para salões",
+    "ordem_na_serie": 1,
+    "legenda": "Cliente mandando mensagem às 23h e você respondendo deitada? Você não precisa estar disponível o tempo todo.\n\nResponder tudo na hora parece cuidado, mas cansa, e não é isso que faz a cliente voltar: ela volta pelo atendimento. Combine um horário para o celular, deixe salvas as respostas que mais se repetem e tenha uma página onde a cliente vê os horários livres e marca sozinha, a qualquer hora.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #cabeleireira #lashdesigner #agendaonline",
+    "estado": "revisao",
+    "pasta_artes": "artes/2026-12-21_dica-nao-responder-23h",
+    "agendado_para": null,
+    "historico": [
+      {
+        "data": "2026-12-21T08:30:00-03:00",
+        "estado": "revisao",
+        "nota": "Pedido do dono no chat em 21/12: série de dicas de autoajuda para salões, 3 carrosséis, um a cada dois dias, que ele mesmo publica pelo app (canal manual; fora da fila da API, que segue com 1 Reel por dia até 30/12). Sem número de resultado nem preço; recursos citados (página onde a cliente marca sozinha a qualquer hora, bloqueio de horários) estão em marca/identidade.md."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-21_dica-preco-sem-culpa",
+    "formato": "carrossel",
+    "canal": "manual",
+    "pilar": "Dica de gestão (autoajuda para a dona do salão)",
+    "segmento": "Beleza",
+    "objetivo": "salvamentos e compartilhamentos",
+    "formula": "IG5 listicle (ig-carousel-planner)",
+    "serie": "Dicas de autoajuda para salões",
+    "ordem_na_serie": 2,
+    "legenda": "Você fala o preço e já emenda um \"mas se ficar caro eu faço por menos\"? Cobrar o que o seu trabalho vale não é ganância.\n\nO valor do serviço paga produto, aluguel, cursos, material e o tempo antes e depois da cliente. Desconto toda semana vira preço fixo, e quem vem só pelo preço vai embora pelo preço. Diga o valor com calma, explique o que está incluso e, quando for reajustar, avise antes.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #cabeleireira #designdesobrancelhas #esteticista",
+    "estado": "revisao",
+    "pasta_artes": "artes/2026-12-21_dica-preco-sem-culpa",
+    "agendado_para": null,
+    "historico": [
+      {
+        "data": "2026-12-21T08:30:00-03:00",
+        "estado": "revisao",
+        "nota": "Pedido do dono no chat em 21/12: série de dicas de autoajuda para salões, 3 carrosséis, um a cada dois dias, que ele mesmo publica pelo app (canal manual; fora da fila da API, que segue com 1 Reel por dia até 30/12). Sem número de resultado nem preço; recursos citados (página onde a cliente marca sozinha a qualquer hora, bloqueio de horários) estão em marca/identidade.md."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-21_dica-folga-sem-culpa",
+    "formato": "carrossel",
+    "canal": "manual",
+    "pilar": "Dica de gestão (autoajuda para a dona do salão)",
+    "segmento": "Beleza",
+    "objetivo": "salvamentos e compartilhamentos",
+    "formula": "IG5 listicle (ig-carousel-planner)",
+    "serie": "Dicas de autoajuda para salões",
+    "ordem_na_serie": 3,
+    "legenda": "Com medo de fechar a agenda nas festas e perder cliente? Folga bem avisada não espanta ninguém.\n\nQuem nunca para acaba parando à força. Escolha os dias, avise as clientes com antecedência, bloqueie esses horários na agenda para ninguém marcar e deixe os horários da volta abertos. Assim, quem quiser já garante o dela enquanto você descansa.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #naildesigner #cabeleireira #lashdesigner #esteticista",
+    "estado": "revisao",
+    "pasta_artes": "artes/2026-12-21_dica-folga-sem-culpa",
+    "agendado_para": null,
+    "historico": [
+      {
+        "data": "2026-12-21T08:30:00-03:00",
+        "estado": "revisao",
+        "nota": "Pedido do dono no chat em 21/12: série de dicas de autoajuda para salões, 3 carrosséis, um a cada dois dias, que ele mesmo publica pelo app (canal manual; fora da fila da API, que segue com 1 Reel por dia até 30/12). Sem número de resultado nem preço; recursos citados (página onde a cliente marca sozinha a qualquer hora, bloqueio de horários) estão em marca/identidade.md."
+      }
+    ]
   }
 ]
