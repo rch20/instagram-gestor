@@ -1103,10 +1103,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M4",
     "legenda": "Antes: caderno, rabisco e mensagem a toda hora. Depois: a cliente escolhe o horário livre e marca sozinha.\n\nCom a sua página de agendamento, ela vê os serviços, o dia e os horários livres, e marca sem precisar te chamar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#agendaonline #salaodebeleza #esteticista #agendamentoonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-21_reel-antes-depois",
     "agendado_para": "2026-12-21T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhNwAUeo2X2/",
     "canal": "api",
     "historico": [
       {
@@ -1118,11 +1118,17 @@
         "data": "2026-12-12T12:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (dono aprovou os moldes e roteiros em 12/12). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; revisão adversária de texto feita por agente independente (correções aplicadas); rótulos de tela conferidos no código; render video.yml com verificação sem falha (907 quadros, 60 fps, 1080x1920, -14 LUFS, imagem e som no mesmo quadro); quadro 0 e folha de contato conferidos."
+      },
+      {
+        "data": "2026-12-21T15:00:00.610449+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhNwAUeo2X2/"
       }
     ],
     "molde": "M4",
     "video": "videos/2026-12-21_reel-antes-depois",
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18115967843229265"
   },
   {
     "id": "2026-12-22_reel-folga-reveillon",
