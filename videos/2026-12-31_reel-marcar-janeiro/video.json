@@ -1,0 +1,11 @@
+{
+ "molde": "M5",
+ "pasta_artes": "artes/2026-12-31_reel-marcar-janeiro",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "falas": [{"texto": "Já posso marcar pra janeiro?"}]},
+  {"tipo": "titulo", "texto": "*31/12*, 23h50."},
+  {"tipo": "logo", "mensagem": "Que 2027 comece com a\n*agenda cheia*."}
+ ],
+ "numeros_ok": ["31/12", "31", "12", "23h50", "23", "50", "2027"]
+}
