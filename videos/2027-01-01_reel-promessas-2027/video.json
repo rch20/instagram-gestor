@@ -1,0 +1,14 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2027-01-01_reel-promessas-2027",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "titulo", "texto": "*3 promessas*\npra 2027\nque dá pra\ncumprir", "tamanho": 160},
+  {"tipo": "lista", "n": 1, "texto": "Parar de responder\ncliente de madrugada"},
+  {"tipo": "lista", "n": 2, "texto": "Aposentar o\ncaderno"},
+  {"tipo": "lista", "n": 3, "texto": "Tirar folga\nsem medo"},
+  {"tipo": "tela", "tela": "horarios", "rotulo": "Marca sozinha"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["1", "2", "3", "2027", "2h", "28", "29", "30", "09:00", "10:30", "14:00", "15:30", "17:00", "18:30"]
+}

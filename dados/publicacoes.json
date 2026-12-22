@@ -1732,5 +1732,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-01_reel-promessas-2027",
+    "formato": "reel",
+    "pilar": "vídeo M2",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M2",
+    "legenda": "3 promessas pra 2027 que dá pra cumprir, para quem tem salão:\n\n1. Parar de responder cliente de madrugada.\n2. Aposentar o caderno de horários.\n3. Tirar folga sem medo de perder cliente.\n\nCom a página de agendamento do salão, a cliente vê o horário livre e marca sozinha pelo link, a qualquer hora. E a folga você cadastra em Bloqueios: nesses dias, ninguém marca pela página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #anonovo #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2027-01-01_reel-promessas-2027",
+    "agendado_para": "2027-01-01T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M2",
+    "video": "videos/2027-01-01_reel-promessas-2027",
+    "historico": [
+      {
+        "data": "2026-12-22T13:40:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para ter sex 01/01 12h coberto. Molde M2 (dica), voz Dani (narração 51111010000 no repositório do Dia e Beleza, 23,0 s). Semana 28/12–03/01 já tinha M1, M2, M1 e M5; tema novo (promessas de ano novo). Gancho com número e data na primeira cena, seguindo a comparação de 21/12; a fala ficou em 23 s (não ficou mais curta que os anteriores)."
+      }
+    ]
   }
 ]
