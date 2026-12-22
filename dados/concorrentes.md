@@ -121,6 +121,19 @@ Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 202
 
 Observação: @diaebeleza passou a seguir 185 contas (eram 67 em 12/12, pela API da Meta). A automação não segue contas.
 
+## Coleta semanal — 21/12/2026 (segunda, noite)
+
+Fonte: Apify `apify/instagram-profile-scraper`, dados públicos, coletado em 2026-12-22 00:32 UTC
+(21/12 21h32 em São Paulo), execução 50935958023. Arquivo: `dados/metricas/perfis-2026-12-22-0032.json`.
+
+| Perfil | Seguidores 14/12 | Seguidores 21/12 | Diferença |
+|---|---|---|---|
+| @diaebeleza | 28 | 31 | +3 |
+| @trinksoficial | 98.439 | 98.537 | +98 |
+| @booksybrasil | 62.928 | 62.869 | −59 |
+| @appbarber | 36.480 | 36.538 | +58 |
+| @simplesagenda | 19.372 | 19.610 | +238 |
+
 ## Posts recentes dos concorrentes — 01/12/2026
 
 Fonte: Apify `apify/instagram-post-scraper` (dados públicos), execução NHTqcb6qLlcURkiNs, 36 posts (até 12 por perfil, sem fixados). Booksy não retornou posts.
