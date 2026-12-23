@@ -1767,5 +1767,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-02_reel-bela-23h",
+    "formato": "reel",
+    "pilar": "vídeo M4",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M4 (antes e depois)",
+    "legenda": "Cliente perguntando \"tem horário sábado?\" às 23h, e você só vê de manhã. Na sua página, quem responde é a Bela.\n\nA Bela é a assistente virtual da página de agendamento do salão. Ela responde a qualquer hora, só com os dados do seu salão, consulta a agenda naquele momento e mostra os horários livres. Quem marca é a própria cliente, tocando em Agendar.\n\nEla não inventa preço nem promoção, e você liga e desliga quando quiser. A Bela vem no plano Pro e no teste grátis.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #lashdesigner #agendamentoonline",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-02_reel-bela-23h",
+    "agendado_para": "2027-01-02T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M4",
+    "video": "videos/2027-01-02_reel-bela-23h",
+    "historico": [
+      {
+        "data": "2026-12-23T13:40:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para sáb 02/01 10h. Molde M4 (a semana 28/12–03/01 tinha M1, M2, M1, M5, M2; faltavam M3 e M4). Tema Bela, sem post desde 21/11 (mais de 4 semanas). Nova tela 'bela' no motor (ferramentas/video/dieb.js), recriada do AssistenteChat.jsx do Dia e Beleza: cabeçalho 'Bela' e 'Assistente do Dia e Beleza · <salão>', botões 'Agendar <serviço>' com 'sáb 09/01 · 09:00 · Lia' e rodapé 'Respostas geradas por IA.'; a resposta da Bela é texto gerado por IA, recriado como exemplo (selo 'Cenas e nomes ilustrativos'). Narração voz Dani (narracao.yml 51385995225 no repositório do Dia e Beleza; a 1ª tentativa 51383617164 ficou 13 min parada e foi cancelada), 14,2 s de fala, dentro da meta de 12 a 15 s."
+      },
+      {
+        "data": "2026-12-23T14:20:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para sáb 02/01 10h (molde M4 aprovado pelo dono). Checklist: gancho de 111 caracteres antes da 1ª quebra; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa. Revisão adversária: a fala diz que a Bela responde e mostra horários livres (não diz que marca); legenda diz que quem marca é a cliente, que não inventa preço, liga/desliga, plano Pro e teste grátis (marca/identidade.md, conferido no código em 11/11 e 14/12); rótulos da tela conferidos no AssistenteChat.jsx em 23/12. Render video.yml (51387428484) TUDO OK (994 quadros, 16,6 s, -14,1 LUFS); folha de contato e capa olhadas: legível, nada cortado (texto do celular pequeno, no padrão das outras telas). Semana 28/12–03/01 fica com 6 Reels (limite 7). Texto revisto pela própria rotina, sem agente independente; áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
