@@ -1,0 +1,15 @@
+{
+ "molde": "M4",
+ "pasta_artes": "artes/2027-01-02_reel-bela-23h",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "titulo": "ANTES · 23h", "falas": [
+    {"texto": "Tem horário sábado?", "lado": "in"},
+    {"texto": "Quanto custa a manutenção?", "lado": "in"},
+    {"texto": "Oi?", "lado": "in"}
+  ]},
+  {"tipo": "tela", "tela": "bela", "rotulo": "DEPOIS"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["23h", "09:00", "14:00", "09/01", "09", "01", "14"]
+}

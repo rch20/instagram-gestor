@@ -4,7 +4,7 @@
 //   balao    balões de mensagem (falas: [{texto, lado:'in'|'out', visto}]), opcional `titulo` em cima
 //   lista    número grande + dica
 //   tela     celular com uma tela recriada do salão de demonstração (tela: pagina, horarios, sinal, bloqueios,
-//            aniversariantes, ficha, assinatura, fechar, criar-nome, criar-cor, criar-servicos), `rotulo` em cima
+//            aniversariantes, ficha, assinatura, fechar, criar-nome, criar-cor, criar-servicos, bela...), `rotulo` em cima
 //   caderno  caderno rabiscado + mensagens chegando (o "antes")
 //   logo     logo + chamada final
 // Legenda da narração (CUES.data.legenda: [[palavra, ini, fim], ...]) sempre visível na faixa y 1330 a 1480.
@@ -316,6 +316,25 @@
       toast.innerHTML = `<b>Esse horário bate com outro agendamento das 10:00.</b><br><span style="color:#6b6b70">Se for um encaixe combinado, marque mesmo assim.</span>`;
       const bt = L.el('div', 'db-chip', toast, 'Marcar mesmo assim'); L.css(bt, { marginTop: '18px', background: INK, color: '#fff', fontSize: '32px' });
       return (u, tl, dur) => { const p = L.clamp(ease.outBack(L.seg(tl, dur * 0.25, dur * 0.25 + 0.45)), 0, 1.1); L.tf(toast, { y: (1 - L.clamp(p)) * -80, s: 0.9 + 0.1 * p, o: L.clamp(p) }); const on = tl > dur * 0.7; bt.style.background = on ? ESM : INK; };
+    },
+    bela(scr) {
+      // chat da Bela na página do salão (AssistenteChat.jsx, conferido em 23/12/2026): cabeçalho com o nome e
+      // "Assistente do Dia e Beleza · <salão>", resposta da IA e botões "Agendar <serviço>" com "sáb 09/01 · 09:00 · Lia".
+      // A Bela só mostra horários livres; quem marca é a cliente, tocando no botão.
+      scr.style.paddingTop = '0'; scr.style.background = '#FBF6F7';
+      const cab = L.el('div', '', scr); L.css(cab, { margin: '0 -30px', padding: '96px 34px 26px', background: ESM, color: '#fff' });
+      L.el('div', '', cab, '<b style="font-size:42px">Bela</b>');
+      const d = L.el('div', '', cab, 'Assistente do Dia e Beleza · Studio Lia Unhas'); L.css(d, { fontSize: '26px', opacity: '.85', marginTop: '4px' });
+      const bub = (txt, cli) => { const b = L.el('div', '', scr, txt); L.css(b, { maxWidth: '85%', marginTop: '26px', padding: '20px 26px', borderRadius: '30px', fontSize: '34px', lineHeight: '1.25', fontWeight: '600', background: cli ? ESM : '#fff', color: cli ? '#fff' : INK, marginLeft: cli ? 'auto' : '0', boxShadow: cli ? 'none' : '0 4px 14px rgba(0,0,0,.06)', width: 'fit-content' }); return b; };
+      const q = bub('Tem horário sábado?', true);
+      const r = bub('Sábado tenho 09:00 e 14:00 livres com a Lia.', false);
+      const bts = ['09:00', '14:00'].map((h) => { const b = L.el('div', '', scr, `<b style="display:block;font-size:30px">Agendar Alongamento em gel</b><span style="font-size:27px;opacity:.9">sáb 09/01 · ${h} · Lia</span>`); L.css(b, { maxWidth: '85%', marginTop: '14px', padding: '16px 22px', borderRadius: '20px', background: ESM, color: '#fff', boxShadow: '0 4px 14px rgba(0,0,0,.08)' }); return b; });
+      const ia = L.el('div', '', scr, 'Respostas geradas por IA.'); L.css(ia, { position: 'absolute', left: '30px', right: '30px', bottom: '40px', textAlign: 'center', fontSize: '26px', color: SUAVE });
+      return (u, tl, dur) => {
+        const pq = ease.outCubic(L.seg(tl, 0.25, 0.6)); L.tf(q, { y: (1 - pq) * 30, o: pq });
+        const pr = ease.outCubic(L.seg(tl, 0.9, 1.3)); L.tf(r, { y: (1 - pr) * 30, o: pr });
+        bts.forEach((b, i) => { const p = ease.outCubic(L.seg(tl, 1.4 + i * 0.2, 1.75 + i * 0.2)); L.tf(b, { y: (1 - p) * 30, o: p, s: i === 0 && tl > dur * 0.75 ? 1.04 : 1 }); });
+      };
     },
     equipe(scr) {
       L.el('p', 'db-h', scr, 'Hoje');
