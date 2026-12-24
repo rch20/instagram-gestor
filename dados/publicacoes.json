@@ -1228,10 +1228,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M5",
     "legenda": "24/12, 18h: \"dá pra encaixar uma escova hoje?\"\n\nBoas festas para quem atende até o último minuto. A gente sabe como é.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #cabeleireira #natal #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-24_reel-vespera-natal",
     "agendado_para": "2026-12-24T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhVeXUPhdUZ/",
     "canal": "api",
     "historico": [
       {
@@ -1243,11 +1243,17 @@
         "data": "2026-12-12T12:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (dono aprovou os moldes e roteiros em 12/12). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; revisão adversária de texto feita por agente independente (correções aplicadas); rótulos de tela conferidos no código; render video.yml com verificação sem falha (648 quadros, 60 fps, 1080x1920, -14 LUFS, imagem e som no mesmo quadro); quadro 0 e folha de contato conferidos."
+      },
+      {
+        "data": "2026-12-24T15:00:01.129309+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhVeXUPhdUZ/"
       }
     ],
     "molde": "M5",
     "video": "videos/2026-12-24_reel-vespera-natal",
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "17984463141153366"
   },
   {
     "id": "2026-12-25_reel-aniversariantes-semana",
