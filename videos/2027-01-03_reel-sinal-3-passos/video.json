@@ -1,0 +1,13 @@
+{
+ "molde": "M3",
+ "pasta_artes": "artes/2027-01-03_reel-sinal-3-passos",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "titulo", "icone": "raio", "texto": "Sinal no Pix,\nem *3 passos*.", "tamanho": 110},
+  {"tipo": "tela", "tela": "horarios", "rotulo": "1. Escolhe o horário"},
+  {"tipo": "tela", "tela": "sinal", "rotulo": "2. Paga e envia"},
+  {"tipo": "titulo", "texto": "3. Você confere\nno banco e *aprova*.", "tamanho": 104},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["3", "1", "2", "R$ 45,00", "R$ 45", "45", "29", "14:00", "2h", "09:00", "10:30", "15:30", "17:00", "18:30", "28", "30", "14"]
+}
