@@ -68,3 +68,7 @@
 - 3 destaques criados com stories já publicados, nesta ordem: "Veja ao vivo", "Quem usa", "Como funciona". Motivo: quem chega pelo link da bio não achava prova nem demonstração no perfil.
 - Capa dos Reels: o `publicar_ig.py` passa a enviar a `capa.jpg` (cover_url). Ela era gerada pelo video.yml desde 12/12, mas nunca enviada, e o perfil mostrava o 1º quadro (só um balão de conversa). Se a Meta recusar a capa, o Reel sai com o quadro padrão, como antes. Primeiro Reel com a capa: 16/12 12h.
 - Mantido como estava: bio (está boa), seguidos (estratégia do próprio dono, 12–13/12), frequência de 1 Reel por dia (decidida em 12/12; ler a comparação de 21/12).
+
+## 2026-12-24 — Leitura de 7 dias do teste da mascote pela API
+- Dado real (Graph API, metricas.yml 51626128725, 24/12 13h36): Reel da mascote pela API (`2026-12-17_reel-mascote-ficha`, DhDczamBifl) com alcance 8, 13 visualizações e 5,7 s de tempo médio assistido. Os outros Reels de 18 a 23/12, sem mascote e pela API, ficaram entre 5 e 8 de alcance. O da mascote postado pelo dono no app (23h47, DgxnVUNRRWj) está com alcance 56 e 84 visualizações.
+- Leitura (estimativa, uma amostra de cada lado): o boneco sozinho não explicou o alcance do 23h47; o peso parece estar no jeito de postar (app) ou no próprio vídeo. Nada muda na grade por isso; o teste de postar pelo app depende do dono (canal manual).

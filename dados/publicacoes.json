@@ -1802,5 +1802,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-03_reel-sinal-3-passos",
+    "formato": "reel",
+    "pilar": "vídeo M3",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M3 (função em 3 passos)",
+    "legenda": "Sinal no Pix sem mandar a chave por mensagem toda vez. São 3 passos:\n\n1. A cliente escolhe o horário na sua página.\n2. Copia o código Pix, que já vai com a chave e o valor, paga no app do banco e envia o print do comprovante.\n3. Você confere no seu banco e aprova.\n\nEnquanto isso, o horário fica guardado pelo prazo que você escolher. O sinal é opcional e você liga só para quem quiser da equipe.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #lashdesigner #agendamentoonline",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-03_reel-sinal-3-passos",
+    "agendado_para": "2027-01-03T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M3",
+    "video": "videos/2027-01-03_reel-sinal-3-passos",
+    "historico": [
+      {
+        "data": "2026-12-24T13:40:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para dom 03/01 10h. Molde M3 (a semana 28/12–03/01 tinha M1, M2, M1, M5, M2, M4; faltava M3). Tema sinal no Pix, sem post dedicado desde 05/11 (mais de 4 semanas). Conferido no código do Dia e Beleza em 24/12 (SinalPix.jsx, ApprovalsTab.jsx, configuração do prazo): passos da cliente 'Copie o código Pix' (já com chave e valor), 'Pague no app do seu banco', 'Envie o print do comprovante aqui' (botão 'Enviar comprovante', envio automático ao escolher a foto); a dona aprova em Aprovações ('O comprovante não garante o pagamento. Confira no seu banco antes de aprovar.'); prazo 'Prazo para pagar o sinal': 1 hora ou 'Até eu decidir'. Tela 'sinal' do motor já existia (16/12). Narração voz Dani (narracao.yml 51626215501 no repositório do Dia e Beleza), 21,8 s."
+      },
+      {
+        "data": "2026-12-24T14:15:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para dom 03/01 10h (molde M3 aprovado pelo dono). Checklist: gancho de 68 caracteres antes da 1ª quebra; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa. Revisão adversária: os 3 passos batem com SinalPix.jsx (copiar código com chave e valor, pagar no banco, enviar o print) e com Aprovações (a dona confere no banco e aprova); 'prazo que você escolher' = opção 'Prazo para pagar o sinal' (1 hora ou 'Até eu decidir'); 'opcional, só para quem quiser da equipe' = marca/identidade.md (por profissional); pré-requisito (chave Pix cadastrada) fica implícito em 'você liga'. Render video.yml (51627412193) TUDO OK (1454 quadros, 24,2 s, -14,0 LUFS); 1ª tentativa (51626731852) parou na checagem de números por causa de '09/01' fixo na tela da Bela, que não aparece neste vídeo, liberado no numeros_ok. Folha de contato e capa olhadas: legível, nada cortado. Semana 28/12–03/01 fica com 7 Reels (limite 7). Texto revisto pela própria rotina, sem agente independente; áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
