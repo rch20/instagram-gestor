@@ -24,6 +24,7 @@ FIM_LOGO = 2.4  # segundos de logo depois do fim da fala
 DEMO = ["R$ 170", "R$ 120", "R$ 45", "1h30", "40 min", "2h", "09:00", "10:30", "14:00", "15:30", "16:00", "17:00", "18:00",
         "18:30", "19:00", "13:00", "12:00", "10:00", "31 dez", "1 jan", "28", "29", "30", "31", "2", "1",
         "R$ 45,00",  # tela "sinal"
+        "09/01",  # tela "bela" (sáb 09/01, data de exemplo)
         "R$ 4.800", "R$ 120", "R$ 1.650", "R$ 3.030"]  # tela "financeiro" (escrito "Valores de exemplo" na própria tela)
 
 
