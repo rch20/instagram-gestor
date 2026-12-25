@@ -1263,10 +1263,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
     "legenda": "Você sabe quem faz aniversário esta semana? Duas atitudes simples fazem a cliente lembrar de você:\n\n1. Mande parabéns no dia, com o nome dela.\n2. Lembre a cliente do serviço que ela costuma fazer.\n\nNo Dia e Beleza, em Aniversariantes, a lista da semana já vem com o parabéns pronto para o WhatsApp.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #fidelizacaodeclientes #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-25_reel-aniversariantes-semana",
     "agendado_para": "2026-12-25T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhYDKN0PEdV/",
     "canal": "api",
     "historico": [
       {
@@ -1283,11 +1283,17 @@
         "data": "2026-12-12T12:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação (dono aprovou os moldes e roteiros em 12/12). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; revisão adversária de texto feita por agente independente (correções aplicadas); rótulos de tela conferidos no código; render video.yml com verificação sem falha (1291 quadros, 60 fps, 1080x1920, -14 LUFS, imagem e som no mesmo quadro); quadro 0 e folha de contato conferidos."
+      },
+      {
+        "data": "2026-12-25T15:00:00.628653+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhYDKN0PEdV/"
       }
     ],
     "molde": "M2",
     "video": "videos/2026-12-25_reel-aniversariantes-semana",
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "17972965629210072"
   },
   {
     "id": "2026-12-26_reel-quanto-custa",
