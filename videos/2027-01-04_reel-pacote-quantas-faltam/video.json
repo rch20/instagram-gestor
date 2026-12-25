@@ -1,0 +1,12 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2027-01-04_reel-pacote-quantas-faltam",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "falas": [{"texto": "Quantas sessões ainda me restam?", "lado": "in"}]},
+  {"tipo": "caderno", "rotulo": "NO CADERNO"},
+  {"tipo": "tela", "tela": "pacotes", "rotulo": "NO DIA E BELEZA"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["5", "4", "3", "2", "1", "04/04/2027", "04", "2027"]
+}

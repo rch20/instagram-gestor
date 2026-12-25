@@ -1837,5 +1837,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-04_reel-pacote-quantas-faltam",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Beleza e estética",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1 (dor e solução)",
+    "legenda": "\"Quantas sessões ainda me restam?\" Se a resposta está no caderno, toda cliente de pacote vira uma conta para refazer.\n\nNo Dia e Beleza, você cria o pacote (serviços, número de sessões, validade e dias em que vale) e a cliente compra pela página de agendamento. Cada horário marcado pelo pacote desconta uma sessão, e ela vê em Meus pacotes quantas faltam, quantas já usou e até quando vale.\n\nPacotes vêm nos planos Premium e Pro e no teste grátis.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #lashdesigner #manicure #agendamentoonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2027-01-04_reel-pacote-quantas-faltam",
+    "agendado_para": "2027-01-04T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2027-01-04_reel-pacote-quantas-faltam",
+    "historico": [
+      {
+        "data": "2026-12-25T13:50:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para seg 04/01 12h (1º da semana 04–10/01). Molde M1. Tema pacote de sessões (último post dedicado em 03/12, fora das 4 semanas). Nova tela 'pacotes' no motor (ferramentas/video/dieb.js), recriada do MyPackagesTab.jsx do Dia e Beleza: 'Pacotes', abas 'Meus pacotes' e 'Comprar', 'X de 5 sessões restantes', 'N usadas', 'Válido até', 'Agendar sessão'; nome do pacote e data de exemplo. Regra conferida em routes/appointments.py: cada agendamento feito pelo pacote desconta 1 sessão (devolve se falhar). Planos conferidos em utils/planos.py: pacotes no Premium (e Pro, e teste = Pro). Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza."
+      }
+    ]
   }
 ]

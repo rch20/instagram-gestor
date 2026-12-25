@@ -363,6 +363,35 @@
         const c = dur * 0.6; const q = L.clamp(ease.outBack(L.seg(tl, c, c + 0.45)), 0, 1.1); L.tf(res, { s: 0.8 + 0.2 * q, o: L.clamp(q) });
       };
     },
+    pacotes(scr) {
+      // área da cliente > Pacotes > Meus pacotes (MyPackagesTab.jsx, conferido em 25/12/2026): "X de Y sessões
+      // restantes", "N usadas", barra, "Válido até", "Agendar sessão". Cada horário marcado pelo pacote desconta 1
+      // sessão (routes/appointments.py). Nome do pacote e datas de exemplo.
+      L.el('p', 'db-h', scr, 'Pacotes');
+      L.el('p', 'db-sub', scr, 'Seus pacotes e os disponíveis para compra');
+      const tabs = L.el('div', '', scr); L.css(tabs, { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', padding: '6px', borderRadius: '20px', background: '#F1F1F3', marginBottom: '26px' });
+      ['Meus pacotes', 'Comprar'].forEach((t, i) => { const e = L.el('div', '', tabs, t); L.css(e, { textAlign: 'center', padding: '16px 0', borderRadius: '16px', fontSize: '32px', fontWeight: '700', background: i === 0 ? '#fff' : 'transparent', color: i === 0 ? '#1d1d1f' : '#7a7a80', boxShadow: i === 0 ? '0 2px 6px rgba(0,0,0,.08)' : 'none' }); });
+      const card = L.el('div', '', scr); L.css(card, { border: '2px solid #e6e1e4', borderRadius: '28px', padding: '26px', background: '#fff' });
+      const top = L.el('div', '', card); L.css(top, { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' });
+      L.el('div', '', top, '<b style="font-size:38px;line-height:1.15">Pacote 5 manutenções</b>');
+      const at = L.el('div', 'db-chip', top, 'Ativo'); L.css(at, { background: '#E7F6EC', color: '#15803D' });
+      const inc = L.el('div', '', card, 'Inclui: Manutenção'); L.css(inc, { fontSize: '30px', color: '#6b6b70', marginTop: '6px' });
+      const lin = L.el('div', '', card); L.css(lin, { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '26px', fontSize: '32px' });
+      const rest = L.el('b', '', lin, ''); const usa = L.el('span', '', lin, ''); usa.style.color = '#7a7a80';
+      const barra = L.el('div', '', card); L.css(barra, { marginTop: '14px', height: '14px', borderRadius: '99px', background: '#F1F1F3' });
+      const fill = L.el('div', '', barra); L.css(fill, { height: '14px', borderRadius: '99px', background: ESM });
+      const val = L.el('div', '', card, 'Válido até 04/04/2027'); L.css(val, { fontSize: '30px', color: '#7a7a80', marginTop: '22px' });
+      const bt = L.el('div', '', card, 'Agendar sessão'); L.css(bt, { marginTop: '28px', height: '96px', borderRadius: '22px', background: ESM, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '36px' });
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.2, 0.6)); L.tf(card, { y: (1 - p) * 40, o: p });
+        const k = dur * 0.45; const depois = tl > k;
+        rest.textContent = depois ? '3 de 5 sessões restantes' : '4 de 5 sessões restantes';
+        usa.textContent = depois ? '2 usadas' : '1 usada';
+        const q = ease.outCubic(L.seg(tl, k, k + 0.5)); fill.style.width = `${80 - 20 * q}%`;
+        rest.style.color = depois && tl < k + 1.2 ? ESM : '#1d1d1f';
+        L.tf(bt, { s: tl > k - 0.5 && tl < k ? 0.96 : 1 });
+      };
+    },
     'criar-servicos'(scr) {
       L.el('p', 'db-h', scr, 'Serviços');
       const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
