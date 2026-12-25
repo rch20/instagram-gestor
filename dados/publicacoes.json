@@ -1846,7 +1846,7 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M1 (dor e solução)",
     "legenda": "\"Quantas sessões ainda me restam?\" Se a resposta está no caderno, toda cliente de pacote vira uma conta para refazer.\n\nNo Dia e Beleza, você cria o pacote (serviços, número de sessões, validade e dias em que vale) e a cliente compra pela página de agendamento. Cada horário marcado pelo pacote desconta uma sessão, e ela vê em Meus pacotes quantas faltam, quantas já usou e até quando vale.\n\nPacotes vêm nos planos Premium e Pro e no teste grátis.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #esteticista #lashdesigner #manicure #agendamentoonline",
-    "estado": "rascunho",
+    "estado": "aprovado",
     "pasta_artes": "artes/2027-01-04_reel-pacote-quantas-faltam",
     "agendado_para": "2027-01-04T12:00:00-03:00",
     "link": null,
@@ -1858,7 +1858,13 @@
         "data": "2026-12-25T13:50:00-03:00",
         "estado": "rascunho",
         "nota": "Criado pela rotina da tarde para seg 04/01 12h (1º da semana 04–10/01). Molde M1. Tema pacote de sessões (último post dedicado em 03/12, fora das 4 semanas). Nova tela 'pacotes' no motor (ferramentas/video/dieb.js), recriada do MyPackagesTab.jsx do Dia e Beleza: 'Pacotes', abas 'Meus pacotes' e 'Comprar', 'X de 5 sessões restantes', 'N usadas', 'Válido até', 'Agendar sessão'; nome do pacote e data de exemplo. Regra conferida em routes/appointments.py: cada agendamento feito pelo pacote desconta 1 sessão (devolve se falhar). Planos conferidos em utils/planos.py: pacotes no Premium (e Pro, e teste = Pro). Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza."
+      },
+      {
+        "data": "2026-12-25T14:00:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para seg 04/01 12h (molde M1 aprovado pelo dono). Checklist: gancho de 117 caracteres antes da 1ª quebra; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa. Revisão adversária: a fala diz que cada horário marcado pelo pacote desconta 1 sessão (routes/appointments.py: $inc sessions_remaining -1 ao agendar pelo pacote) e que a cliente vê quantas faltam (MyPackagesTab.jsx: 'X de Y sessões restantes'); legenda: a dona cria o pacote com serviços, sessões, validade e dias (marca/identidade.md, conferido em 23/11), Premium e Pro e teste (utils/planos.py, 25/12). Narração voz Dani 16,3 s (narracao.yml 51815305356, repositório do Dia e Beleza). 1º render (51815588478) parou na checagem de números pelo '09/01' fixo da tela da Bela; corrigido na origem (montar.py, lista de dados de exemplo); render final 51815767920 TUDO OK (-14,0 LUFS). Folha de contato e capa olhadas: legível, nada cortado (texto do celular pequeno, no padrão das outras telas). Semana 04–10/01 com 1 Reel (limite 7). Texto revisto pela própria rotina, sem agente independente; áudio medido, não ouvido."
       }
-    ]
+    ],
+    "aprovado_por": "automacao"
   }
 ]
