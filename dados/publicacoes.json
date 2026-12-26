@@ -1872,5 +1872,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-05_reel-indicacao-janeiro",
+    "formato": "reel",
+    "pilar": "vídeo M2",
+    "segmento": "Beleza e estética",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M2 (dica para quem tem negócio)",
+    "legenda": "Quer cliente nova em janeiro? Comece por quem já gosta de você e já conhece o seu trabalho.\n\n1. Peça indicação para as clientes de sempre.\n2. Mande o link da sua página, não só o seu número: quem chega indicada já vê os serviços, os preços e os horários livres.\n3. Agradeça quem indicou, pelo nome.\n\nNo Dia e Beleza, cada salão tem a própria página de agendamento, e a cliente nova escolhe o horário e marca sozinha, sem esperar você responder.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #designdesobrancelhas #agendamentoonline",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-05_reel-indicacao-janeiro",
+    "agendado_para": "2027-01-05T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M2",
+    "video": "videos/2027-01-05_reel-indicacao-janeiro",
+    "historico": [
+      {
+        "data": "2026-12-26T13:33:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para ter 05/01 12h (2º da semana 04–10/01). Molde M2. Tema indicação de clientes no começo do ano (nenhum post sobre indicação nas últimas 4 semanas). Tela 'pagina' já existente no motor (salão de demonstração). Não cita o recurso 'indicações' do sistema (não conferido no código hoje): só a página de agendamento, que existe e onde a cliente marca sozinha. Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza (51975969408)."
+      },
+      {
+        "data": "2026-12-26T13:50:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para ter 05/01 12h (molde M2 aprovado pelo dono). Checklist: gancho de 91 caracteres antes da 1ª quebra; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa. Revisão adversária: a fala afirma só que a cliente indicada abre o link da página e marca sozinha (página de agendamento, marca/identidade.md); rótulos da tela ('Agendar horário', serviços e preços de exemplo) são os mesmos já usados em Reels anteriores. 1º render (51976186382) parou na checagem de números pelos dados de exemplo da tela 'pacotes' que vão no JS de todo Reel; liberados na origem (montar.py). Render final 51976357935 TUDO OK (-14,0 LUFS), 27,4 s (um pouco acima dos 25 s do molde por causa do fim com o logo). Folha de contato e capa olhadas: legível, nada cortado. Semana 04–10/01 com 2 Reels (limite 7). Texto revisto pela própria rotina, sem agente independente; áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
