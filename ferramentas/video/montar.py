@@ -25,6 +25,7 @@ DEMO = ["R$ 170", "R$ 120", "R$ 45", "1h30", "40 min", "2h", "09:00", "10:30", "
         "18:30", "19:00", "13:00", "12:00", "10:00", "31 dez", "1 jan", "28", "29", "30", "31", "2", "1",
         "R$ 45,00",  # tela "sinal"
         "09/01",  # tela "bela" (sáb 09/01, data de exemplo)
+        "5", "4", "3", "04/04/2027",  # tela "pacotes" (pacote de exemplo; o código fica no JS de todo Reel)
         "R$ 4.800", "R$ 120", "R$ 1.650", "R$ 3.030"]  # tela "financeiro" (escrito "Valores de exemplo" na própria tela)
 
 
