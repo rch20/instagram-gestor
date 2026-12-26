@@ -1,0 +1,14 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2027-01-05_reel-indicacao-janeiro",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "titulo", "texto": "Quer cliente\n*nova* em\njaneiro?", "tamanho": 160},
+  {"tipo": "lista", "n": 1, "texto": "Peça indicação\npara as de sempre"},
+  {"tipo": "lista", "n": 2, "texto": "Mande o link\nda sua página"},
+  {"tipo": "lista", "n": 3, "texto": "Agradeça quem\nindicou"},
+  {"tipo": "tela", "tela": "pagina", "rotulo": "Ela marca sozinha"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["1", "2", "3", "2h", "1h30", "R$ 170", "R$ 120"]
+}
