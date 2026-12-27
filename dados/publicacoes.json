@@ -1916,7 +1916,7 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M5 (data ou humor)",
     "legenda": "\"Você já voltou ou ainda tá de férias?\" Primeira semana de janeiro, e essa pergunta chega de todo lado.\n\nCom a página de agendamento do salão, a cliente vê os horários livres e marca pelo link, sem esperar você responder.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
-    "estado": "rascunho",
+    "estado": "aprovado",
     "pasta_artes": "artes/2027-01-06_reel-ja-voltou",
     "agendado_para": "2027-01-06T12:00:00-03:00",
     "link": null,
@@ -1928,7 +1928,13 @@
         "data": "2026-12-27T13:35:00-03:00",
         "estado": "rascunho",
         "nota": "Criado pela rotina da tarde para qua 06/01 12h (3º da semana 04–10/01). Molde M5. Tema volta das férias na primeira semana do ano (nenhum post sobre isso nas últimas 4 semanas). Sem tela do sistema; a fala afirma só que os horários livres estão no link (página de agendamento, marca/identidade.md). Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza (52138322452)."
+      },
+      {
+        "data": "2026-12-27T13:50:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para qua 06/01 12h (molde M5 aprovado pelo dono). Checklist: gancho de 103 caracteres antes da 1ª quebra; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; afirmação (cliente vê os horários livres e marca pelo link) conferida em marca/identidade.md. Sem tela do sistema. Render video.yml (52138565329) TUDO OK (653 quadros, 10,9 s, -14,1 LUFS); folha de contato e capa olhadas: legível, nada cortado, sem ícone. Semana 04–10/01 com 3 Reels (limite 7). Texto revisto pela própria rotina, sem agente independente; áudio medido, não ouvido."
       }
-    ]
+    ],
+    "aprovado_por": "automacao"
   }
 ]
