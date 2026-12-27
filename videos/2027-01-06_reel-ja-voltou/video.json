@@ -1,0 +1,11 @@
+{
+ "molde": "M5",
+ "pasta_artes": "artes/2027-01-06_reel-ja-voltou",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "falas": [{"texto": "Já voltou ou ainda tá de férias?"}]},
+  {"tipo": "titulo", "texto": "*Primeira semana*\nde janeiro."},
+  {"tipo": "logo", "mensagem": "Deixa o seu link\nresponder: *horários livres*."}
+ ],
+ "numeros_ok": []
+}

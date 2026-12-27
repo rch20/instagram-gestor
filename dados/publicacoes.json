@@ -1907,5 +1907,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-06_reel-ja-voltou",
+    "formato": "reel",
+    "pilar": "vídeo M5",
+    "segmento": "Beleza e estética",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M5 (data ou humor)",
+    "legenda": "\"Você já voltou ou ainda tá de férias?\" Primeira semana de janeiro, e essa pergunta chega de todo lado.\n\nCom a página de agendamento do salão, a cliente vê os horários livres e marca pelo link, sem esperar você responder.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2027-01-06_reel-ja-voltou",
+    "agendado_para": "2027-01-06T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M5",
+    "video": "videos/2027-01-06_reel-ja-voltou",
+    "historico": [
+      {
+        "data": "2026-12-27T13:35:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para qua 06/01 12h (3º da semana 04–10/01). Molde M5. Tema volta das férias na primeira semana do ano (nenhum post sobre isso nas últimas 4 semanas). Sem tela do sistema; a fala afirma só que os horários livres estão no link (página de agendamento, marca/identidade.md). Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza (52138322452)."
+      }
+    ]
   }
 ]
