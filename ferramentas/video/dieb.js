@@ -412,14 +412,14 @@
         const r = L.el('div', 'db-row', scr); r.style.padding = '22px 4px';
         const a = L.el('span', '', r, n); L.css(a, { fontSize: '34px', fontWeight: '600' });
         const d = L.el('span', '', r); L.css(d, { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '30px', color: '#7a7a80' });
-        const f = L.el('span', '', d, '—'); L.css(f, { width: '88px', height: '70px', border: '2px solid #d9d3d6', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '34px', fontWeight: '700', color: '#1d1d1f' });
+        const f = L.el('span', '', d, ''); L.css(f, { width: '88px', height: '70px', border: '2px solid #d9d3d6', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '34px', fontWeight: '700', color: '#1d1d1f' });
         L.el('span', '', d, 'dias');
         return f;
       });
       return (u, tl, dur) => {
         campos.forEach((f, i) => {
           const at = 0.5 + i * dur * 0.15; const on = tl > at;
-          const v = on ? P[i][1] : '—'; if (f.textContent !== v) f.textContent = v;
+          const v = on ? P[i][1] : ''; if (f.textContent !== v) f.textContent = v;
           f.style.borderColor = on && tl < at + 0.6 ? ESM : '#d9d3d6';
         });
         const k = dur * 0.68; const lig = tl > k; const g = ease.outCubic(L.seg(tl, k, k + 0.3));
