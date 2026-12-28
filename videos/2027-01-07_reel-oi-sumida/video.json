@@ -1,0 +1,13 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2027-01-07_reel-oi-sumida",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "falas": [{"texto": "Oi, sumida! Tudo bem?", "lado": "out"}]},
+  {"tipo": "titulo", "texto": "Ela não foi embora.\n*Só esqueceu.*"},
+  {"tipo": "tela", "tela": "retorno", "rotulo": "Você escolhe o prazo"},
+  {"tipo": "tela", "tela": "convite", "rotulo": "No e-mail da cliente"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["21", "14", "3"]
+}

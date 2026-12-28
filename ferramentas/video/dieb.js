@@ -397,6 +397,55 @@
       const rows = SERV.map(([a, d, p]) => L.el('div', 'db-row', scr, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`));
       return (u, tl) => { rows.forEach((r, i) => { const p = ease.outCubic(L.seg(tl, 0.3 + i * 0.5, 0.7 + i * 0.5)); L.tf(r, { x: (1 - p) * 80, o: p }); }); };
     },
+    retorno(scr) {
+      // painel > Convite de retorno (ConviteRetornoTab.jsx, conferido em 28/12/2026): "Convites desligados/ligados",
+      // "Em quantos dias a cliente volta?", campo de dias por serviço. Prazos = sugestões do sistema
+      // (utils/convite_retorno.py: gel e manutenção 21 dias, esmaltação 14). Recurso Premium (também no teste).
+      L.el('p', 'db-h', scr, 'Convite de retorno');
+      const st = L.el('div', '', scr); L.css(st, { display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '2px solid #e6e1e4', borderRadius: '24px', padding: '22px 24px', margin: '16px 0 30px' });
+      const stt = L.el('b', '', st, 'Convites desligados'); L.css(stt, { fontSize: '34px' });
+      const sw = L.el('span', '', st); L.css(sw, { width: '96px', height: '54px', borderRadius: '99px', background: '#D9D3D6', position: 'relative', flex: 'none' });
+      const kn = L.el('span', '', sw); L.css(kn, { position: 'absolute', top: '5px', left: '5px', width: '44px', height: '44px', borderRadius: '50%', background: '#fff', boxShadow: '0 2px 6px rgba(0,0,0,.2)' });
+      const q = L.el('p', '', scr, 'Em quantos dias a cliente volta?'); L.css(q, { fontSize: '34px', fontWeight: '700', margin: '0 0 6px', lineHeight: '1.2' });
+      const P = [['Alongamento em gel', '21'], ['Manutenção', '21'], ['Esmaltação', '14']];
+      const campos = P.map(([n]) => {
+        const r = L.el('div', 'db-row', scr); r.style.padding = '22px 4px';
+        const a = L.el('span', '', r, n); L.css(a, { fontSize: '34px', fontWeight: '600' });
+        const d = L.el('span', '', r); L.css(d, { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '30px', color: '#7a7a80' });
+        const f = L.el('span', '', d, '—'); L.css(f, { width: '88px', height: '70px', border: '2px solid #d9d3d6', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '34px', fontWeight: '700', color: '#1d1d1f' });
+        L.el('span', '', d, 'dias');
+        return f;
+      });
+      return (u, tl, dur) => {
+        campos.forEach((f, i) => {
+          const at = 0.5 + i * dur * 0.15; const on = tl > at;
+          const v = on ? P[i][1] : '—'; if (f.textContent !== v) f.textContent = v;
+          f.style.borderColor = on && tl < at + 0.6 ? ESM : '#d9d3d6';
+        });
+        const k = dur * 0.68; const lig = tl > k; const g = ease.outCubic(L.seg(tl, k, k + 0.3));
+        stt.textContent = lig ? 'Convites ligados' : 'Convites desligados';
+        sw.style.background = lig ? ESM : '#D9D3D6'; kn.style.left = `${5 + 42 * g}px`;
+        st.style.borderColor = lig ? ESM : '#e6e1e4';
+      };
+    },
+    convite(scr) {
+      // e-mail do convite de retorno (utils/convite_retorno.py + avisos_email._layout, conferido em 28/12/2026):
+      // nome do salão, "Hora de agendar: <serviço>", "Olá, <nome>!", "Já faz 3 semanas que você fez <serviço>. Que tal
+      // deixar o próximo horário garantido?" e o botão "Ver horários". Nome da cliente e do salão de exemplo.
+      scr.style.background = '#F5F5F4';
+      const card = L.el('div', '', scr); L.css(card, { marginTop: '10px', background: '#fff', borderRadius: '28px', borderTop: `8px solid ${ESM}`, padding: '34px 30px', boxShadow: '0 6px 20px rgba(0,0,0,.06)' });
+      const sal = L.el('div', '', card, 'Studio Lia Unhas'); L.css(sal, { fontSize: '28px', color: '#78716c', marginBottom: '8px' });
+      const h = L.el('div', '', card, 'Hora de agendar: Manutenção'); L.css(h, { fontSize: '44px', fontWeight: '800', lineHeight: '1.15', letterSpacing: '-0.02em', marginBottom: '24px' });
+      const t1 = L.el('div', '', card, 'Olá, Ana!'); L.css(t1, { fontSize: '32px', marginBottom: '12px' });
+      const t2 = L.el('div', '', card, 'Já faz 3 semanas que você fez Manutenção. Que tal deixar o próximo horário garantido?'); L.css(t2, { fontSize: '32px', lineHeight: '1.3' });
+      const bt = L.el('div', '', card, 'Ver horários'); L.css(bt, { marginTop: '34px', display: 'inline-block', background: ESM, color: '#fff', fontWeight: '700', fontSize: '36px', padding: '22px 36px', borderRadius: '18px' });
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.15, 0.6)); L.tf(card, { y: (1 - p) * 50, o: p });
+        [h, t1, t2].forEach((e, i) => { L.tf(e, { o: L.seg(tl, 0.4 + i * 0.25, 0.75 + i * 0.25) }); });
+        const c = dur * 0.6; const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1);
+        L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
+      };
+    },
   };
 
   // ── construtores de cena ───────────────────────────────────────────────

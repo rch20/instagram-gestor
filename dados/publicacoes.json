@@ -1942,5 +1942,28 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-07_reel-oi-sumida",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Beleza e estética",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1 (dor e solução)",
+    "legenda": "Oi, sumida! Quem nunca mandou essa mensagem para a cliente que parou de aparecer?\n\nCom o convite de retorno do Dia e Beleza, você diz em quantos dias cada serviço costuma voltar (por exemplo, gel em 21 dias e esmaltação em 14). Quando chega o prazo, a cliente recebe um convite por e-mail com o botão para ver os horários.\n\nQuem já tem horário marcado não recebe. Vale para atendimentos que você marcou como concluídos e clientes com e-mail no cadastro. Recurso dos planos Premium e Pro, incluído no teste grátis.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #designdesobrancelhas #agendaonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2027-01-07_reel-oi-sumida",
+    "agendado_para": "2027-01-07T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2027-01-07_reel-oi-sumida",
+    "historico": [
+      {
+        "data": "2026-12-28T13:45:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para qui 07/01 12h (4º da semana 04–10/01). Molde M1. Tema novo: convite de retorno (nenhum post sobre isso até hoje). Recurso conferido no código do Dia e Beleza em 28/12 (utils/convite_retorno.py, routes/convite_retorno.py, ConviteRetornoTab.jsx, scheduler.py, planos.py): a dona define os dias por serviço, envio diário às 10h por e-mail (e aviso do app quando a cliente tem), botão 'Ver horários', não convida quem já tem horário, só atendimento concluído, Premium e teste. Telas novas 'retorno' e 'convite' no dieb.js com rótulos do app. Narração voz Dani pelo narracao.yml do repositório do Dia e Beleza (52338377333), 20,3 s."
+      }
+    ]
   }
 ]
