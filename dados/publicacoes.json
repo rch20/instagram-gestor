@@ -1034,7 +1034,7 @@
   {
     "id": "2026-12-22_reel-cliente-que-falta",
     "teste_de_validacao": false,
-    "estado": "aprovado",
+    "estado": "publicado",
     "formato": "reel",
     "pilar": "dor e solucao",
     "objetivo": "mostrar lembrete com 'Vou comparecer' e sinal por Pix contra faltas",
@@ -1044,7 +1044,7 @@
     "hashtags_motivo": "publico de unhas e sobrancelha; termo do produto",
     "agendado_para": "2026-12-28T12:00:00-03:00",
     "postGroupId": null,
-    "link": null,
+    "link": "https://www.instagram.com/reel/Dhfxi7DpJ_d/",
     "historico": [
       {
         "data": "2026-12-12",
@@ -1054,12 +1054,18 @@
         "data": "2026-12-18T13:45:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação para seg 28/12 12h (vaga sugerida em pendencias.md; molde M1 já aprovado pelo dono e liberdade de grade dada em 14/12). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem número de resultado nem promessa. Conferido no código do Dia e Beleza (avisos_email.py, presenca.py, scheduler.py, PresencaAgendamento.jsx): lembretes de 24 h e 2 h por e-mail, 'Vou comparecer', 'Avise por aqui', 'Presença confirmada' e 'Avisou que não vem' existem. Legenda: incluído que a cliente precisa ter e-mail no cadastro. Quadros (um a cada 2 s) e capa olhados: texto legível, nada cortado. Áudio ajustado de -19,6 para -14 LUFS, imagem sem alteração. Ressalvas: 34 s (o molde prevê 18 a 25 s) e feito no motor anterior, sem verificacao.txt; áudio medido, não ouvido."
+      },
+      {
+        "data": "2026-12-28T15:00:00.776871+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/Dhfxi7DpJ_d/"
       }
     ],
     "postedId": null,
     "canal": "api",
     "aprovado_por": "automacao",
-    "molde": "M1"
+    "molde": "M1",
+    "ig_media_id": "18060732647807114"
   },
   {
     "id": "2026-12-17_reel-ficha-digital",
