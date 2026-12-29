@@ -471,7 +471,7 @@
       scr.style.background = '#F5F5F4';
       const card = L.el('div', '', scr); L.css(card, { marginTop: '60px', background: '#fff', borderRadius: '28px', padding: '44px 32px', boxShadow: '0 6px 20px rgba(0,0,0,.06)', textAlign: 'center' });
       const sal = L.el('div', '', card, 'Studio Lia Unhas'); L.css(sal, { fontSize: '28px', color: '#78716c', marginBottom: '14px' });
-      const ic = L.el('div', '', card, '✓'); L.css(ic, { width: '120px', height: '120px', borderRadius: '50%', background: '#E7F6EC', color: '#15803D', fontSize: '72px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' });
+      const ic = L.el('div', '', card, '<svg viewBox="0 0 24 24" width="72" height="72" style="vertical-align:-0.12em" fill="none" stroke="#15803D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'); L.css(ic, { width: '120px', height: '120px', borderRadius: '50%', background: '#E7F6EC', color: '#15803D', fontSize: '72px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' });
       const h = L.el('div', '', card, 'Presença confirmada'); L.css(h, { fontSize: '48px', fontWeight: '800', letterSpacing: '-0.02em', marginBottom: '26px' });
       const ok = L.el('div', '', card, 'Obrigada! Studio Lia Unhas já sabe que você vem.'); L.css(ok, { fontSize: '32px', lineHeight: '1.3', background: '#ECFDF5', color: '#065F46', borderRadius: '18px', padding: '22px 24px', fontWeight: '600' });
       return (u, tl, dur) => {
@@ -500,7 +500,7 @@
         if (st !== k) {
           st = k;
           sl.innerHTML = conf
-            ? '<span style="display:inline-block;margin-top:10px;border-radius:99px;padding:4px 16px;font-size:26px;font-weight:700;background:#ECFDF5;color:#047857;border:2px solid #A7F3D0">✓ Presença confirmada</span>'
+            ? '<span style="display:inline-block;margin-top:10px;border-radius:99px;padding:4px 16px;font-size:26px;font-weight:700;background:#ECFDF5;color:#047857;border:2px solid #A7F3D0"><svg viewBox="0 0 24 24" width="26" height="26" style="vertical-align:-0.12em" fill="none" stroke="#047857" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Presença confirmada</span>'
             : selo('Sem resposta');
         }
         const q = conf ? L.clamp(ease.outBack(L.seg(tl, dur * 0.4, dur * 0.4 + 0.4)), 0, 1.1) : 1;
