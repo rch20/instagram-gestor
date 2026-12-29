@@ -1976,5 +1976,28 @@
         "nota": "Render video.yml (52339204116) TUDO OK (1363 quadros, 22,7 s, -14,0 LUFS); folha de contato e capa olhadas: legível, nada cortado. Revisão adversária por agente independente: nenhuma afirmação falsa, rótulos conferidos (ConviteRetornoTab.jsx, convite_retorno.py, avisos_email.py); legenda ajustada com 'liga o convite' e 'todo dia às 10h'. NÃO aprovado: o agente alertou que o deploy não reinicia o serviço appointment-scheduler e não deu para confirmar que o convite roda em produção (a checagem por script de leitura no VPS foi bloqueada nesta execução). Aprovar só depois de confirmar que o agendador envia convites (ou com OK do dono)."
       }
     ]
+  },
+  {
+    "id": "2027-01-08_reel-confirmou-presenca",
+    "formato": "reel",
+    "pilar": "vídeo M3",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M3 (função em 3 passos)",
+    "legenda": "Presença confirmada, e você não precisou mandar mensagem para ninguém. São 3 passos:\n\n1. 24 horas antes, a cliente recebe o lembrete por e-mail.\n2. Ela toca em \"Vou comparecer\", sem login.\n3. Na sua agenda, o horário aparece com \"Presença confirmada\".\n\nSe ela não puder ir, avisa pelo mesmo e-mail e você fica sabendo antes. O horário não é cancelado sozinho: você decide se remarca ou libera. Confirmou pelo WhatsApp? Você marca à mão.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #designdesobrancelhas #agendamentoonline",
+    "estado": "rascunho",
+    "pasta_artes": "artes/2027-01-08_reel-confirmou-presenca",
+    "agendado_para": "2027-01-08T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M3",
+    "video": "videos/2027-01-08_reel-confirmou-presenca",
+    "historico": [
+      {
+        "data": "2026-12-29T13:55:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para sex 08/01 12h (5º da semana 04–10/01; faltavam M2, M3 e M4). Molde M3. Tema: confirmação de presença 'Vou comparecer' (último post sobre isso em 19/11, fora das 4 semanas). Recurso conferido no código do Dia e Beleza em 29/12 (routes/presenca.py, utils/avisos_email.py lembrete_24h/lembrete_2h, scheduler.py, PresencaPage.jsx, salon/PresencaAgendamento.jsx): lembrete por e-mail 24 h antes (e 2 h, sem resposta) com botão 'Vou comparecer' e link 'Avise por aqui', sem login; 'Não vou' não cancela nada; selos 'Sem resposta'/'Presença confirmada' na agenda; 'Marcar confirmada' à mão; no ar desde 01/11 (não é recurso novo). Telas novas 'lembrete', 'presenca' e 'agendapresenca' no dieb.js com rótulos do app."
+      }
+    ]
   }
 ]

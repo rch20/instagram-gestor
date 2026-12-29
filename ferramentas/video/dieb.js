@@ -446,6 +446,68 @@
         L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
       };
     },
+    lembrete(scr) {
+      // e-mail do lembrete de 24h com confirmação de presença (utils/avisos_email.lembrete_24h, conferido em 29/12/2026):
+      // "Seu horário é amanhã", "Passando para lembrar do seu agendamento. Pode confirmar que vem?", botão "Vou comparecer"
+      // e o link "Não vai conseguir ir? Avise por aqui". Salão, serviço e horário de exemplo.
+      scr.style.background = '#F5F5F4';
+      const card = L.el('div', '', scr); L.css(card, { marginTop: '10px', background: '#fff', borderRadius: '28px', borderTop: `8px solid ${ESM}`, padding: '34px 30px', boxShadow: '0 6px 20px rgba(0,0,0,.06)' });
+      const sal = L.el('div', '', card, 'Studio Lia Unhas'); L.css(sal, { fontSize: '28px', color: '#78716c', marginBottom: '8px' });
+      const h = L.el('div', '', card, 'Seu horário é amanhã'); L.css(h, { fontSize: '46px', fontWeight: '800', lineHeight: '1.15', letterSpacing: '-0.02em', marginBottom: '22px' });
+      const t1 = L.el('div', '', card, 'Passando para lembrar do seu agendamento. Pode confirmar que vem?'); L.css(t1, { fontSize: '32px', lineHeight: '1.3', marginBottom: '20px' });
+      const det = L.el('div', '', card, '<b>Manutenção</b><br>Quinta, 14:00'); L.css(det, { fontSize: '32px', lineHeight: '1.35', background: '#FAF7F8', borderRadius: '16px', padding: '18px 22px' });
+      const bt = L.el('div', '', card, 'Vou comparecer'); L.css(bt, { marginTop: '30px', display: 'inline-block', background: ESM, color: '#fff', fontWeight: '700', fontSize: '36px', padding: '22px 36px', borderRadius: '18px' });
+      const nv = L.el('div', '', card, 'Não vai conseguir ir? <u>Avise por aqui</u>'); L.css(nv, { marginTop: '22px', fontSize: '28px', color: '#57534e' });
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.15, 0.6)); L.tf(card, { y: (1 - p) * 50, o: p });
+        [h, t1, det, nv].forEach((e, i) => { L.tf(e, { o: L.seg(tl, 0.4 + i * 0.2, 0.75 + i * 0.2) }); });
+        const c = dur * 0.55; const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1);
+        L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
+      };
+    },
+    presenca(scr) {
+      // página aberta pelo botão do lembrete, sem login (pages/PresencaPage.jsx, conferido em 29/12/2026):
+      // "Presença confirmada" e "Obrigada! <salão> já sabe que você vem."
+      scr.style.background = '#F5F5F4';
+      const card = L.el('div', '', scr); L.css(card, { marginTop: '60px', background: '#fff', borderRadius: '28px', padding: '44px 32px', boxShadow: '0 6px 20px rgba(0,0,0,.06)', textAlign: 'center' });
+      const sal = L.el('div', '', card, 'Studio Lia Unhas'); L.css(sal, { fontSize: '28px', color: '#78716c', marginBottom: '14px' });
+      const ic = L.el('div', '', card, '✓'); L.css(ic, { width: '120px', height: '120px', borderRadius: '50%', background: '#E7F6EC', color: '#15803D', fontSize: '72px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' });
+      const h = L.el('div', '', card, 'Presença confirmada'); L.css(h, { fontSize: '48px', fontWeight: '800', letterSpacing: '-0.02em', marginBottom: '26px' });
+      const ok = L.el('div', '', card, 'Obrigada! Studio Lia Unhas já sabe que você vem.'); L.css(ok, { fontSize: '32px', lineHeight: '1.3', background: '#ECFDF5', color: '#065F46', borderRadius: '18px', padding: '22px 24px', fontWeight: '600' });
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.1, 0.5)); L.tf(card, { y: (1 - p) * 40, o: p });
+        const q = L.clamp(ease.outBack(L.seg(tl, 0.4, 0.85)), 0, 1.1); L.tf(ic, { s: 0.5 + 0.5 * q, o: L.clamp(q) });
+        L.tf(h, { o: L.seg(tl, 0.6, 0.95) });
+        const k = L.seg(tl, dur * 0.35, dur * 0.35 + 0.4); L.tf(ok, { o: k, y: (1 - k) * 20 });
+      };
+    },
+    agendapresenca(scr) {
+      // cartão do horário na agenda do painel com o selo de presença (salon/PresencaAgendamento.jsx, conferido em
+      // 29/12/2026): "Sem resposta" (lembrete enviado) vira "Presença confirmada". Nomes de exemplo.
+      L.el('p', 'db-h', scr, 'Amanhã');
+      const ag = L.el('div', '', scr); L.css(ag, { position: 'relative', marginTop: '10px' });
+      ['09:00', '10:30', '14:00', '15:30'].forEach((h, i) => { const r = L.el('div', '', ag, h); L.css(r, { position: 'absolute', left: '0', top: `${i * 170}px`, fontSize: '30px', color: '#8a8a90', fontWeight: '600' }); });
+      const selo = (txt) => `<span style="display:inline-block;margin-top:10px;border-radius:99px;padding:4px 16px;font-size:24px;font-weight:700;background:#F3F4F6;color:#4B5563;border:2px solid #E5E7EB">${txt}</span>`;
+      [[0, 'Bruna Lima', 'Esmaltação'], [3, 'Carla Dias', 'Banho em gel']].forEach(([i, n, sv]) => { const b = L.el('div', '', ag, `${n}<br><span style="font-weight:600;color:#8a8a90">${sv}</span>`); L.css(b, { position: 'absolute', left: '120px', right: '0', top: `${i * 170}px`, height: '150px', borderRadius: '18px', background: '#F1ECEF', padding: '16px 18px', fontSize: '32px', fontWeight: '700', color: '#4b4148', lineHeight: '1.25' }); });
+      const novo = L.el('div', '', ag); L.css(novo, { position: 'absolute', left: '120px', right: '0', top: '340px', height: '150px', borderRadius: '18px', background: '#fff', border: `3px solid ${ESM}`, padding: '14px 18px', fontSize: '32px', fontWeight: '700', color: '#1d1d1f', lineHeight: '1.25' });
+      const nm = L.el('div', '', novo, 'Ana Souza · Manutenção');
+      const sl = L.el('span', '', novo);
+      L.css(sl, { display: 'inline-block', transformOrigin: 'left center' });
+      let st = '';
+      return (u, tl, dur) => {
+        const conf = tl > dur * 0.4;
+        const k = conf ? 'c' : 's';
+        if (st !== k) {
+          st = k;
+          sl.innerHTML = conf
+            ? '<span style="display:inline-block;margin-top:10px;border-radius:99px;padding:4px 16px;font-size:26px;font-weight:700;background:#ECFDF5;color:#047857;border:2px solid #A7F3D0">✓ Presença confirmada</span>'
+            : selo('Sem resposta');
+        }
+        const q = conf ? L.clamp(ease.outBack(L.seg(tl, dur * 0.4, dur * 0.4 + 0.4)), 0, 1.1) : 1;
+        L.tf(sl, { s: 0.8 + 0.2 * q });
+        nm.style.opacity = '1';
+      };
+    },
   };
 
   // ── construtores de cena ───────────────────────────────────────────────

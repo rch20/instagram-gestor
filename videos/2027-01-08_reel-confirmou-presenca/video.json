@@ -1,0 +1,15 @@
+{
+ "molde": "M3",
+ "pasta_artes": "artes/2027-01-08_reel-confirmou-presenca",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "tela", "tela": "agendapresenca", "rotulo": "Ela confirmou sozinha"},
+  {"tipo": "titulo", "icone": "raio", "texto": "Confirmação de presença,\nem *3 passos*.", "tamanho": 104},
+  {"tipo": "tela", "tela": "lembrete", "rotulo": "1. O lembrete sai 24h antes"},
+  {"tipo": "tela", "tela": "presenca", "rotulo": "2. Ela toca em Vou comparecer"},
+  {"tipo": "tela", "tela": "agendapresenca", "rotulo": "3. Aparece na sua agenda"},
+  {"tipo": "titulo", "texto": "Não vai conseguir ir?\nEla *avisa antes*.", "tamanho": 104},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["3", "1", "2", "24h", "24", "09:00", "10:30", "14:00", "15:30", "14", "09", "10", "30", "15", "00"]
+}
