@@ -1624,10 +1624,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
     "legenda": "Vai mudar o preço em janeiro? Três cuidados para a cliente não ser pega de surpresa:\n\n1. Avise antes da virada.\n2. Diga a partir de que dia vale o preço novo.\n3. Com quem já marcou, combine o valor antes do atendimento.\n\nNo Dia e Beleza, você troca o preço em Serviços e a sua página já mostra o valor novo para quem for marcar.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #esteticista #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-29_reel-preco-em-janeiro",
     "agendado_para": "2026-12-29T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhiWV0uTuK9/",
     "canal": "api",
     "molde": "M2",
     "video": "videos/2026-12-29_reel-preco-em-janeiro",
@@ -1641,9 +1641,15 @@
         "data": "2026-12-19T14:10:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação para ter 12h (molde M2 aprovado pelo dono). Checklist: gancho nos 125 primeiros caracteres (85); um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa; recurso e rótulo conferidos no código; texto revisto pela própria rotina, sem agente independente; render video.yml (50512409243) TUDO OK (1565 quadros, 26 s, -14 LUFS); capa e folha de contato olhadas: legível, nada cortado. Capa sem ícone genérico (pendência de 14/12). Áudio medido, não ouvido. Aceite da Meta não testado."
+      },
+      {
+        "data": "2026-12-29T15:00:00.780745+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhiWV0uTuK9/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "17920389684588388"
   },
   {
     "id": "2026-12-30_reel-sobrou-quanto",
