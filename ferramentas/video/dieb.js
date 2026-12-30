@@ -446,6 +446,32 @@
         L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
       };
     },
+    qrcode(scr, o) {
+      // card do QR Code em Aparência (salon/QRCodeCard.jsx, conferido em 30/12/2026): faixa na cor do salão, nome,
+      // QR Code na cor do salão, "Escaneie e agende", "Agende seu horário de forma rápida e prática!", endereço da
+      // página e botão "Baixar QR Code (PNG)". O emoji do app fica de fora (regra do motor). A matriz vem do video.json
+      // (`qr`, '#' = módulo escuro), gerada com segno para https://demo.diaebeleza.com.br (o salão de demonstração).
+      scr.style.background = '#F5F5F4';
+      const card = L.el('div', '', scr); L.css(card, { marginTop: '6px', background: '#fff', borderRadius: '28px', overflow: 'hidden', boxShadow: '0 6px 20px rgba(0,0,0,.06)', textAlign: 'center' });
+      const fx = L.el('div', '', card); L.css(fx, { height: '12px', background: ESM });
+      const nm = L.el('div', '', card, 'Studio Lia Unhas'); L.css(nm, { fontSize: '40px', fontWeight: '800', letterSpacing: '-0.02em', margin: '30px 0 14px' });
+      const m = (o.qr || []); const n = m.length || 1; const q = 2; const tot = n + 2 * q;
+      let rects = '';
+      m.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === '#') rects += `<rect x="${x + q}" y="${y + q}" width="1.02" height="1.02"/>`; });
+      const qr = L.el('div', '', card, `<svg viewBox="0 0 ${tot} ${tot}" width="340" height="340" shape-rendering="crispEdges"><rect width="${tot}" height="${tot}" fill="#fff"/><g fill="${ESM}">${rects}</g></svg>`);
+      L.css(qr, { display: 'flex', justifyContent: 'center' });
+      const es = L.el('div', '', card, 'Escaneie e agende'); L.css(es, { fontSize: '38px', fontWeight: '800', color: ESM, marginTop: '14px' });
+      const sb = L.el('div', '', card, 'Agende seu horário de forma rápida e prática!'); L.css(sb, { fontSize: '26px', color: '#6b7280', margin: '8px 30px 0' });
+      const url = L.el('div', '', card, 'demo.diaebeleza.com.br'); L.css(url, { fontSize: '24px', color: '#9ca3af', fontFamily: 'monospace', margin: '14px 0 28px' });
+      const bt = L.el('div', '', scr, 'Baixar QR Code (PNG)'); L.css(bt, { marginTop: '26px', background: ESM, color: '#fff', fontWeight: '700', fontSize: '34px', padding: '24px 20px', borderRadius: '18px', textAlign: 'center' });
+      return (u, tl, dur) => {
+        const p = ease.outCubic(L.seg(tl, 0.1, 0.55)); L.tf(card, { y: (1 - p) * 50, o: p });
+        const k = L.clamp(ease.outBack(L.seg(tl, 0.45, 0.9)), 0, 1.1); L.tf(qr, { s: 0.8 + 0.2 * k, o: L.clamp(k) });
+        [es, sb, url].forEach((e, i) => { L.tf(e, { o: L.seg(tl, 0.8 + i * 0.2, 1.15 + i * 0.2) }); });
+        const c = dur * 0.6; const r = L.clamp(ease.outBack(L.seg(tl, c, c + 0.4)), 0, 1.1);
+        L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
+      };
+    },
     lembrete(scr) {
       // e-mail do lembrete de 24h com confirmação de presença (utils/avisos_email.lembrete_24h, conferido em 29/12/2026):
       // "Seu horário é amanhã", "Passando para lembrar do seu agendamento. Pode confirmar que vem?", botão "Vou comparecer"
