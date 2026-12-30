@@ -2011,5 +2011,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-09_reel-qr-code-balcao",
+    "formato": "reel",
+    "pilar": "vídeo M4",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M4 (antes e depois)",
+    "legenda": "A cliente vai embora pedindo o seu número para marcar a próxima vez? Coloque um QR Code no balcão.\n\nNo painel, em Aparência, o Dia e Beleza gera o QR Code da sua página, na cor do seu salão. Você baixa a imagem e imprime para o balcão, o cartão de visita ou o panfleto.\n\nA cliente aponta a câmera do celular e abre a sua página de agendamento, onde escolhe o serviço e o horário livre.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #designdesobrancelhas #agendamentoonline #esteticista",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-09_reel-qr-code-balcao",
+    "agendado_para": "2027-01-09T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M4",
+    "video": "videos/2027-01-09_reel-qr-code-balcao",
+    "historico": [
+      {
+        "data": "2026-12-30T13:36:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para sáb 09/01 10h (6º da semana 04–10/01; faltavam M2 e M4). Molde M4. Tema novo: QR Code da página para o balcão (nunca postado). Recurso conferido no código do Dia e Beleza em 30/12 (salon/QRCodeCard.jsx, BrandingTab.jsx, menu 'Aparência'): QR na cor do salão, 'Escaneie e agende', 'Baixar QR Code (PNG)', aponta para a página pública (subdomínio ou domínio próprio); sem trava de plano. Tela nova 'qrcode' no dieb.js (QR real de https://demo.diaebeleza.com.br, gerado com segno)."
+      },
+      {
+        "data": "2026-12-30T13:55:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação para sáb 09/01 10h (molde M4 aprovado pelo dono). Narração voz Dani (narracao.yml do Dia e Beleza, 52793244948, 15,4 s). Render 52793645189 TUDO OK (~17,8 s). Folha de contato e capa olhadas: legível, nada cortado (texto secundário do card é pequeno, como no app). Revisão adversária por agente independente: narração e rótulos batem com o código (QRCodeCard.jsx:154-227, BrandingTab.jsx:668); 'espelho' trocado por 'panfleto' (sugestão do próprio app); aba exige permissão de configurações (a dona tem). Checklist: gancho de 68 caracteres; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa. Semana 04–10/01: 6 de 7 (07/01 depende do dono). Áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
