@@ -1760,10 +1760,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M5",
     "legenda": "31/12, 23h50: \"já posso marcar pra janeiro?\"\n\nQue 2027 comece com a agenda cheia. Feliz ano novo para quem cuidou da beleza dos outros o ano inteiro.\n\nCom a página de agendamento do salão, a cliente escolhe o horário e marca pelo link, mesmo tarde da noite.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #anonovo #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2026-12-31_reel-marcar-janeiro",
     "agendado_para": "2026-12-31T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhngAqBByZa/",
     "canal": "api",
     "molde": "M5",
     "video": "videos/2026-12-31_reel-marcar-janeiro",
@@ -1777,9 +1777,15 @@
         "data": "2026-12-21T13:52:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação para qui 31/12 12h (molde M5 aprovado pelo dono). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa ('agenda cheia' é voto de ano novo); afirmação da legenda conferida em marca/identidade.md; texto revisto pela própria rotina, sem agente independente; render video.yml (50847742235) TUDO OK (672 quadros, 11,2 s, -14 LUFS); capa e folha de contato olhadas: legível, nada cortado, sem ícone. Semana 28/12–03/01 fica com 4 Reels (limite 7). Áudio medido, não ouvido."
+      },
+      {
+        "data": "2026-12-31T15:00:00.610894+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhngAqBByZa/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18101623733660951"
   },
   {
     "id": "2027-01-01_reel-promessas-2027",
