@@ -2046,5 +2046,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-10_reel-bio-traz-cliente",
+    "formato": "reel",
+    "pilar": "vídeo M2",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M2 (dica para quem tem negócio)",
+    "legenda": "A sua bio do Instagram traz cliente ou só seguidor? Confira três coisas antes de janeiro engatar.\n\n1. Diga o que você faz, em poucas palavras: unhas, sobrancelha, estética.\n2. Diga o bairro ou a cidade onde atende. Quem procura perto de casa já vê se dá para ir.\n3. Em vez de \"me chama no direct\", ponha o link da sua agenda.\n\nNo Dia e Beleza, esse link abre a sua página de agendamento. Cadastre os seus serviços e horários, e a cliente escolhe e marca sozinha num horário livre.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #designdesobrancelhas #agendamentoonline #esteticista",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-10_reel-bio-traz-cliente",
+    "agendado_para": "2027-01-10T10:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M2",
+    "video": "videos/2027-01-10_reel-bio-traz-cliente",
+    "historico": [
+      {
+        "data": "2026-12-31T13:33:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para dom 10/01 10h (7º da semana 04–10/01; faltava M2). Tema novo: a bio do Instagram que traz cliente (3 dicas; o último Reel sobre o link da bio foi em 26/11, mais de 4 semanas). Tela 'pagina' já usada em Reels anteriores."
+      },
+      {
+        "data": "2026-12-31T13:50:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação (molde M2 aprovado pelo dono). Narração voz Dani (narracao.yml do Dia e Beleza, 53000346851, 25,9 s). Render 53000649075 TUDO OK (28,3 s; o molde pede de 18 a 25 s, mesma faixa do Reel M2 de 05/01). Folha de contato e capa olhadas: legível, nada cortado. Revisão adversária por agente: as afirmações conferem no código (página pública com serviços, a cliente marca só em horário livre, link do subdomínio). Na legenda: entrou o pré-requisito (cadastrar serviços e horários) e saiu 'decide mais rápido' (sem fonte). Anotado, sem mudar: a tela recriada mostra 'R$ 170' em vez de 'R$ 170,00 · 2h' e não tem o título 'Serviços' (mesma tela dos Reels já publicados); chamado duplo (link da bio + WhatsApp) é o padrão do dono. Checklist: gancho de 97 caracteres; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa nova. Áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
