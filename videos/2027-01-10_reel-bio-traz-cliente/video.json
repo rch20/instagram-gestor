@@ -1,0 +1,14 @@
+{
+ "molde": "M2",
+ "pasta_artes": "artes/2027-01-10_reel-bio-traz-cliente",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "titulo", "texto": "Sua bio\ntraz *cliente*?", "tamanho": 160},
+  {"tipo": "lista", "n": 1, "texto": "Diga o que\nvocê faz"},
+  {"tipo": "lista", "n": 2, "texto": "Diga onde\natende"},
+  {"tipo": "lista", "n": 3, "texto": "Ponha o link\nda sua agenda"},
+  {"tipo": "tela", "tela": "pagina", "rotulo": "Ela marca sozinha"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["1", "2", "3", "2h", "1h30", "R$ 170", "R$ 120"]
+}
