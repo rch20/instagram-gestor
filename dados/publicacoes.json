@@ -2081,5 +2081,34 @@
       }
     ],
     "aprovado_por": "automacao"
+  },
+  {
+    "id": "2027-01-11_reel-foto-do-trabalho",
+    "formato": "reel",
+    "pilar": "vídeo M1",
+    "segmento": "Beleza",
+    "objetivo": "alcance qualificado e cadastros no teste grátis",
+    "formula": "molde M1 (dor e solução)",
+    "legenda": "\"Tem foto do seu trabalho?\" E lá vai você procurar no rolo da câmera, no meio de print e foto de família.\n\nNo Dia e Beleza, você sobe até 25 fotos na Galeria e separa por categoria: serviços, antes e depois, o seu espaço. Na sua página de agendamento aparece o botão \"Conheça nosso espaço\" (o texto você escolhe), e a cliente vê o seu trabalho antes de marcar.\n\nTeste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #nailart #agendamentoonline #designdesobrancelhas",
+    "estado": "aprovado",
+    "pasta_artes": "artes/2027-01-11_reel-foto-do-trabalho",
+    "agendado_para": "2027-01-11T12:00:00-03:00",
+    "link": null,
+    "canal": "api",
+    "molde": "M1",
+    "video": "videos/2027-01-11_reel-foto-do-trabalho",
+    "historico": [
+      {
+        "data": "2027-01-01T13:40:00-03:00",
+        "estado": "rascunho",
+        "nota": "Criado pela rotina da tarde para seg 11/01 12h (1º da semana 11–17/01). Tema novo: a galeria de fotos da página (nunca postado). Recurso conferido no código: routes/gallery.py (até 25 fotos, categorias Geral, Espaço, Serviços, Antes × Depois, sem trava de plano) e SalonPublicPage.jsx (botão 'Conheça nosso espaço', texto editável, só aparece com ao menos uma foto). Tela nova 'galeria' no motor, com quadros ilustrados (sem pessoas)."
+      },
+      {
+        "data": "2027-01-01T14:05:00-03:00",
+        "estado": "aprovado",
+        "nota": "Aprovado pela automação (molde M1 aprovado pelo dono). Narração voz Dani (narracao.yml do Dia e Beleza, 53166893911, 19,1 s). Render 53167174442 TUDO OK (21,5 s, dentro dos 18 a 25 s do molde). Quadros e capa olhados: legível, nada cortado, sem pessoas (unhas ilustradas). Revisão adversária por agente: VEREDITO OK, todas as afirmações conferem no código (menu Galeria, até 25 fotos, categorias, botão 'Conheça nosso espaço' editável e só com foto, sem trava de plano). Anotado, sem mudar: a tela recriada mostra o bairro abaixo do nome (no app é a bio) e o botão sem ícone. Checklist: gancho de 80 caracteres; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; único número (25) conferido no código. Áudio medido, não ouvido."
+      }
+    ],
+    "aprovado_por": "automacao"
   }
 ]
