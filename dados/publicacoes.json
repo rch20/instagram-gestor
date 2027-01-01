@@ -1795,10 +1795,10 @@
     "objetivo": "alcance qualificado e cadastros no teste grátis",
     "formula": "molde M2",
     "legenda": "3 promessas pra 2027 que dá pra cumprir, para quem tem salão:\n\n1. Parar de responder cliente de madrugada.\n2. Aposentar o caderno de horários.\n3. Tirar folga sem medo de perder cliente.\n\nCom a página de agendamento do salão, a cliente vê o horário livre e marca sozinha pelo link, a qualquer hora. E a folga você cadastra em Bloqueios: nesses dias, ninguém marca pela página.\n\nMonte a sua agenda online completa em poucos minutos. Teste 14 dias grátis, sem cartão: toque no link da bio ou fale com a gente no WhatsApp pelo botão do perfil.\n\n#salaodebeleza #manicure #anonovo #agendaonline",
-    "estado": "aprovado",
+    "estado": "publicado",
     "pasta_artes": "artes/2027-01-01_reel-promessas-2027",
     "agendado_para": "2027-01-01T12:00:00-03:00",
-    "link": null,
+    "link": "https://www.instagram.com/reel/DhqEv-vhuQw/",
     "canal": "api",
     "molde": "M2",
     "video": "videos/2027-01-01_reel-promessas-2027",
@@ -1812,9 +1812,15 @@
         "data": "2026-12-22T13:50:00-03:00",
         "estado": "aprovado",
         "nota": "Aprovado pela automação para sex 01/01 12h (molde M2 aprovado pelo dono). Checklist: gancho nos 125 primeiros caracteres; um chamado (padrão do dono); 4 hashtags; 0 emoji; sem vocabulário de IA; sem número de resultado nem promessa (as 'promessas' são da dona do salão, não do sistema); afirmações conferidas em marca/identidade.md e na legenda já aprovada de 22/12 (Bloqueios); texto revisto pela própria rotina, sem agente independente; render video.yml (51111710585) TUDO OK (1526 quadros, 25,4 s, -14 LUFS); capa e folha de contato olhadas: legível, nada cortado. Semana 28/12–03/01 fica com 5 Reels (limite 7). Áudio medido, não ouvido."
+      },
+      {
+        "data": "2027-01-01T15:00:00.763715+00:00",
+        "estado": "publicado",
+        "nota": "Publicado direto pela API do Instagram (reel). https://www.instagram.com/reel/DhqEv-vhuQw/"
       }
     ],
-    "aprovado_por": "automacao"
+    "aprovado_por": "automacao",
+    "ig_media_id": "18420659050093276"
   },
   {
     "id": "2027-01-02_reel-bela-23h",
