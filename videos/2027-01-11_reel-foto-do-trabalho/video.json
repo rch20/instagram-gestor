@@ -1,0 +1,12 @@
+{
+ "molde": "M1",
+ "pasta_artes": "artes/2027-01-11_reel-foto-do-trabalho",
+ "encenado": true,
+ "cenas": [
+  {"tipo": "balao", "falas": [{"texto": "Tem foto do seu trabalho?", "lado": "in"}]},
+  {"tipo": "titulo", "texto": "E você caçando\nno *rolo da câmera*", "tamanho": 130},
+  {"tipo": "tela", "tela": "galeria", "rotulo": "NA SUA PÁGINA"},
+  {"tipo": "logo"}
+ ],
+ "numeros_ok": ["4", "2"]
+}

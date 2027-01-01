@@ -472,6 +472,44 @@
         L.tf(bt, { s: 0.85 + 0.15 * r, o: 0.35 + 0.65 * L.clamp(r) });
       };
     },
+    galeria(scr) {
+      // Galeria pública (conferida em 01/01/2027): na página do salão aparece o botão "Conheça nosso espaço" (nome
+      // editável em Galeria) quando há ao menos uma foto; ele abre a galeria (public/PublicGalleryLightbox.jsx): fundo
+      // escuro, título "Galeria", abas por categoria com a contagem ("Serviços (4)", "Antes × Depois (2)") e grade de
+      // 2 colunas com legenda. As fotos aqui são quadros ilustrados (sem pessoas), não fotos de trabalho real.
+      scr.style.paddingTop = '0';
+      const pg = L.el('div', '', scr); L.css(pg, { position: 'absolute', inset: '0', padding: '0 30px', background: '#fff' });
+      const capa = L.el('div', '', pg); L.css(capa, { margin: '0 -30px', height: '210px', background: ESM, position: 'relative' });
+      const lg = L.el('div', '', capa, 'S'); L.css(lg, { position: 'absolute', left: '30px', bottom: '-44px', width: '96px', height: '96px', borderRadius: '50%', background: '#fff', color: ESM, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '42px', boxShadow: '0 4px 14px rgba(0,0,0,.15)' });
+      const n = L.el('p', 'db-h', pg, 'Studio Lia Unhas'); n.style.marginTop = '62px';
+      L.el('p', 'db-sub', pg, 'Vila Madalena, São Paulo');
+      const chip = L.el('div', '', pg, 'Conheça nosso espaço');
+      L.css(chip, { display: 'inline-block', marginTop: '6px', border: `3px solid ${ESM}`, color: ESM, fontWeight: '700', fontSize: '34px', padding: '14px 26px', borderRadius: '999px' });
+      SERV.slice(0, 2).forEach(([a, d, p]) => { const r = L.el('div', 'db-row', pg, `<span><b>${a}</b><small>${d}</small></span><em>${p}</em>`); r.style.padding = '14px 4px'; r.style.marginTop = '10px'; });
+      const lb = L.el('div', '', scr); L.css(lb, { position: 'absolute', inset: '0', background: '#0c0a0b', padding: '96px 22px 20px', color: '#fff' });
+      const hd = L.el('div', '', lb, 'Galeria'); L.css(hd, { fontSize: '40px', fontWeight: '700', paddingBottom: '18px', borderBottom: '2px solid rgba(255,255,255,.12)' });
+      const tabs = L.el('div', '', lb); L.css(tabs, { display: 'flex', gap: '12px', margin: '18px 0' });
+      [['Serviços (4)', true], ['Antes × Depois (2)', false]].forEach(([t, on]) => { const b = L.el('span', '', tabs, t); L.css(b, { fontSize: '28px', padding: '10px 20px', borderRadius: '999px', background: on ? '#fff' : 'rgba(255,255,255,.12)', color: on ? '#000' : 'rgba(255,255,255,.8)', fontWeight: on ? '700' : '500', whiteSpace: 'nowrap' }); });
+      const grid = L.el('div', '', lb); L.css(grid, { display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '16px' });
+      const CORES = [['#F2C6D4', '#A3124A'], ['#EBD3C4', '#8C4A3C'], ['#F5D7E2', '#C2416E'], ['#E9CFE0', '#6D2A57']];
+      const NOMES = ['Alongamento em gel', 'Banho em gel', 'Esmaltação', 'Manutenção'];
+      const T = CORES.map(([bg, un], i) => {
+        const t = L.el('div', '', grid); L.css(t, { position: 'relative', aspectRatio: '1', borderRadius: '22px', overflow: 'hidden', background: `linear-gradient(160deg, ${bg}, #fff 130%)` });
+        // cinco unhas estilizadas (formas, sem mão nem pessoa)
+        let s = ''; for (let k = 0; k < 5; k++) { const x = 30 + k * 38; const h = 70 + (k === 2 ? 14 : k % 2 ? 6 : 0); s += `<rect x="${x}" y="${150 - h}" width="28" height="${h}" rx="14" fill="${un}" opacity="${0.78 + 0.05 * k}"/><rect x="${x + 6}" y="${150 - h + 8}" width="6" height="${h * 0.4}" rx="3" fill="#fff" opacity=".45"/>`; }
+        const ill = L.el('div', '', t, `<svg viewBox="0 0 250 200" style="position:absolute;inset:0;width:100%;height:100%">${s}</svg>`);
+        const cp = L.el('div', '', t, NOMES[i]); L.css(cp, { position: 'absolute', left: '0', right: '0', bottom: '0', padding: '30px 14px 12px', fontSize: '24px', color: '#fff', background: 'linear-gradient(transparent, rgba(0,0,0,.75))' });
+        return t;
+      });
+      return (u, tl, dur) => {
+        const c = dur * 0.32; // momento do toque no botão
+        const pulse = tl < c ? 1 + 0.05 * Math.sin(Math.max(0, tl - 0.5) * 7) * (tl > 0.5 ? 1 : 0) : 0.96;
+        L.tf(chip, { s: pulse }); chip.style.background = tl > c - 0.15 && tl < c + 0.2 ? BLUSH : 'transparent';
+        const p = ease.outQuint(L.seg(tl, c, c + 0.5));
+        L.tf(lb, { y: (1 - p) * 905, o: p > 0 ? 1 : 0 });
+        T.forEach((e, i) => { const q = ease.outCubic(L.seg(tl, c + 0.35 + i * 0.15, c + 0.75 + i * 0.15)); L.tf(e, { s: 0.85 + 0.15 * q, o: q }); });
+      };
+    },
     lembrete(scr) {
       // e-mail do lembrete de 24h com confirmação de presença (utils/avisos_email.lembrete_24h, conferido em 29/12/2026):
       // "Seu horário é amanhã", "Passando para lembrar do seu agendamento. Pode confirmar que vem?", botão "Vou comparecer"
