@@ -2106,7 +2106,7 @@
       {
         "data": "2027-01-01T14:05:00-03:00",
         "estado": "aprovado",
-        "nota": "Aprovado pela automação (molde M1 aprovado pelo dono). Narração voz Dani (narracao.yml do Dia e Beleza, 53166893911, 19,1 s). Render 53167174442 TUDO OK (21,5 s, dentro dos 18 a 25 s do molde). Quadros e capa olhados: legível, nada cortado, sem pessoas (unhas ilustradas). Revisão adversária por agente: VEREDITO OK, todas as afirmações conferem no código (menu Galeria, até 25 fotos, categorias, botão 'Conheça nosso espaço' editável e só com foto, sem trava de plano). Anotado, sem mudar: a tela recriada mostra o bairro abaixo do nome (no app é a bio) e o botão sem ícone. Checklist: gancho de 80 caracteres; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; único número (25) conferido no código. Áudio medido, não ouvido."
+        "nota": "Aprovado pela automação (molde M1 aprovado pelo dono). Narração voz Dani (narracao.yml do Dia e Beleza, 53166893911, 19,1 s). Render 53167174442 TUDO OK (21,5 s, dentro dos 18 a 25 s do molde). Quadros e capa olhados: legível, nada cortado, sem pessoas (unhas ilustradas). Revisão adversária por agente: VEREDITO OK, todas as afirmações conferem no código (menu Galeria, até 25 fotos, categorias, botão 'Conheça nosso espaço' editável e só com foto, sem trava de plano). Anotado, sem mudar: a tela recriada mostra o bairro abaixo do nome (no app é a bio) e o botão sem ícone. Checklist: gancho de 105 caracteres; um chamado (padrão do dono); 5 hashtags; 0 emoji; sem vocabulário de IA; único número (25) conferido no código. Áudio medido, não ouvido."
       }
     ],
     "aprovado_por": "automacao"
